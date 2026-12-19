@@ -3,14 +3,14 @@ publication: 'published'
 title: 'Open Portfolio'
 date: '2026-10-11'
 link: 'https://open-portfolio.andesprit.com/'
-tags: ['Frontend', 'Developer Tools', 'Static Site Generation']
+tags: ['Frontend', 'Developer Tools', 'Static Site Generation', 'Open Source']
 category: 'template'
 source_visibility: 'public'
 license: 'MIT'
 status: 'unspecified'
 description: 'A SvelteKit portfolio template configured with YAML and Markdown.'
 skip: false
-display_order: 14
+display_order: 19
 image: 'projects/open-portfolio.webp'
 image_alt: 'Concept illustration of YAML and Markdown becoming a portfolio website. Not a product screenshot.'
 image_fit: 'contain'

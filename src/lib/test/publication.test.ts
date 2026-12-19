@@ -58,7 +58,7 @@ describe('publication is opt-in at every content boundary', () => {
 	it('sample blog posts are never listed', () =>
 		expect(loadMarkdownFiles('src/content/blogs')).toEqual([]));
 	it('the generated directory exposes only explicitly published projects', () => {
-		expect(projects).toHaveLength(20);
+		expect(projects).toHaveLength(22);
 		expect(projects.every((project) => isPublished(project))).toBe(true);
 	});
 	it('Games has its own routes and technical tags stay separate from metadata', () => {

@@ -3,14 +3,14 @@ publication: 'published'
 title: 'Flow Atelier'
 date: '2026-10-11'
 link: 'https://github.com/Andesprit/flow-atelier'
-tags: ['Agents', 'Workflow Automation', 'Developer Tools']
+tags: ['Agents', 'Workflow Automation', 'Developer Tools', 'Open Source']
 category: 'developer-tool'
 source_visibility: 'public'
 license: 'Apache-2.0'
 status: 'unspecified'
 description: 'Compose agent and tool tasks into reproducible workflows, with review and human input along the way.'
 skip: false
-display_order: 0
+display_order: 1
 image: 'projects/flow-atelier.webp'
 image_alt: 'Connected brass workflow stations branching through a human-operated approval gate in an emerald atelier. Illustration, not a product screenshot.'
 ---

@@ -3,14 +3,14 @@ publication: 'published'
 title: 'Study Buddy'
 date: '2026-10-11'
 link: 'https://study-buddy.andesprit.com/'
-tags: ['NLP', 'Frontend', 'Backend']
+tags: ['NLP', 'Frontend', 'Backend', 'Closed Source']
 category: 'web-app'
 source_visibility: 'private'
 license: null
 status: 'unspecified'
 description: 'Turn study material into questions and review sessions.'
 skip: false
-display_order: 6
+display_order: 9
 image: 'projects/study-buddy.webp'
 image_alt: 'Concept illustration of study material becoming practice questions and review sessions. Not a product screenshot.'
 image_fit: 'contain'

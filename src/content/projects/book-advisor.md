@@ -3,14 +3,14 @@ publication: 'published'
 title: 'book-advisor'
 date: '2026-10-11'
 link: 'https://book-advisor.andesprit.com/'
-tags: ['Computer Vision', 'NLP', 'Recommendation Systems']
+tags: ['Computer Vision', 'NLP', 'Recommendation Systems', 'Closed Source']
 category: 'web-app'
 source_visibility: 'private'
 license: null
 status: 'unspecified'
 description: 'Explore book suggestions from a shelf photo and your reading preferences.'
 skip: false
-display_order: 7
+display_order: 10
 image: 'projects/book-advisor.webp'
 image_alt: 'Concept illustration of a bookshelf photo and reading preferences becoming book suggestions. Not a product screenshot.'
 image_fit: 'contain'

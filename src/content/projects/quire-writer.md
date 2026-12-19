@@ -3,14 +3,14 @@ publication: 'published'
 title: 'Quire Writer'
 date: '2026-10-11'
 link: 'https://quire-writer.andesprit.com/'
-tags: ['Agents', 'Frontend', 'Document Processing']
+tags: ['Agents', 'Frontend', 'Document Processing', 'Open Source']
 category: 'desktop-app'
 source_visibility: 'public'
 license: 'GPL-3.0-or-later'
 status: 'unspecified'
 description: 'Write in Typst, LaTeX, Quarto or Markdown with your choice of AI agent, and review every agent edit.'
 skip: false
-display_order: 1
+display_order: 4
 image: 'projects/quire-writer.webp'
 image_alt: 'Concept illustration of writing documents in Typst, LaTeX, Quarto and Markdown. Not a product screenshot.'
 image_fit: 'contain'

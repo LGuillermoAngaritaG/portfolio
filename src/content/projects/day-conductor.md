@@ -3,14 +3,14 @@ publication: 'published'
 title: 'Day Conductor'
 date: '2026-10-11'
 link: 'https://dayconductor.andesprit.com/'
-tags: ['Frontend', 'Backend', 'Offline Sync']
+tags: ['Frontend', 'Backend', 'Offline Sync', 'Closed Source']
 category: 'web-app'
 source_visibility: 'private'
 license: null
 status: 'unspecified'
 description: 'Connect goals, routines and daily plans in a planning workspace.'
 skip: false
-display_order: 9
+display_order: 15
 image: 'projects/day-conductor.webp'
 image_alt: 'Concept illustration of connecting goals, routines and today’s plan. Not a product screenshot.'
 image_fit: 'contain'
