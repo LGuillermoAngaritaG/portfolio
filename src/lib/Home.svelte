@@ -1,0 +1,267 @@
+<script lang="ts">
+	import { base } from '$app/paths';
+	import Bottom from './Bottom.svelte';
+	import Head from './Head.svelte';
+	import Numbers from './Numbers.svelte';
+	import Pic from './Pic.svelte';
+	import Status from './Status.svelte';
+	import Tear from './Tear.svelte';
+	import Top from './Top.svelte';
+	import { SITE, data, email, lines, links, name, plain, section, text, when } from './career';
+	import { app, apps, numbers, type App, type Group, type Lang } from './site';
+	import { TEXT } from './text';
+
+	let { lang, answers }: { lang: Lang; answers: string } = $props();
+	const t = $derived(TEXT[lang]);
+	const to = $derived(`${base}/${lang === 'es' ? 'es/' : ''}`);
+
+	const pick = (ids: string) => ids.split(' ').map((id) => app(id)!);
+	// Sheets of the pile, in order. Two neighbors never have the same paper.
+	const pile = pick(
+		'quire-writer la-cuadra smart-pomodoro audio-whisperer self-hosted-research jetbreak whisper-pal fairsplit'
+	);
+	// The strongest pairs of before and now. The others are on the page of each project.
+	const pairs = pick(
+		'la-cuadra quire-writer web-editor fairsplit smart-nutrition simple-backtest self-hosted-research jupyter-improver smart-pomodoro audio-whisperer'
+	);
+	const groups: Group[] = ['agents', 'data', 'voice', 'daily', 'games', 'dev'];
+	const label = (item: App) => (lang === 'es' && item.name_es) || item.name;
+
+	const person = {
+		'@type': 'Person',
+		name,
+		url: `${SITE}/`,
+		image: `${SITE}/${data.settings.potrait_image}`,
+		jobTitle: data.settings.title,
+		email: `mailto:${email}`,
+		sameAs: links.map((item) => item.link),
+		knowsAbout: data.settings.expertises,
+		alumniOf: section('Education').map((item) => ({
+			'@type': 'CollegeOrUniversity',
+			name: item.title.split(' | ')[0]
+		}))
+	};
+</script>
+
+<Head
+	{lang}
+	title="{name}. {t.role}"
+	description={t.description}
+	data={{ '@type': 'ProfilePage', inLanguage: lang, mainEntity: person }}
+/>
+
+<Top {lang} named={false} />
+<main id="main">
+	<section class="hero">
+		<div class="who">
+			<h1>Guillermo <br />Angarita</h1>
+			<p class="lead"><b>{t.role}.</b> {t.pitch}</p>
+			<p class="acts">
+				<a class="button" href="mailto:{email}">{t.write}</a>
+				<a class="quiet" href="{to}cv/">{t.cv}</a>
+			</p>
+		</div>
+		<div class="pile" role="group" aria-roledescription="carousel" aria-label={t.pile} data-pile>
+			{#each pile as item, i (item.id)}
+				<article class="leaf {item.paper}" data-at={i} inert={i > 0}>
+					<div class="in">
+						<p class="name">
+							<span class="label">{label(item)}</span>
+							<Status app={item} {lang} />
+						</p>
+						<h2>{item.say[lang]}</h2>
+						<div class="shot"><Pic app={item} {lang} eager={i === 0} kind="phone" lifted /></div>
+						<a class="more" href="{to}{item.path}"
+							>{t.more}<span class="unseen">: {label(item)}</span></a
+						>
+					</div>
+				</article>
+			{/each}
+			<p class="turn" hidden>
+				<button type="button" class="button" data-next>{t.next}</button>
+				<button
+					type="button"
+					class="round"
+					data-play
+					data-pause={t.pause}
+					data-go={t.play}
+					aria-label={t.pause}><i></i></button
+				>
+			</p>
+		</div>
+	</section>
+
+	<section class="sheet salvia" id="now">
+		<div class="wide">
+			<h2>{t.tearTitle}</h2>
+			<p class="lead">{t.tearText}</p>
+			<div class="pairs">
+				<fieldset>
+					<legend class="unseen">{t.tearPick}</legend>
+					{#each pairs as item, i (item.id)}
+						<label
+							><input type="radio" name="pair" value={item.id} checked={i === 0} /><span
+								>{item.name}</span
+							></label
+						>
+					{/each}
+				</fieldset>
+				{#each pairs as item (item.id)}
+					<article class="pair" data-pair={item.id}>
+						<Tear app={item} {lang} />
+						<div class="side">
+							<h3>{item.say[lang]}</h3>
+							<Numbers app={item} {lang} max={1} />
+							{#if item.not}<p class="not">
+									<b>{t.not}:</b>
+									{numbers(item.not[lang][0], lang)}
+								</p>{/if}
+							<a class="more" href="{to}{item.path}"
+								>{t.more}<span class="unseen">: {item.name}</span></a
+							>
+						</div>
+					</article>
+				{/each}
+			</div>
+		</div>
+	</section>
+
+	<section class="sheet hueso" id="ask">
+		<div class="wide">
+			<h2>{t.askTitle}</h2>
+			<p class="lead">{t.askText}</p>
+			<div class="answers" data-answers="{base}/answers">
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- drawn by our own component at build time -->
+				{@html `<template shadowrootmode="open">${answers}</template>`}
+			</div>
+		</div>
+	</section>
+
+	<section class="sheet ground" id="projects">
+		<div class="wide">
+			<h2>{t.allTitle}</h2>
+			{#each groups as group (group)}
+				<div class="group" id={group === 'games' ? 'games' : undefined}>
+					<h3>{t.groups[group]}</h3>
+					<ul>
+						{#each apps.filter((item) => item.group === group) as item (item.id)}
+							<li>
+								<a class="row {item.paper}" href="{to}{item.path}">
+									<strong>{label(item)}</strong>
+									<span>{item.say[lang]}</span>
+									<Status app={item} {lang} />
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/each}
+		</div>
+	</section>
+
+	<section class="sheet marino" id="how">
+		<div class="wide">
+			<h2>{t.howTitle}</h2>
+			<div class="three">
+				{#each t.how as line (line)}<p>{line}</p>{/each}
+			</div>
+		</div>
+	</section>
+
+	<section class="sheet ground" id="about">
+		<div class="wide">
+			<h2>{t.careerTitle}</h2>
+			<div class="bio">
+				<img
+					src="{base}/images/portrait.webp"
+					width="480"
+					height="485"
+					alt={name}
+					loading="lazy"
+					decoding="async"
+				/>
+				<div>
+					<h3 class="unseen">{t.about}</h3>
+					{#each text(data.settings, 'bio', lang).trim().split('\n\n') as part (part)}<p
+							class="lead"
+						>
+							{plain(part)}
+						</p>{/each}
+				</div>
+			</div>
+
+			<div class="part" id="experience">
+				<h3>{t.experience}</h3>
+				<ol>
+					{#each section('Experience') as job (job.title)}
+						{@const [company, role] = text(job, 'title', lang).split(' | ')}
+						<li>
+							<p class="date">{when(job.date, lang)}</p>
+							<div>
+								<h4><a href={job.link}>{company}</a>, {role}</h4>
+								<ul class="dots">
+									{#each lines(text(job, 'description', lang)) as line (line)}<li>{line}</li>{/each}
+								</ul>
+							</div>
+						</li>
+					{/each}
+				</ol>
+			</div>
+
+			<div class="part" id="education">
+				<h3>{t.education}</h3>
+				<ol>
+					{#each section('Education') as degree (degree.title)}
+						{@const [school, title] = text(degree, 'title', lang).split(' | ')}
+						<li>
+							<p class="date">{degree.date}</p>
+							<div>
+								<h4><a href={degree.link}>{school}</a>, {title}</h4>
+								<p>{text(degree, 'description', lang)}</p>
+							</div>
+						</li>
+					{/each}
+				</ol>
+			</div>
+
+			<div class="part" id="skills">
+				<h3>{t.skills}</h3>
+				<dl>
+					{#each section('Skills') as group (group.name)}<dt>{text(group, 'name', lang)}</dt>
+						<dd>{group.skills!.join(', ')}</dd>{/each}
+				</dl>
+			</div>
+
+			<div class="part" id="publications">
+				<h3>{t.publications} <small>{section('Publications').length}</small></h3>
+				<ol class="papers">
+					{#each section('Publications') as paper, i (i)}
+						<li>
+							<p class="date">{paper.date}</p>
+							<div>
+								<h4>
+									{#if paper.link}<a href={paper.link}>{paper.title}</a>{:else}{paper.title}{/if}
+								</h4>
+								<p class="small">{paper.keywords?.join(', ')}</p>
+							</div>
+						</li>
+					{/each}
+				</ol>
+			</div>
+
+			<div class="part" id="certifications">
+				<h3>{t.certifications} <small>{section('Certifications').length}</small></h3>
+				<ol class="papers">
+					{#each section('Certifications') as paper, i (i)}
+						<li>
+							<p class="date">{when(paper.date, lang)}</p>
+							<h4><a href={paper.link}>{plain(paper.title)}</a></h4>
+						</li>
+					{/each}
+				</ol>
+			</div>
+		</div>
+	</section>
+</main>
+<Bottom {lang} />
+<svelte:element this={'script'} type="module" src="{base}/js/page.js"></svelte:element>
