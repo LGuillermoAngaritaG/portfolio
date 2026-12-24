@@ -45,9 +45,14 @@ function startPile(pile) {
 	let held;
 
 	const top = () => leaves.find((leaf) => leaf.dataset.at === '0');
-	const place = (leaf, at) => {
-		leaf.dataset.at = at;
-		leaf.inert = at > 0;
+	// Puts one sheet on top. The others keep their order under it.
+	const arrange = (first) => {
+		leaves.forEach((leaf, i) => {
+			leaf.dataset.at = (i - first + leaves.length) % leaves.length;
+			leaf.inert = i !== first;
+		});
+		count.textContent = first + 1;
+		names.forEach((name, i) => name.setAttribute('aria-current', i === first));
 	};
 	// Pull the top sheet away. The next one is under it, or the one that was asked for.
 	function pull(way, next = (leaves.indexOf(top()) + 1) % leaves.length) {
@@ -55,9 +60,7 @@ function startPile(pile) {
 		if (leaf.classList.contains('gone') || leaf === leaves[next]) return;
 		leaf.classList.add('gone');
 		leaf.style.transform = `translateX(${way * 112}%) rotate(${way * 4}deg)`;
-		leaves.forEach((other, i) => place(other, (i - next + leaves.length) % leaves.length));
-		count.textContent = next + 1;
-		names.forEach((name, i) => name.toggleAttribute('aria-current', i === next));
+		arrange(next);
 		wake(one('[data-toy]', top()));
 		setTimeout(
 			() => {
@@ -123,6 +126,14 @@ function startPile(pile) {
 			pull(1, i);
 		})
 	);
+
+	// A link from the page of an app opens its sheet.
+	const asked = leaves.findIndex((leaf) => leaf.id && `#${leaf.id}` === location.hash);
+	if (asked >= 0) {
+		touched = true;
+		arrange(asked);
+		pile.scrollIntoView({ block: 'end', behavior: 'instant' });
+	}
 
 	// After the first sheet is there: its code, the pictures of the second one, and a small lift
 	// that shows that there is more under it.

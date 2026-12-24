@@ -21,7 +21,8 @@ const en = {
 	of: 'of',
 	names: 'Ten apps you can touch',
 	years: ['6+', 'years of data science and AI in industry'],
-	built: ['50+', 'applications with language models, for clients around the world'],
+	built: ['50+', 'applications with language models in the last three years, for clients'],
+	short: '6+ years in industry. Today at',
 	path: 'Career, to scale',
 	more: 'Read more',
 
@@ -88,6 +89,8 @@ const en = {
 
 	problem: 'The problem',
 	decision: 'The idea',
+	play: 'Try it here, now',
+	slow: 'The simulated slow phone is a browser on a Mac with the processor 4 times slower, 1.6 Mbit/s and 150 ms of delay.',
 	numbersTitle: 'The numbers',
 	not: 'Not solved yet',
 	facts: 'Good to know',
@@ -130,7 +133,8 @@ const es: typeof en = {
 	of: 'de',
 	names: 'Diez apps que puedes tocar',
 	years: ['6+', 'años de ciencia de datos e IA en la industria'],
-	built: ['50+', 'aplicaciones con modelos de lenguaje, para clientes de todo el mundo'],
+	built: ['50+', 'aplicaciones con modelos de lenguaje en los últimos tres años, para clientes'],
+	short: 'Más de 6 años en la industria. Hoy en',
 	path: 'Carrera, a escala',
 	more: 'Leer más',
 
@@ -197,6 +201,8 @@ const es: typeof en = {
 
 	problem: 'El problema',
 	decision: 'La idea',
+	play: 'Pruébala aquí mismo',
+	slow: 'El celular lento simulado es un navegador en un Mac con el procesador 4 veces más lento, 1.6 Mbit/s y 150 ms de demora.',
 	numbersTitle: 'Los números',
 	not: 'Lo que falta',
 	facts: 'Para saber',

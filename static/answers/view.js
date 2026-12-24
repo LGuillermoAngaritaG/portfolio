@@ -467,6 +467,7 @@ export function start(element, options = {}) {
 	const area = el('textarea', { id: 'job', maxlength: 20000, spellcheck: 'false' });
 	const label = el('label', { for: 'question' }), jobLabel = el('label', { for: 'job' });
 	const other = button('', () => { force = lang === 'en' ? 'es' : 'en'; relabel(force); render(); });
+	other.style.whiteSpace = 'nowrap';
 	const clear = button('', () => { input.value = ''; force = ''; render(); input.focus(); });
 	const promise = el('p'), jobPromise = el('p');
 	const toJob = button('', () => show('job'), 'main'), toAsk = button('', () => show('ask'), 'main');

@@ -98,6 +98,7 @@
 		<div class="who">
 			<h1>Guillermo <br />Angarita</h1>
 			<p class="lead"><b>{t.role}.</b> {t.pitch}</p>
+			<p class="short">{t.short} {jobs[0].company}.</p>
 			<p class="acts">
 				<a class="button" href="mailto:{email}">{t.write}</a>
 				<a class="quiet" href="{to}cv/">{t.cv}</a>
@@ -128,7 +129,7 @@
 		</div>
 		<div class="pile" role="group" aria-roledescription="carousel" aria-label={t.pile} data-pile>
 			{#each pile as item, i (item.id)}
-				<article class="leaf {item.paper}" data-at={i} inert={i > 0}>
+				<article class="leaf {item.paper}" id="play-{item.id}" data-at={i} inert={i > 0}>
 					<div class="in">
 						<p class="name">
 							<span class="label">{label(item)}</span>

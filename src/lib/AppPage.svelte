@@ -9,6 +9,7 @@
 	import Top from './Top.svelte';
 	import { SITE, name, when } from './career';
 	import { app as find, apps, numbers, type App, type Lang } from './site';
+	import { TOYS } from './Toy.svelte';
 	import { TEXT } from './text';
 
 	let { lang, app, next }: { lang: Lang; app: App; next: App } = $props();
@@ -28,6 +29,8 @@
 			lang
 		);
 	};
+	// Measured before the common test of the other apps.
+	const earlier = ['dictaria', 'day-conductor', 'flow-atelier'];
 </script>
 
 <Head
@@ -70,6 +73,7 @@
 				{#if app.url && !onlyCode}<a class="button" href={app.url}
 						>{app.online ? `${t.open} ${label}` : t.openToday}</a
 					>{/if}
+				{#if TOYS.includes(app.id)}<a class="quiet" href="{to}#play-{app.id}">{t.play}</a>{/if}
 				{#if app.source}<a class={onlyCode ? 'button' : 'quiet'} href={app.source}>{t.code}</a>{/if}
 				{#if entry?.urls.downloads}<a class="quiet" href={entry.urls.downloads}>{t.download}</a
 					>{/if}
@@ -95,6 +99,11 @@
 		{#if app.numbers.length}<section>
 				<h2>{t.numbersTitle}</h2>
 				<Numbers {app} {lang} />
+				{#if app.numbers.some( (line) => /simulated slow/.test(line.how.en) ) && !earlier.includes(app.id)}<p
+						class="small slow"
+					>
+						{numbers(t.slow, lang)}
+					</p>{/if}
 			</section>{/if}
 		<div class="two">
 			{#if app.not}

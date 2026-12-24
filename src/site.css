@@ -359,6 +359,13 @@ body:has(.hero) .top {
 .who .acts {
 	margin-top: 28px;
 }
+.short {
+	display: none;
+}
+.slow {
+	margin-top: 24px;
+	max-width: 44em;
+}
 /* Two facts and the career to scale, where a computer has room for them. */
 .proof {
 	display: grid;
@@ -420,7 +427,7 @@ body:has(.hero) .top {
 	padding: 1px 5px;
 	white-space: nowrap;
 }
-.names [aria-current] {
+.names [aria-current='true'] {
 	background: var(--ink);
 	color: var(--paper);
 	text-decoration: none;
@@ -1388,6 +1395,11 @@ footer.sheet {
 		margin-top: 10px;
 		transform: rotate(-1deg);
 	}
+	.short {
+		display: block;
+		margin-top: 8px;
+		font-weight: 700;
+	}
 	.proof,
 	.names {
 		display: none;
@@ -1420,14 +1432,12 @@ footer.sheet {
 	dd + dt {
 		margin-top: 12px;
 	}
-	.top .home {
-		display: none;
-	}
 	.top {
+		flex-wrap: wrap;
 		justify-content: flex-start;
 	}
 	.top nav {
-		flex: 1;
+		flex: 1 0 100%;
 		gap: clamp(8px, 3vw, 16px);
 		font-size: 1rem;
 	}
