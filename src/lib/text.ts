@@ -134,7 +134,7 @@ const es: typeof en = {
 	names: 'Diez apps que puedes tocar',
 	years: ['6+', 'años de ciencia de datos e IA en la industria'],
 	built: ['50+', 'aplicaciones con modelos de lenguaje en los últimos tres años, para clientes'],
-	short: 'Más de 6 años en la industria. Hoy en',
+	short: '6+ años en la industria. Hoy en',
 	path: 'Carrera, a escala',
 	more: 'Leer más',
 

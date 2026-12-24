@@ -73,8 +73,8 @@
 				{#if app.url && !onlyCode}<a class="button" href={app.url}
 						>{app.online ? `${t.open} ${label}` : t.openToday}</a
 					>{/if}
-				{#if TOYS.includes(app.id)}<a class="quiet" href="{to}#play-{app.id}">{t.play}</a>{/if}
 				{#if app.source}<a class={onlyCode ? 'button' : 'quiet'} href={app.source}>{t.code}</a>{/if}
+				{#if TOYS.includes(app.id)}<a class="quiet" href="{to}#play-{app.id}">{t.play}</a>{/if}
 				{#if entry?.urls.downloads}<a class="quiet" href={entry.urls.downloads}>{t.download}</a
 					>{/if}
 			</p>
