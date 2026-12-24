@@ -562,7 +562,7 @@
     - en: From rating a card to the next one
       es: De calificar una tarjeta a la siguiente
       before: 190 ms
-      now: 17 ms
+      now: 17 to 23 ms
       how:
         {
           en: 'simulated slow phone, middle of 9',
