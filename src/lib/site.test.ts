@@ -114,10 +114,8 @@ describe('two languages', () => {
 	});
 	it('no English word stays in a Spanish number', () => {
 		for (const { id, numbers: list } of apps)
-			for (const { before = '', now } of list)
-				expect(measure(`${before} ${now}`, 'es'), id).not.toMatch(
-					/\b(to|of|under|half|about|late|up)\b/
-				);
+			for (const said of list.flatMap(({ before = '', now }) => [before, now]))
+				expect(measure(said, 'es'), id).not.toMatch(/\b(to|of|under|half|about|late|up)\b/);
 	});
 	it('numbers and dates follow the language', () => {
 		expect(numbers('3,249 later, 33.0%, version 0.3', 'en')).toBe(

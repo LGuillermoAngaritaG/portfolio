@@ -26,6 +26,7 @@
 			<a href="mailto:{email}">{email}</a>
 			{#each links as item (item.name)}<a href={item.link}>{bare(item.link)}</a>{/each}
 			<a href="{SITE}/">{bare(SITE)}</a>
+			<span>Colombia</span>
 		</p>
 		<button type="button" class="button" data-print hidden>{t.print}</button>
 	</header>

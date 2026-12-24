@@ -1314,6 +1314,12 @@ footer.sheet {
 	.who .acts {
 		margin-top: 14px;
 	}
+	.acts .copied {
+		position: static;
+		order: 1;
+		flex-basis: 100%;
+		overflow-wrap: anywhere;
+	}
 	/* On a phone the sheets are torn at the top. */
 	.pile {
 		height: max(36rem, 74svh);

@@ -95,7 +95,8 @@ const en = {
 	publications: 'Papers and talks',
 	certifications: 'Certificates',
 	contactTitle: 'Write to me.',
-	contactText: 'Tell me what you want to build, or send me the job. In English or Spanish.',
+	contactText:
+		'Tell me what you want to build, or send me the job. I am in Colombia, and I write in English and Spanish.',
 
 	problem: 'The problem',
 	decision: 'The idea',
@@ -218,7 +219,8 @@ const es: typeof en = {
 	publications: 'Artículos y charlas',
 	certifications: 'Certificados',
 	contactTitle: 'Escríbeme.',
-	contactText: 'Cuéntame qué quieres construir, o mándame la vacante. En español o en inglés.',
+	contactText:
+		'Cuéntame qué quieres construir, o mándame la vacante. Estoy en Colombia y escribo en español y en inglés.',
 
 	problem: 'El problema',
 	decision: 'La idea',

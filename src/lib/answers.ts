@@ -1,4 +1,5 @@
 import { listed, measure, numbers, type Both } from './site';
+import { TEXT } from './text';
 import { SITE, data, email, lines, links, moment, name, plain, section } from './career';
 
 type Fact = [string, string | 0] | [string, string | 0, 1];
@@ -36,13 +37,19 @@ export function facts() {
 	const { settings } = data;
 	const sentences = (value: string) => plain(value).split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ])/);
 	const spanish = sentences(settings.bio_es);
+	// Where, and in which languages: the last sentence beside the address.
+	const last = (['en', 'es'] as const).map((lang) => sentences(TEXT[lang].contactText).at(-1)!) as [
+		string,
+		string
+	];
 	add(
 		'profile',
 		name,
 		'',
 		[
 			both(settings.title, settings.title_es),
-			...sentences(settings.bio).map((line, i) => both(line, spanish[i] ?? line))
+			...sentences(settings.bio).map((line, i) => both(line, spanish[i] ?? line)),
+			both(...last)
 		],
 		{ tags: settings.expertises }
 	);

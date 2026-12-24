@@ -118,7 +118,7 @@
 					d="M{x} {FLOOR}V{top + skew}L{x + WIDE} {top - skew}V{FLOOR}z"
 				/>{/each}
 			<path class="glass" d={houses.map(({ x, top }) => windows(x, top, WIDE, FLOOR)).join('')} />
-			<text class="range" x="688" y={FLOOR - FAIR[0] * UNIT - 10}
+			<text class="range" x="688" y={FLOOR - FAIR[0] * UNIT - 32}
 				>{t('Fair range', 'Rango justo')}</text
 			>
 			<g class="mine" style="--rent:{RENT}" data-keep>
