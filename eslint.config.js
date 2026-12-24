@@ -11,8 +11,6 @@ const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 
 export default ts.config(
 	includeIgnoreFile(gitignorePath),
-	// Copied from the chat-portfolio repository, which has its own checks.
-	{ ignores: ['static/answers/'] },
 	js.configs.recommended,
 	...ts.configs.recommended,
 	...svelte.configs.recommended,
@@ -23,11 +21,6 @@ export default ts.config(
 			globals: { ...globals.browser, ...globals.node }
 		},
 		rules: { 'no-undef': 'off' }
-	},
-	{
-		// Plain browser code that the build also uses to draw the sheets.
-		files: ['static/js/toys/*.js'],
-		rules: { '@typescript-eslint/ban-ts-comment': 'off' }
 	},
 	{
 		files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
