@@ -59,7 +59,7 @@ export function start(root) {
 			if (!parts) return end();
 			parts.forEach((part) => part.classList.remove('off'));
 			const [last] = parts.slice(-1);
-			timer = setTimeout(next, calm.matches ? 1200 : /[.]$/.test(last.textContent) ? 480 : 150);
+			timer = setTimeout(next, calm.matches ? 1200 : /[.] ?$/.test(last.textContent) ? 480 : 150);
 		};
 		timer = setTimeout(next, 300);
 	};

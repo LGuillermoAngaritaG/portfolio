@@ -349,7 +349,7 @@
 				{#each MEETING[lang] as [who, words], i (i)}
 					<p data-line={i}>
 						<b>{who}</b>
-						{#each String(words).split(' ') as word, k (k)}<span>{word}</span>{' '}{/each}
+						{#each String(words).split(' ') as word, k (k)}<span>{word + ' '}</span>{/each}
 					</p>
 				{/each}
 			</div>
@@ -358,7 +358,7 @@
 			{#each MEETING[lang] as [, , note], i (i)}{#if note}<li data-from={i}>
 						<b>{note[0]}</b>
 						<span
-							>{note[1]}{#if note[2]}{' '}<strong>{note[2]}</strong>{/if}</span
+							>{note[1] + ' '}{#if note[2]}<strong>{note[2]}</strong>{/if}</span
 						>
 					</li>{/if}{/each}
 		</ul>
@@ -399,8 +399,7 @@
 				class="button"
 				data-begin
 				data-stop={t('Stop', 'Parar')}
-				data-again={t('Again', 'Otra vez')}
-				>{t('Start the flow', 'Arrancar el flujo')}</button
+				data-again={t('Again', 'Otra vez')}>{t('Start the flow', 'Arrancar el flujo')}</button
 			>
 			<span
 				data-say

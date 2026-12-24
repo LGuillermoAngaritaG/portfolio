@@ -123,7 +123,7 @@
 				{#each pile as item, i (item.id)}<a
 						href="{to}{item.path}"
 						aria-current={i ? undefined : 'true'}>{label(item)}</a
-					>{' '}{/each}
+					>{/each}
 			</nav>
 		</div>
 		<div class="pile" role="group" aria-roledescription="carousel" aria-label={t.pile} data-pile>
