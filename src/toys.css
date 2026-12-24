@@ -795,7 +795,9 @@
 		font-size: 1rem;
 		line-height: 1.2;
 	}
-	/* The flow goes down. */
+}
+/* Sheets that are not wide: the flow goes down, and the talk keeps to its last lines. */
+@media (max-width: 1199px) {
 	.flow {
 		max-height: none;
 		grid-template: auto auto auto auto / 1fr 1fr;
@@ -840,10 +842,10 @@
 		border-top: 0;
 		border-left: 2px solid #8fa0aa;
 	}
-	.flow [data-step='you']::before {
+	.flow li[data-step='you']::before {
 		left: 25%;
 	}
-	.flow [data-step='you']::after {
+	.flow li[data-step='you']::after {
 		left: 75%;
 	}
 	.flow [data-step='you'] {
