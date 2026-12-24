@@ -49,7 +49,7 @@ interface CatalogEntry {
 	release?: { version: string; date: string; url: string };
 	en: { description: string };
 	es: { description: string };
-	caseStudy?: Both<{ problem: string; decision: string }>;
+	caseStudy?: Both<{ problem: string; built: string; decision: string; limitation: string }>;
 }
 
 export interface App extends Story {

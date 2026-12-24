@@ -1107,6 +1107,9 @@ footer.sheet {
 .cv article + article {
 	margin-top: 16px;
 }
+.cv li em {
+	margin-left: 0.35em;
+}
 .cv li {
 	position: relative;
 	padding-left: 1em;
@@ -1333,6 +1336,10 @@ footer.sheet {
 	.cv .dense {
 		columns: 2;
 		column-gap: 20pt;
+	}
+	.cv li::before {
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
 	}
 	.cv a {
 		text-decoration: none;

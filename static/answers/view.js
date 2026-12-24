@@ -87,7 +87,7 @@ textarea { display: block; width: 100%; min-height: 13rem; margin-top: .5rem; pa
 .line { margin-top: .375rem; font-size: 1.125rem; line-height: 1.55; overflow-wrap: anywhere; }
 .line + .line { margin-top: .75rem; }
 .small, .tags { margin-top: .375rem; font-size: .9375rem; color: var(--quiet); }
-mark { padding-block: .05em; box-shadow: 0 0 0 .12em color-mix(in oklab, var(--accent) 26%, var(--ground));  border-radius: .2em; background: color-mix(in oklab, var(--accent) 26%, var(--ground)); color: inherit; font-weight: 650; }
+mark { padding-block: .05em; box-shadow: 0 0 0 .12em var(--lit);  background: var(--lit); color: var(--on-lit); font-weight: 650; }
 .lead { font-size: clamp(1.25rem, 2.6cqi, 1.75rem); line-height: 1.35; letter-spacing: -.012em; max-width: 34em; text-wrap: pretty; }
 .big { display: grid; gap: 2rem 1.75rem; margin-top: 1.5rem; }
 .card { min-width: 0; }

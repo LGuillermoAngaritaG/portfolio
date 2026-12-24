@@ -497,7 +497,7 @@ export function engine(facts) {
 	// Where the found words are in a sentence, to mark them.
 	function marks(text, keys) {
 		const wanted = new Set(keys);
-		return keysOf(text).filter(token => wanted.has(token.key) || (IMPLIES[token.key.slice(1)] ?? []).some(more => wanted.has(`#${more}`)) || (token.parts ?? []).some(part => wanted.has(`~${stem(part.word)}`)) || (SHORT_NAMES[token.word] && wanted.has(`#${SHORT_NAMES[token.word]}`) && /^[A-Z]/.test(token.raw))).map(token => [token.start, token.end]);
+		return keysOf(text).filter(token => token.word.length > 1 || SHORT_NAMES[token.word] ? wanted.has(token.key) || (IMPLIES[token.key.slice(1)] ?? []).some(more => wanted.has(`#${more}`)) || (token.parts ?? []).some(part => wanted.has(`~${stem(part.word)}`)) || (SHORT_NAMES[token.word] && wanted.has(`#${SHORT_NAMES[token.word]}`) && /^[A-Z]/.test(token.raw)) : false).map(token => [token.start, token.end]);
 	}
 
 	return { answer, compare, marks, items, of, first, start, now, contacts: facts.contacts, name: facts.name };

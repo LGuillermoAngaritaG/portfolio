@@ -231,7 +231,7 @@ export const ASKS = {
 
 // Personal questions the portfolio does not answer. Some of these words also mean something else in it
 // ("live previews", "driver's license"), so alone they never count as found.
-export const PERSONAL = `day days dia dias favorite favourite favorito favorita preferido live lives living based location located address city country move relocate relocation remote remotely onsite travel age old
+export const PERSONAL = `colombian colombiano colombiana day days dia dias favorite favourite favorito favorita preferido live lives living based location located address city country move relocate relocation remote remotely onsite travel age old
 birthday married marry single wife husband partner children kids family salary rate price cost money earn pay visa sponsorship citizenship nationality
 passport available availability notice hobby hobbies religion politics health speak speaks spoken fluent language languages english spanish french german
 driver driving smoke pet pets tall weight reference references vive vivir ubicado ubicacion direccion ciudad pais edad anios nacio cumpleanos casado casada soltero

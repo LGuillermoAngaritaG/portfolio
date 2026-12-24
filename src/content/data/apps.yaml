@@ -213,8 +213,8 @@
     en: Food apps ask you to be an accountant. Most people stop after three days.
     es: Las apps de comida te piden ser contador. Casi todo el mundo abandona a los tres días.
   decision:
-    en: One line, written the way you say it, in English or Spanish. It knows 400 foods, many of them Colombian. No calorie goals and no red numbers. When it does not know, it says so.
-    es: Una sola línea, escrita como la dices, en español o en inglés. Conoce 400 alimentos, muchos colombianos. Sin metas de calorías ni números en rojo. Cuando no sabe, lo dice.
+    en: One line, written the way you say it. It knows 400 foods, many of them Colombian. No calorie goals and no red numbers. When it does not know, it says so.
+    es: Una sola línea, escrita como la dices. Conoce 400 alimentos, muchos colombianos. Sin metas de calorías ni números en rojo. Cuando no sabe, lo dice.
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
@@ -274,7 +274,7 @@
           es: '20 años de precios diarios, en un portátil'
         }
     - en: Worthless rules that it calls good
-      es: Reglas sin valor que llama buenas
+      es: Reglas sin valor que da por buenas
       now: under 0.1%
       how:
         {
@@ -282,7 +282,7 @@
           es: '14,200 pruebas donde se sabía la verdad'
         }
     - en: Clearly good rules that it calls good
-      es: Reglas claramente buenas que llama buenas
+      es: Reglas claramente buenas que da por buenas
       now: about half
       how: { en: the price of being strict, es: el precio de ser estricto }
   race: [6.5, 0.52]
@@ -1007,8 +1007,8 @@
     en: An AI agent repeats the same mistakes until somebody writes down how the work is done.
     es: Un agente de IA repite los mismos errores hasta que alguien escribe cómo se hace el trabajo.
   decision:
-    en: 'Small plugins for Claude Code, one for each job: Python projects, diagrams, plain English, style checks and video. Anybody can install them.'
-    es: 'Plugins pequeños para Claude Code, uno por oficio: proyectos de Python, diagramas, inglés sencillo, revisión de estilo y video. Cualquiera los puede instalar.'
+    en: 'Small plugins for Claude Code, one for each job: Python projects, diagrams, simple writing, style checks and video. Anybody can install them.'
+    es: 'Plugins pequeños para Claude Code, uno por oficio: proyectos de Python, diagramas, textos sencillos, revisión de estilo y video. Cualquiera los puede instalar.'
   numbers: []
 
 - id: scraping-pipeline

@@ -1,4 +1,4 @@
-import { apps, measure, numbers } from './site';
+import { apps, measure, numbers, type Both } from './site';
 import { SITE, data, email, lines, links, moment, name, plain, section } from './career';
 
 type Fact = [string, string | 0] | [string, string | 0, 1];
@@ -57,6 +57,15 @@ export function facts() {
 		(a, b) => Number(first.includes(b.id)) - Number(first.includes(a.id))
 	)) {
 		const release = app.catalog?.release;
+		const built = app.catalog?.caseStudy;
+		const access: Both = app.source
+			? app.catalog?.source.license
+				? {
+						en: `Open source · ${app.catalog.source.license}.`,
+						es: `Código abierto · ${app.catalog.source.license}.`
+					}
+				: { en: 'Public source, without a license.', es: 'Código público, sin licencia.' }
+			: { en: 'Private source.', es: 'Código privado.' };
 		add(
 			app.type === 'games' ? 'game' : 'project',
 			app.name,
@@ -70,8 +79,11 @@ export function facts() {
 						`${line[lang]}: ${line.before ? `${measure(line.before, lang)} ${of} ` : ''}${measure(line.now, lang)} (${numbers(line.how[lang], lang)}).`;
 					return [said('en', '→'), said('es', '→')];
 				}),
-				...(app.problem.en ? [both(app.problem.en, app.problem.es)] : []),
+				...(built?.en.built ? [both(built.en.built, built.es.built)] : []),
 				...(app.not?.en ?? []).map((line, i) => both(line, app.not!.es[i], true)),
+				...(built?.en.limitation ? [both(built.en.limitation, built.es.limitation, true)] : []),
+				both(access.en, access.es, true),
+				...(app.catalog?.platforms ?? []).map(({ en, es }) => both(`${en}.`, `${es}.`, true)),
 				...(app.online
 					? []
 					: [
@@ -86,7 +98,7 @@ export function facts() {
 				id: app.id,
 				group: app.group,
 				first: first.includes(app.id),
-				tags: app.tags,
+				tags: [...new Set([...app.tags, ...(app.catalog?.tags ?? [])])],
 				names: app.catalog?.aliases ?? [],
 				...(app.name_es ? { title_es: app.name_es } : {}),
 				...(app.url ? { site: app.url } : {}),
