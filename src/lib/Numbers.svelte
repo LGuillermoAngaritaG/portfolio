@@ -28,18 +28,3 @@
 		</li>
 	{/each}
 </ul>
-{#if app.race}
-	<div class="race" data-race={app.race.join(' ')} hidden>
-		<button type="button" class="quiet" data-start={t.race} data-stop={t.raceStop}>{t.race}</button>
-		<span class="small">{t.raceNote}</span>
-		<div class="track">
-			{#each app.race as seconds, i (i)}
-				<p>
-					<span>{i ? t.new : t.old}</span><i class:now={i === 1}></i><output
-						>{measure(`${seconds} s`, lang)}</output
-					>
-				</p>
-			{/each}
-		</div>
-	</div>
-{/if}

@@ -25,6 +25,11 @@ export default ts.config(
 		rules: { 'no-undef': 'off' }
 	},
 	{
+		// Plain browser code that the build also uses to draw the sheets.
+		files: ['static/js/toys/*.js'],
+		rules: { '@typescript-eslint/ban-ts-comment': 'off' }
+	},
+	{
 		files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
 		ignores: ['eslint.config.js', 'svelte.config.js'],
 		languageOptions: {

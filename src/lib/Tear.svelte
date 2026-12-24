@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import { picture, type App, type Lang } from './site';
+	import { measure, picture, type App, type Lang } from './site';
 	import { TEXT } from './text';
 
 	let { app, lang }: { app: App; lang: Lang } = $props();
@@ -12,6 +12,7 @@
 		old: app.online || !app.today ? t.old : t.oldOnline,
 		new: app.online ? t.new : t.waiting
 	});
+	const said = $derived(app.race?.map((seconds) => measure(`${seconds.toFixed(1)} s`, lang)));
 </script>
 
 {#snippet shot(kind: 'old' | 'new')}
@@ -38,6 +39,7 @@
 				<i class="rip"></i>
 				<div class="paper">{@render shot('old')}</div>
 			</div>
+			{#if said}<b class="clock left" hidden></b><b class="clock right" hidden></b>{/if}
 			<span class="tag left" aria-hidden="true">{names.old}</span>
 			<span class="tag right" aria-hidden="true">{names.new}</span>
 		</div>
@@ -45,5 +47,11 @@
 			<span class="unseen">{t.tearHandle}</span>
 			<input type="range" min="0" max="100" value="50" />
 		</label>
+		{#if app.race && said}
+			<p class="race" data-race={app.race.join(' ')} hidden>
+				<button type="button" class="button" data-stop={t.raceStop}>{t.race}</button>
+				<span>{t.old}: <b>{said[0]}</b>. {t.new}: <b>{said[1]}</b>. {t.raceNote}</span>
+			</p>
+		{/if}
 	</div>
 {/if}

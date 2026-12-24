@@ -1,8 +1,9 @@
 # Which version can people open today?
 #
-#   next    the new version is not published yet. The page shows it as "Next version"
-#           and links to what works today.
-#   online  the new version is published. The page drops the "Next version" note and links to it.
+#   next    the new version is not published yet. The page says "Online. New version soon" and
+#           links to what works today. An app with only public code says that, and an app with
+#           nothing public says "Not online yet".
+#   online  the new version is published. The page says "Online" and links to it.
 #
 # To change one: write the other word, commit, push. Nothing else.
 # An app that never had a public address also needs one in apps.yaml ("open:") before it goes online.

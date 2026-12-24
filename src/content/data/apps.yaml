@@ -3,14 +3,17 @@
 # say       the sentence on the sheet: what the app does
 # today     what people can open today, while the new version waits (see online.yaml)
 # numbers   only measured ones: what, before, now, how. Write "." for decimals and "," for thousands; Spanish turns them around.
-# race      [before, now] in seconds, for the bars drawn in real time
+# race      [before, now] in seconds, the slower end of a range, for "Feel the wait"
+# strong    a larger row in the list
+# part_of   the app that this one became a part of: it leaves the list and keeps its page
 # open      an address, only for apps that are not in canonical-projects.json. "source" is the public code.
 # Links, licence, platforms and release come from canonical-projects.json.
 
 - id: la-cuadra
   name: La Cuadra
-  paper: teja
+  paper: cielo
   group: data
+  strong: true
   tags: [Machine Learning, Web Scraping, Databricks, MLOps, Python]
   source: https://github.com/LGuillermoAngaritaG/scraping_listings
   say:
@@ -64,6 +67,7 @@
   name: Quire Writer
   paper: marino
   group: agents
+  strong: true
   tags: [Agents, Desktop App, Typst, LaTeX]
   say:
     en: Your agent edits in red. You decide.
@@ -85,7 +89,16 @@
       es: Oprimir una tecla en un documento de 200 páginas
       before: 196 ms
       now: 5 ms
-      how: { en: 'on a busy Mac, middle value', es: 'en un Mac ocupado, valor del medio' }
+      how:
+        {
+          en: 'the page alone, on a busy Mac, middle value. In the real app a key shows in 3 ms, 16 ms at worst',
+          es: 'solo la página, en un Mac ocupado, valor del medio. En la app real una tecla aparece en 3 ms, 16 ms en el peor caso'
+        }
+    - en: Memory of the preview
+      es: Memoria de la vista previa
+      before: 3,600 MB
+      now: 140 to 280 MB
+      how: { en: on a Mac, es: en un Mac }
     - en: Buttons on the screen while you write
       es: Botones en pantalla mientras escribes
       before: '40'
@@ -197,7 +210,7 @@
 
 - id: smart-nutrition
   name: Smart Nutrition
-  paper: marino
+  paper: ocre
   group: daily
   tags: [Vision Language Models, Web App, Offline]
   say:
@@ -230,7 +243,7 @@
           en: 'simulated slow phone, the AI replaced by a fixed wait of 1.5 s',
           es: 'celular lento simulado, la IA reemplazada por una espera fija de 1.5 s'
         }
-  race: [21.7, 5.6]
+  race: [4.1, 1.5]
   not:
     en:
       [
@@ -245,9 +258,11 @@
 
 - id: simple-backtest
   name: Simple Backtest
-  paper: noche
+  paper: hueso
   group: data
+  strong: true
   tags: [Python, Statistics, Time Series, Optimization]
+  open: https://simple-backtest.andesprit.com/
   say:
     en: It tells you when your profit is probably luck.
     es: Te dice cuándo tu ganancia es probablemente suerte.
@@ -285,7 +300,6 @@
       es: Reglas claramente buenas que da por buenas
       now: about half
       how: { en: the price of being strict, es: el precio de ser estricto }
-  race: [6.5, 0.52]
   not:
     en:
       [
@@ -304,6 +318,7 @@
   name: Deep Researcher
   paper: hueso
   group: agents
+  strong: true
   tags: [Language Models, RAG, Local Models, Evaluation]
   say:
     en: Every sentence shows what holds it up.
@@ -335,7 +350,6 @@
       before: '4'
       now: '1'
       how: { en: counted, es: contados }
-  race: [31, 13]
   not:
     en:
       [
@@ -370,7 +384,12 @@
       es: Primera vez que abre en un celular lento
       before: 12.7 s
       now: 1.0 s
-      how: { en: simulated slow phone, es: celular lento simulado }
+      how: { en: 'the installed page, simulated slow phone', es: 'la página instalada, celular lento simulado' }
+    - en: First proof that the results are the same
+      es: Primera prueba de que los resultados son iguales
+      before: 60 s
+      now: 3.7 s
+      how: { en: the installed version, es: la versión instalada }
     - en: Random notebooks with the same results after cleaning
       es: Notebooks al azar con los mismos resultados después de limpiar
       now: '14,400'
@@ -419,7 +438,6 @@
       before: 654 KB
       now: 166 KB
       how: { en: compressed files, es: archivos comprimidos }
-  race: [42, 0.1]
   not:
     en: [The iPhone app cannot schedule its notifications yet.]
     es: [La app de iPhone todavía no puede programar sus avisos.]
@@ -428,6 +446,7 @@
   name: Audio Whisperer
   paper: teja
   group: voice
+  strong: true
   tags: [Text to Speech, On-Device Models, Browser]
   say:
     en: Drop in a novel. Take home an audiobook.
@@ -595,7 +614,6 @@
       es: Pruebas automáticas
       now: '199'
       how: { en: counted in the repository, es: contadas en el repositorio }
-  race: [83.8, 6.6]
   not:
     en:
       [
@@ -639,7 +657,6 @@
       before: 63 KB
       now: 0 KB
       how: { en: compressed files, es: archivos comprimidos }
-  race: [1.8, 0.3]
   not:
     en:
       [
@@ -656,7 +673,9 @@
   name: Flow Atelier
   paper: noche
   group: agents
+  strong: true
   tags: [Agents, Workflow Automation, Developer Tools]
+  open: https://flow-atelier.andesprit.com/
   say:
     en: Agents run in your order, and wait for your yes.
     es: Los agentes corren en tu orden y esperan tu sí.
@@ -687,7 +706,6 @@
       before: 2.5 s
       now: 1.3 s
       how: { en: simulated slow phone, es: celular lento simulado }
-  race: [8.7, 0.24]
   not:
     en: [A flow can run commands on your computer. Read a package before you run it.]
     es: [Un flujo puede ejecutar comandos en tu computador. Lee un paquete antes de correrlo.]
@@ -720,7 +738,6 @@
       before: 2.8 s
       now: 1.0 s
       how: { en: simulated slow phone, es: celular lento simulado }
-  race: [2.8, 1.0]
   not:
     en: [It is a public beta., 'Windows is a preview, with captions only.']
     es: [Es una beta pública., 'Windows es una vista previa, solo con subtítulos.']
@@ -729,6 +746,7 @@
   name: Day Conductor
   paper: hueso
   group: daily
+  strong: true
   tags: [Web App, Mobile App, Offline, Sync]
   say:
     en: Finish a task and a tree grows on your farm.
@@ -757,14 +775,13 @@
       before: '82'
       now: '46'
       how: { en: counted by hand, es: contados a mano }
-  race: [7.9, 2.7]
   not:
     en: [The phone and Mac apps do not have the farm yet.]
     es: [Las apps de celular y de Mac todavía no tienen la finca.]
 
 - id: chord-changes
   name: Chord Changes
-  paper: marino
+  paper: teja
   group: voice
   tags: [Audio Processing, Games, Web App]
   say:
@@ -847,12 +864,12 @@
     - en: Automatic tests
       es: Pruebas automáticas
       before: '11'
-      now: '128'
+      now: '157'
       how: { en: against a pretend Amazon, es: contra un Amazon simulado }
   not:
-    en: [The new version has never run on the real Amazon. Every test used a pretend one.]
+    en: ['It ran from start to end on a real Ubuntu with a real OpenFOAM, but never on the real Amazon.']
     es:
-      [La versión nueva nunca ha corrido en el Amazon real. Todas las pruebas usaron uno simulado.]
+      ['Corrió de principio a fin en un Ubuntu real con un OpenFOAM real, pero nunca en el Amazon real.']
 
 - id: mi-novena
   name: Mi Novena
@@ -890,7 +907,6 @@
           en: 'each melody checked against two published sources',
           es: 'cada melodía revisada con dos fuentes publicadas'
         }
-  race: [1.4, 0.8]
   not:
     en: [Not tried yet on a real old phone.]
     es: [Todavía no se ha probado en un celular viejo real.]
@@ -957,6 +973,11 @@
     en: The script is the video. Each word lands on its moment, each cut lands on the music, and when you change a sentence only that part is made again. The voice and the video are made on your own Mac.
     es: El guion es el video. Cada palabra cae en su momento, cada corte cae con la música y, si cambias una frase, solo se rehace esa parte. La voz y el video se hacen en tu propio Mac.
   numbers:
+    - en: Make a video of 54 seconds
+      es: Hacer un video de 54 segundos
+      before: 103 s
+      now: 49 s
+      how: { en: on a Mac, es: en un Mac }
     - en: Make the video again after changing one line
       es: Rehacer el video después de cambiar una línea
       before: 103 s
@@ -966,7 +987,6 @@
           en: 'the whole video against one changed line, on a Mac',
           es: 'el video completo contra una línea cambiada, en un Mac'
         }
-  race: [103, 26]
   not:
     en:
       ['New drawings still need an outside service (Codex).', It makes vertical short videos only.]
@@ -1015,6 +1035,7 @@
   name: Scraping Pipeline
   paper: hueso
   group: data
+  part_of: la-cuadra
   tags: [Web Scraping, Data Engineering, Browser Automation]
   say:
     en: The machine under La Cuadra.
@@ -1031,6 +1052,7 @@
   name: Property Scraping Demo
   paper: teja
   group: data
+  part_of: la-cuadra
   tags: [Web Scraping, Python]
   say:
     en: The first small try.

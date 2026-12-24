@@ -5,7 +5,7 @@ import { isPublished } from './publication';
 
 export type Lang = 'en' | 'es';
 export type Both<T = string> = { en: T; es: T };
-export type Paper = 'marino' | 'hueso' | 'salvia' | 'ocre' | 'noche' | 'teja';
+export type Paper = 'cielo' | 'marino' | 'hueso' | 'salvia' | 'ocre' | 'noche' | 'teja';
 export type Group = 'agents' | 'data' | 'voice' | 'daily' | 'dev' | 'games';
 
 interface Measure extends Both {
@@ -31,6 +31,10 @@ interface Story {
 	numbers: Measure[];
 	race?: [number, number];
 	not?: Both<string[]>;
+	/** Shown larger in the list. */
+	strong?: boolean;
+	/** The id of the app that this one became a part of. It keeps its page but leaves the list. */
+	part_of?: string;
 	open?: string;
 	source?: string;
 }
@@ -55,6 +59,8 @@ interface CatalogEntry {
 export interface App extends Story {
 	type: 'games';
 	path: string;
+	/** What people can open today: this version, an older one, only the code, or nothing. */
+	state: 'online' | 'older' | 'code' | 'none';
 	/** Never "online" without an address to open. */
 	online: boolean;
 	url?: string;
@@ -108,15 +114,21 @@ export const apps = [
 ].map((story) => {
 	const entry = entries.find((candidate) => candidate.id === story.id);
 	const url = story.open ?? entry?.urls.canonical ?? story.source;
+	const source = story.source ?? entry?.urls.source;
+	const online = (switches[story.id] ?? (entry ? 'online' : 'next')) === 'online' && Boolean(url);
 	return {
 		...story,
 		path: `${story.type ?? 'projects'}/${story.id}/`,
-		online: (switches[story.id] ?? (entry ? 'online' : 'next')) === 'online' && Boolean(url),
+		state: online ? 'online' : !url ? 'none' : url === source ? 'code' : 'older',
+		online,
 		url,
-		source: story.source ?? entry?.urls.source,
+		source,
 		catalog: entry
 	} as App;
 });
+
+/** The apps of the lists. Parts of another app are only on the page of that app. */
+export const listed = apps.filter((item) => !item.part_of);
 
 export const app = (id: string) => apps.find((candidate) => candidate.id === id);
 

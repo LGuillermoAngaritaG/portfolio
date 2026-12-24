@@ -1,4 +1,4 @@
-// The whole page works without this file. It adds the pulling, the timers and the answers.
+// The whole page works without this file. It adds the pulling, the live sheets and the answers.
 const all = (selector, inside = document) => [...inside.querySelectorAll(selector)];
 const one = (selector, inside = document) => inside.querySelector(selector);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,12 +24,22 @@ for (const button of all('[data-print]')) {
 }
 
 // The pile: pull the top sheet away and it goes to the back.
+const lang = document.documentElement.lang;
+async function wake(toy) {
+	if (!toy || toy.dataset.woke) return;
+	toy.dataset.woke = 'yes';
+	const { start } = await import(`./toys/${toy.dataset.toy}.js`);
+	start(toy, lang);
+	toy.classList.add('alive');
+	// Results are read aloud only after somebody touched something.
+	const speak = () =>
+		all('[data-live]', toy).forEach((part) => part.setAttribute('aria-live', 'polite'));
+	for (const type of ['pointerdown', 'keydown'])
+		toy.addEventListener(type, speak, { once: true, capture: true });
+}
 function startPile(pile) {
 	const leaves = all('.leaf', pile);
-	const play = one('[data-play]', pile);
-	let playing = !calm.matches;
-	let seen = true;
-	let timer;
+	let touched = false;
 	let held;
 
 	const top = () => leaves.find((leaf) => leaf.dataset.at === '0');
@@ -44,6 +54,7 @@ function startPile(pile) {
 		leaf.style.transform = `translateX(${way * 112}%) rotate(${way * 4}deg)`;
 		for (const other of leaves) if (other !== leaf) place(other, other.dataset.at - 1);
 		place(leaf, leaves.length - 1);
+		wake(one('[data-toy]', top()));
 		setTimeout(
 			() => {
 				leaf.classList.add('held');
@@ -53,30 +64,17 @@ function startPile(pile) {
 			},
 			calm.matches ? 0 : 320
 		);
-		wait();
-	}
-	function wait() {
-		clearTimeout(timer);
-		if (playing && seen && !document.hidden) timer = setTimeout(() => pull(1), 6500);
-	}
-	function setPlaying(value) {
-		playing = value;
-		play.classList.toggle('off', !playing);
-		play.setAttribute('aria-label', playing ? play.dataset.pause : play.dataset.go);
-		pile.setAttribute('aria-live', playing ? 'off' : 'polite');
-		wait();
 	}
 
 	pile.addEventListener('pointerdown', (event) => {
-		if (event.target.closest('.turn')) return;
-		setPlaying(false);
+		touched = true;
+		if (event.target.closest('.turn, [data-keep]')) return;
 		const leaf = event.target.closest('.leaf');
 		if (event.button || !leaf || leaf.dataset.at !== '0') return;
 		held = {
 			leaf,
 			id: event.pointerId,
 			x: event.clientX,
-			y: event.clientY,
 			time: event.timeStamp,
 			moved: 0
 		};
@@ -111,32 +109,32 @@ function startPile(pile) {
 	pile.addEventListener('pointerup', drop);
 	pile.addEventListener('pointercancel', drop);
 	pile.addEventListener('dragstart', (event) => event.preventDefault());
-	pile.addEventListener('focusin', (event) => {
-		if (!event.target.closest('[data-play]') && event.target.matches(':focus-visible'))
-			setPlaying(false);
-	});
-	one('[data-next]', pile).addEventListener('click', () => {
-		setPlaying(false);
-		pull(1);
-	});
-	play.addEventListener('click', () => setPlaying(!playing));
-	document.addEventListener('visibilitychange', wait);
-	new IntersectionObserver(([entry]) => {
-		seen = entry.isIntersecting;
-		wait();
-	}).observe(pile);
+	pile.addEventListener('focusin', () => (touched = true));
+	one('[data-next]', pile).addEventListener('click', () => pull(1));
 
-	// The picture of the second sheet comes after the first one is there.
-	const ready = () => pile.classList.add('ready');
+	// After the first sheet is there: its code, the pictures of the second one, and a small lift
+	// that shows that there is more under it.
+	const ready = () => {
+		pile.classList.add('ready');
+		wake(one('[data-toy]', top()));
+		if (calm.matches) return;
+		setTimeout(() => {
+			if (touched || scrollY > innerHeight / 2) return;
+			const lift = 'translateX(56px) rotate(2deg)';
+			top().animate([{}, { transform: lift, offset: 0.4 }, { transform: lift, offset: 0.55 }, {}], {
+				duration: 1100,
+				easing: 'ease-in-out'
+			});
+		}, 1200);
+	};
 	if (document.readyState === 'complete') ready();
 	else addEventListener('load', ready, { once: true });
 	one('.turn', pile).hidden = false;
-	setPlaying(playing);
 }
 for (const pile of all('[data-pile]')) startPile(pile);
 
 // The old version over the new one
-for (const [index, tear] of all('[data-tear]').entries()) {
+for (const tear of all('[data-tear]')) {
 	const stage = one('.stage', tear);
 	const grip = one('.grip', tear);
 	const input = one('input', grip);
@@ -170,55 +168,42 @@ for (const [index, tear] of all('[data-tear]').entries()) {
 		stage.addEventListener(end, () => (holding = false));
 	stage.addEventListener('dragstart', (event) => event.preventDefault());
 
-	// The first one opens itself once, to show how it works.
-	if (index === 0 && !calm.matches) {
-		show(100);
-		const watch = new IntersectionObserver(
-			([entry]) => {
-				if (!entry.isIntersecting) return;
-				watch.disconnect();
-				if (!holding) show(50, true);
-			},
-			{ threshold: 0.45 }
-		);
-		watch.observe(stage);
-	}
-}
-
-// Both bars take as long as the real thing took.
-for (const race of all('[data-race]')) {
+	// Both versions load again, side by side, and each one takes as long as it really took.
+	const race = one('[data-race]', tear);
+	if (!race) continue;
 	const button = one('button', race);
 	const seconds = race.dataset.race.split(' ').map(Number);
-	const bars = all('.track i', race);
-	const clocks = all('output', race);
-	const final = clocks.map((clock) => clock.textContent);
-	const comma = document.documentElement.lang === 'es' ? ',' : '.';
-	let running = [];
+	const clocks = all('.clock', stage);
+	const label = button.textContent;
+	const comma = lang === 'es' ? ',' : '.';
+	let frame = 0;
 	race.hidden = false;
 	const stop = () => {
-		running.forEach((animation) => animation.cancel());
-		running = [];
-		clocks.forEach((clock, i) => (clock.textContent = final[i]));
-		button.textContent = button.dataset.start;
+		cancelAnimationFrame(frame);
+		frame = 0;
+		tear.classList.remove('wait-0', 'wait-1');
+		button.textContent = label;
 	};
 	button.addEventListener('click', () => {
-		if (running.length) return stop();
+		if (frame) {
+			for (const clock of clocks) clock.hidden = true;
+			return stop();
+		}
+		show(50, true);
 		button.textContent = button.dataset.stop;
-		running = bars.map((bar, i) =>
-			bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], seconds[i] * 1000)
-		);
-		const mine = running;
-		const tick = () => {
-			if (running !== mine) return;
-			const at = Math.max(...mine.map((animation) => Number(animation.currentTime ?? 0))) / 1000;
+		const from = performance.now();
+		const tick = (time) => {
+			const passed = Math.max(0, time - from) / 1000;
 			clocks.forEach((clock, i) => {
-				clock.textContent =
-					mine[i].playState === 'finished' ? final[i] : `${at.toFixed(1).replace('.', comma)} s`;
+				const waiting = passed < seconds[i];
+				tear.classList.toggle(`wait-${i}`, waiting);
+				clock.hidden = false;
+				clock.textContent = `${Math.min(passed, seconds[i]).toFixed(1).replace('.', comma)} s`;
 			});
-			if (mine.every((animation) => animation.playState === 'finished')) stop();
-			else requestAnimationFrame(tick);
+			if (passed < Math.max(...seconds)) frame = requestAnimationFrame(tick);
+			else stop();
 		};
-		requestAnimationFrame(tick);
+		frame = requestAnimationFrame(tick);
 	});
 }
 
@@ -236,7 +221,7 @@ for (const box of all('[data-answers]')) {
 			import(`${from}/words.js`)
 		]);
 		const typed = box.shadowRoot && one('input', box.shadowRoot)?.value;
-		const answers = start(box, { facts, language: document.documentElement.lang });
+		const answers = start(box, { facts, language: lang });
 		if (typed) answers.ask(typed);
 	};
 	new IntersectionObserver(

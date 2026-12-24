@@ -1,4 +1,4 @@
-import { apps, measure, numbers, type Both } from './site';
+import { listed, measure, numbers, type Both } from './site';
 import { SITE, data, email, lines, links, moment, name, plain, section } from './career';
 
 type Fact = [string, string | 0] | [string, string | 0, 1];
@@ -53,7 +53,7 @@ export function facts() {
 		});
 
 	const first = ['quire-writer', 'la-cuadra', 'web-editor'];
-	for (const app of [...apps].sort(
+	for (const app of [...listed].sort(
 		(a, b) => Number(first.includes(b.id)) - Number(first.includes(a.id))
 	)) {
 		const release = app.catalog?.release;

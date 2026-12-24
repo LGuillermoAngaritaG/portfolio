@@ -7,8 +7,21 @@
 	import Status from './Status.svelte';
 	import Tear from './Tear.svelte';
 	import Top from './Top.svelte';
-	import { SITE, data, email, lines, links, name, plain, section, text, when } from './career';
-	import { app, apps, numbers, type App, type Group, type Lang } from './site';
+	import Toy, { TOYS } from './Toy.svelte';
+	import {
+		SITE,
+		data,
+		email,
+		lines,
+		links,
+		moment,
+		name,
+		plain,
+		section,
+		text,
+		when
+	} from './career';
+	import { app, listed, numbers, picture, type App, type Group, type Lang } from './site';
 	import { TEXT } from './text';
 
 	let { lang, answers }: { lang: Lang; answers: string } = $props();
@@ -18,13 +31,29 @@
 	const pick = (ids: string) => ids.split(' ').map((id) => app(id)!);
 	// Sheets of the pile, in order. Two neighbors never have the same paper.
 	const pile = pick(
-		'quire-writer la-cuadra smart-pomodoro audio-whisperer self-hosted-research jetbreak whisper-pal fairsplit'
+		'la-cuadra day-conductor fairsplit chord-changes jetbreak smart-nutrition quire-writer simple-backtest dictaria flow-atelier'
 	);
 	// The strongest pairs of before and now. The others are on the page of each project.
 	const pairs = pick(
 		'la-cuadra quire-writer web-editor fairsplit smart-nutrition simple-backtest self-hosted-research jupyter-improver smart-pomodoro audio-whisperer'
 	);
 	const groups: Group[] = ['agents', 'data', 'voice', 'daily', 'games', 'dev'];
+	// The strong ones come first and are larger.
+	const rows = (group: Group) =>
+		listed
+			.filter((item) => item.group === group)
+			.sort((a, b) => Number(Boolean(b.strong)) - Number(Boolean(a.strong)));
+	const peek = (item: App) => picture(item.id, 'pic-s') ?? picture(item.id, 'pic');
+
+	// The jobs, as wide as they were long.
+	const jobs = section('Experience').map((job) => {
+		const [from, to] = job.date.split(' - ');
+		return {
+			company: job.title.split(' | ')[0].replace(' University', ''),
+			from: moment(from)!,
+			to: moment(to) ?? new Date().getFullYear() + new Date().getMonth() / 12
+		};
+	});
 	const label = (item: App) => (lang === 'es' && item.name_es) || item.name;
 
 	const person = {
@@ -60,6 +89,22 @@
 				<a class="button" href="mailto:{email}">{t.write}</a>
 				<a class="quiet" href="{to}cv/">{t.cv}</a>
 			</p>
+			<div class="proof">
+				{#each [t.years, t.built] as [big, small] (big)}<p>
+						<b>{big}</b> <span>{small}</span>
+					</p>{/each}
+				<a
+					class="path"
+					href="#experience"
+					aria-label="{t.path}: {jobs.map((job) => job.company).join(', ')}"
+				>
+					{#each [...jobs].reverse() as job, i (job.company)}<span
+							class="job{i}"
+							style="flex-grow: {(job.to - job.from).toFixed(1)}"
+							><b>{job.company}</b>{Math.floor(job.from)}</span
+						>{/each}
+				</a>
+			</div>
 		</div>
 		<div class="pile" role="group" aria-roledescription="carousel" aria-label={t.pile} data-pile>
 			{#each pile as item, i (item.id)}
@@ -69,8 +114,14 @@
 							<span class="label">{label(item)}</span>
 							<Status app={item} {lang} />
 						</p>
-						<h2>{item.say[lang]}</h2>
-						<div class="shot"><Pic app={item} {lang} eager={i === 0} kind="phone" lifted /></div>
+						<h2>
+							{#each item.say[lang].split(/(?<=[.?]) /) as sentence, k (sentence)}
+								{#if k}{/if}<span>{sentence}</span>
+							{/each}
+						</h2>
+						{#if TOYS.includes(item.id)}<Toy id={item.id} {lang} />{:else}<div class="shot">
+								<Pic app={item} {lang} kind="phone" lifted />
+							</div>{/if}
 						<a class="more" href="{to}{item.path}"
 							>{t.more}<span class="unseen">: {label(item)}</span></a
 						>
@@ -79,14 +130,6 @@
 			{/each}
 			<p class="turn" hidden>
 				<button type="button" class="button" data-next>{t.next}</button>
-				<button
-					type="button"
-					class="round"
-					data-play
-					data-pause={t.pause}
-					data-go={t.play}
-					aria-label={t.pause}><i></i></button
-				>
 			</p>
 		</div>
 	</section>
@@ -144,12 +187,21 @@
 				<div class="group" id={group === 'games' ? 'games' : undefined}>
 					<h3>{t.groups[group]}</h3>
 					<ul>
-						{#each apps.filter((item) => item.group === group) as item (item.id)}
-							<li>
+						{#each rows(group) as item (item.id)}
+							{@const image = peek(item)}
+							<li class:strong={item.strong}>
 								<a class="row {item.paper}" href="{to}{item.path}">
 									<strong>{label(item)}</strong>
 									<span>{item.say[lang]}</span>
 									<Status app={item} {lang} />
+									{#if image}<img
+											src="{base}/{image.src}"
+											width={image.width}
+											height={image.height}
+											alt=""
+											loading="lazy"
+											decoding="async"
+										/>{/if}
 								</a>
 							</li>
 						{/each}

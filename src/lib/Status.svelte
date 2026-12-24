@@ -3,7 +3,8 @@
 	import type { App, Lang } from './site';
 
 	let { app, lang }: { app: App; lang: Lang } = $props();
-	const t = $derived(TEXT[lang]);
 </script>
 
-<span class="status" class:on={app.online}>{app.online ? t.online : t.waiting}</span>
+<span class="status" class:on={app.state === 'online' || app.state === 'older'}
+	>{TEXT[lang].state[app.state]}</span
+>

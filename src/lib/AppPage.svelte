@@ -8,7 +8,7 @@
 	import Tear from './Tear.svelte';
 	import Top from './Top.svelte';
 	import { SITE, name, when } from './career';
-	import { numbers, type App, type Lang } from './site';
+	import { app as find, apps, numbers, type App, type Lang } from './site';
 	import { TEXT } from './text';
 
 	let { lang, app, next }: { lang: Lang; app: App; next: App } = $props();
@@ -17,6 +17,8 @@
 	const label = $derived((lang === 'es' && app.name_es) || app.name);
 	const nextLabel = $derived((lang === 'es' && next.name_es) || next.name);
 	const entry = $derived(app.catalog);
+	const whole = $derived(app.part_of ? find(app.part_of) : undefined);
+	const parts = $derived(apps.filter((item) => item.part_of === app.id));
 	const onlyCode = $derived(app.url === app.source);
 	const license = $derived(entry?.source.license ?? null);
 	const iso = (date: string) => {
@@ -52,10 +54,15 @@
 		<div>
 			<p class="name"><span class="label">{label}</span> <Status {app} {lang} /></p>
 			<h1>{app.say[lang]}</h1>
-			{#if !app.online}
+			{#if whole}
+				<p class="lead">{t.partOf} <a href="{to}{whole.path}">{whole.name}</a>.</p>
+			{/if}
+			{#if app.state === 'none'}
+				<p class="lead">{t.notYet}</p>
+			{:else if app.state !== 'online'}
 				<p class="lead">
-					{t.waitingLong}
-					{#if app.today}{t.todayIs}
+					{t.shownNew}
+					{#if app.today}{app.state === 'code' ? t.todayCode : t.today}
 						{app.today[lang].charAt(0).toLowerCase() + app.today[lang].slice(1)}{/if}
 				</p>
 			{/if}
@@ -95,6 +102,15 @@
 					<h2>{t.not}</h2>
 					<ul class="dots">
 						{#each app.not[lang] as line (line)}<li>{numbers(line, lang)}</li>{/each}
+					</ul>
+				</section>
+			{/if}
+			{#if parts.length}
+				<section>
+					<h2>{t.parts}</h2>
+					<p class="lead">{t.partsText}</p>
+					<ul class="links">
+						{#each parts as part (part.id)}<li><a href="{to}{part.path}">{part.name}</a></li>{/each}
 					</ul>
 				</section>
 			{/if}

@@ -6,8 +6,11 @@ import { facts } from './answers';
 import { data, moment, section, when } from './career';
 import { posts } from './posts';
 import { isPublished } from './publication';
-import { apps, bars, measure, numbers, picture } from './site';
+import { apps, bars, listed, measure, numbers, picture } from './site';
 import { TEXT } from './text';
+import { split } from '../../static/js/toys/fairsplit.js';
+import { verdict } from '../../static/js/toys/la-cuadra.js';
+import { read } from '../../static/js/toys/smart-nutrition.js';
 
 const switches = yaml.load(readFileSync('src/content/data/online.yaml', 'utf8')) as Record<
 	string,
@@ -28,6 +31,19 @@ describe('online or next version', () => {
 			if (app.online) expect(app.url, app.id).toMatch(/^https:/);
 			if (switches[app.id]) expect(app.online && switches[app.id] === 'next', app.id).toBe(false);
 		}
+	});
+	it('the label follows what people can really open', () => {
+		const labels = Object.fromEntries(apps.map((app) => [app.id, app.state]));
+		if (switches['la-cuadra'] === 'next') expect(labels['la-cuadra']).toBe('code');
+		if (switches['fairsplit'] === 'next') expect(labels.fairsplit).toBe('older');
+		for (const app of apps) if (!app.url) expect(app.state, app.id).toBe('none');
+	});
+	it('a part of another app names an app that exists', () => {
+		for (const app of apps.filter((item) => item.part_of))
+			expect(
+				listed.map((item) => item.id),
+				app.id
+			).toContain(app.part_of);
 	});
 	it('every switch belongs to an app, and every story has a switch', () => {
 		expect(Object.keys(switches).sort()).toEqual(
@@ -125,7 +141,7 @@ describe('the answers', () => {
 	const { items } = facts();
 	it('know every app and every entry of the career', () => {
 		const count = (kind: string) => items.filter((item) => item.kind === kind).length;
-		expect(count('project') + count('game')).toBe(apps.length);
+		expect(count('project') + count('game')).toBe(listed.length);
 		expect(count('experience')).toBe(section('Experience').length);
 		expect(count('certification')).toBe(section('Certifications').length);
 		expect(count('publication')).toBe(section('Publications').length);
@@ -134,5 +150,37 @@ describe('the answers', () => {
 		expect(JSON.stringify([items, data])).not.toMatch(
 			/\+?57[\s-]?3\d{2}|\b3\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/
 		);
+	});
+});
+
+describe('the live sheets', () => {
+	it('La Cuadra judges a rent by the fair range', () => {
+		expect(verdict(4.8, 'en')).toEqual({
+			price: '$4,800,000',
+			head: '$670,000 over the fair range.',
+			rest: 'All 24 neighbors ask for less.'
+		});
+		expect(verdict(2, 'es').head).toBe('$400.000 por debajo de lo justo.');
+		expect(verdict(3, 'en').head).toBe('It is in the fair range.');
+	});
+	it('Smart Nutrition reads a line in both languages and says what it does not know', () => {
+		const names = (line: string, lang: string) =>
+			read(line, lang).found.map((food: { count: number; name: string }) => [
+				food.count,
+				food.name
+			]);
+		expect(names('2 arepas con queso y un café', 'es')).toEqual([
+			[2, 'arepa con queso'],
+			[1, 'café']
+		]);
+		expect(names('two eggs and half a pizza', 'en')).toEqual([
+			[2, 'egg'],
+			[0.5, 'pizza']
+		]);
+		expect(read('sushi', 'en').unknown).toEqual(['sushi']);
+	});
+	it('FairSplit is level by income and not level in halves', () => {
+		expect(split(62, false).map((one) => one.part)).toEqual([16, 16]);
+		expect(split(62, true).map((one) => one.part)).toEqual([13, 21]);
 	});
 });

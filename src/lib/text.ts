@@ -17,18 +17,24 @@ const en = {
 	home: 'Home',
 
 	pile: 'Some of the apps',
-	pull: 'Pull the sheet',
 	next: 'Next app',
-	pause: 'Pause',
-	play: 'Play',
+	years: ['6+', 'years of data science and AI in industry'],
+	built: ['50+', 'applications with language models, for clients around the world'],
+	path: 'Career, to scale',
 	more: 'Read more',
 
-	online: 'Online',
-	waiting: 'Next version',
-	private: 'Not public yet',
-	waitingLong: 'This is the next version. It is not published yet.',
-	todayIs: 'Online today:',
-	openToday: "Open today's version",
+	state: {
+		online: 'Online',
+		older: 'Online. New version soon',
+		code: 'Code is public. New version soon',
+		none: 'Not online yet'
+	},
+	waiting: 'New version',
+	shownNew: 'The picture shows the new version. It is not published yet.',
+	today: 'You can use this today:',
+	todayCode: 'You can read this today:',
+	notYet: 'It works on my computer. It is not online yet.',
+	openToday: 'Open what is online',
 	open: 'Open',
 	code: 'See the code',
 	download: 'Download',
@@ -42,7 +48,7 @@ const en = {
 	new: 'Now',
 	race: 'Feel the wait',
 	raceStop: 'Stop',
-	raceNote: 'Both bars run in real time.',
+	raceNote: 'Both versions load again, in real time.',
 	from: 'from',
 	to: 'to',
 
@@ -60,11 +66,11 @@ const en = {
 		games: 'Games'
 	} as Record<Group, string>,
 
-	howTitle: 'How I work.',
+	howTitle: 'I lead many AI agents at once.',
 	how: [
-		'Many of these apps got a new version in December 2026. AI agents wrote most of that code, many at the same time. I gave the goal and the rules.',
-		'Each app had its own branch and its own agent. Each agent had to bring pictures and measurements from before and after, and to say what still fails. The numbers on this page come from there.',
-		'Nothing goes online by itself. I publish. That is why some apps here say "Next version".'
+		'In December 2026, agents made new versions of 18 of these apps, many of them at the same time. Agents write most of that code. The idea, the rules and the last word are mine.',
+		'Each agent gets one goal, clear rules and its own branch. No agent can break the work of another one, and I can throw away a result that is not good enough.',
+		'I accept no claim without a measurement. Each agent has to bring pictures and numbers from before and after, and say what still fails. The numbers on this page come from there.'
 	],
 
 	careerTitle: 'Before the apps, and beside them.',
@@ -82,6 +88,9 @@ const en = {
 	numbersTitle: 'The numbers',
 	not: 'Not solved yet',
 	facts: 'Good to know',
+	parts: 'Where it comes from',
+	partsText: 'Two earlier projects became this one. Their pages and their code are still here.',
+	partOf: 'This project is now a part of',
 	works: 'Works on',
 	licence: 'License',
 	closed: 'The code is private.',
@@ -113,18 +122,24 @@ const es: typeof en = {
 	home: 'Inicio',
 
 	pile: 'Algunas de las apps',
-	pull: 'Arranca la hoja',
 	next: 'Siguiente app',
-	pause: 'Pausa',
-	play: 'Seguir',
+	years: ['6+', 'años de ciencia de datos e IA en la industria'],
+	built: ['50+', 'aplicaciones con modelos de lenguaje, para clientes de todo el mundo'],
+	path: 'Carrera, a escala',
 	more: 'Leer más',
 
-	online: 'En línea',
-	waiting: 'Próxima versión',
-	private: 'Todavía no es pública',
-	waitingLong: 'Esta es la próxima versión. Todavía no está publicada.',
-	todayIs: 'Hoy en línea:',
-	openToday: 'Abrir la versión de hoy',
+	state: {
+		online: 'En línea',
+		older: 'En línea. Pronto, versión nueva',
+		code: 'Código público. Pronto, versión nueva',
+		none: 'Todavía no está en línea'
+	},
+	waiting: 'Versión nueva',
+	shownNew: 'La imagen muestra la versión nueva. Todavía no está publicada.',
+	today: 'Esto ya lo puedes usar hoy:',
+	todayCode: 'Esto ya lo puedes leer hoy:',
+	notYet: 'Funciona en mi computador. Todavía no está en línea.',
+	openToday: 'Abrir lo que está en línea',
 	open: 'Abrir',
 	code: 'Ver el código',
 	download: 'Descargar',
@@ -138,7 +153,7 @@ const es: typeof en = {
 	new: 'Ahora',
 	race: 'Siente la espera',
 	raceStop: 'Parar',
-	raceNote: 'Las dos barras corren en tiempo real.',
+	raceNote: 'Las dos versiones cargan otra vez, en tiempo real.',
 	from: 'de',
 	to: 'a',
 
@@ -156,11 +171,11 @@ const es: typeof en = {
 		games: 'Juegos'
 	},
 
-	howTitle: 'Así trabajo.',
+	howTitle: 'Dirijo muchos agentes de IA a la vez.',
 	how: [
-		'Muchas de estas apps recibieron una versión nueva en diciembre de 2026. Agentes de IA escribieron la mayor parte de ese código, muchos al mismo tiempo. Yo puse la meta y las reglas.',
-		'Cada app tuvo su propia rama y su propio agente. Cada agente tenía que traer imágenes y mediciones de antes y después, y decir qué falla todavía. De ahí salen los números de esta página.',
-		'Nada sale en línea solo. Publico yo. Por eso algunas apps dicen «Próxima versión».'
+		'En diciembre de 2026, los agentes hicieron versiones nuevas de 18 de estas apps, muchas al mismo tiempo. Ellos escriben la mayor parte de ese código. La idea, las reglas y la última palabra son mías.',
+		'Cada agente recibe una meta, reglas claras y su propia rama. Ningún agente puede dañar el trabajo de otro, y puedo botar un resultado que no sea lo bastante bueno.',
+		'No acepto ninguna afirmación sin una medición. Cada agente tiene que traer imágenes y números de antes y después, y decir qué falla todavía. De ahí salen los números de esta página.'
 	],
 
 	careerTitle: 'Antes de las apps, y al lado de ellas.',
@@ -178,6 +193,9 @@ const es: typeof en = {
 	numbersTitle: 'Los números',
 	not: 'Lo que falta',
 	facts: 'Para saber',
+	parts: 'De dónde viene',
+	partsText: 'Dos proyectos anteriores se volvieron este. Sus páginas y su código siguen aquí.',
+	partOf: 'Este proyecto ahora es parte de',
 	works: 'Funciona en',
 	licence: 'Licencia',
 	closed: 'El código es privado.',

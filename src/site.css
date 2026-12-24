@@ -56,6 +56,12 @@ body,
 	--ink: var(--ground-ink);
 	--quiet: var(--ground-quiet);
 }
+/* The sky over La Cuadra. */
+.cielo {
+	--paper: #b9d0d3;
+	--ink: #16262f;
+	--quiet: #2f434d;
+}
 .marino {
 	--paper: #1b3a50;
 	--ink: #f6eedc;
@@ -344,6 +350,49 @@ body:has(.hero) .top {
 .who .acts {
 	margin-top: 28px;
 }
+/* Two facts and the career to scale, where a computer has room for them. */
+.proof {
+	display: grid;
+	gap: 14px;
+	margin-top: clamp(28px, 6vh, 64px);
+	max-width: 25rem;
+}
+.proof > p {
+	display: grid;
+	grid-template-columns: 5rem minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+	line-height: 1.35;
+}
+.proof > p b {
+	font: 800 3.5rem / 0.9 var(--display);
+}
+.path {
+	display: flex;
+	gap: 3px;
+	margin-top: 10px;
+	text-decoration: none;
+}
+.path span {
+	flex-basis: 0;
+	min-width: 0;
+	padding: 6px 0 0 10px;
+	font-size: 0.9375rem;
+	line-height: 1.35;
+	border-top: 14px solid #1b3a50;
+}
+.path b {
+	display: block;
+}
+.path .job1 {
+	border-color: #983f25;
+}
+.path .job2 {
+	border-color: #2c4f49;
+}
+.path:hover b {
+	text-decoration: underline;
+}
 .pile {
 	position: relative;
 	isolation: isolate;
@@ -411,13 +460,16 @@ body:has(.hero) .top {
 .leaf .in {
 	display: none;
 	height: 100%;
-	padding: 40px clamp(24px, 4vw, 64px) 0 clamp(20px, 3vw, 44px);
+	--side: clamp(20px, 3vw, 44px);
+	--side-end: clamp(24px, 4vw, 64px);
+	flex-direction: column;
+	padding: 40px var(--side-end) 0 var(--side);
 	overflow: hidden;
 }
 .leaf[data-at='0'] .in,
 .ready .leaf[data-at='1'] .in,
 .leaf.gone .in {
-	display: block;
+	display: flex;
 }
 .name {
 	display: flex;
@@ -452,8 +504,11 @@ body:has(.hero) .top {
 }
 .leaf h2 {
 	margin-top: 16px;
-	max-width: 11em;
+	max-width: 12em;
 	font-size: clamp(2.5rem, 5.1vw, 5.25rem);
+}
+.leaf h2 span {
+	display: inline-block;
 }
 .leaf .shot {
 	margin-top: 28px;
@@ -490,29 +545,10 @@ body:has(.hero) .top {
 	display: flex;
 	gap: 8px;
 }
-.turn .button,
-.round {
+.turn .button {
 	background: #fbf7ec;
 	color: #1f1a15;
 	border: 1px solid #1f1a15;
-}
-.round {
-	width: 48px;
-	height: 48px;
-	padding: 0;
-	display: grid;
-	place-items: center;
-}
-.round i {
-	width: 14px;
-	height: 16px;
-	border-inline: 5px solid currentColor;
-}
-.round.off i {
-	border: solid transparent;
-	border-width: 8px 0 8px 14px;
-	border-left-color: currentColor;
-	height: 0;
 }
 
 /* The old version is a sheet on top of the new one. */
@@ -757,28 +793,39 @@ body:has(.hero) .top {
 	background: currentColor;
 }
 .race {
-	margin-top: 20px;
-}
-.race > .small {
-	margin-left: 16px;
-}
-.track p {
-	display: grid;
-	grid-template-columns: 4.5rem minmax(0, 1fr) 5rem;
+	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 12px;
+	gap: 8px 20px;
+	margin-top: 8px;
 }
-.track i {
-	height: 14px;
-	border: 2px solid currentColor;
-	transform-origin: left;
+.race span {
+	flex: 1 1 16rem;
+	font-size: 0.9375rem;
 }
-.track .now {
-	background: currentColor;
+/* While a version is loading, its half is an empty sheet with a clock. */
+.clock {
+	position: absolute;
+	bottom: 56px;
+	padding: 2px 14px;
+	background: #fbf7ec;
+	color: #1f1a15;
+	font: 800 clamp(2rem, 5vw, 4rem) / 1.1 var(--display);
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
 }
-.track output {
-	font-weight: 700;
-	text-align: right;
+.clock.left {
+	left: 12px;
+}
+.clock.right {
+	right: 12px;
+}
+.wait-0 .stage .paper {
+	background: #e9dfc9;
+}
+.wait-0 .stage .paper picture,
+.wait-1 .stage > picture {
+	visibility: hidden;
 }
 
 /* The answers: a component in its own shadow root that takes the colors of the paper. */
@@ -813,7 +860,7 @@ body:has(.hero) .top {
 }
 .row {
 	display: grid;
-	grid-template-columns: minmax(0, 27rem) minmax(0, 1fr) 9rem;
+	grid-template-columns: minmax(0, 27rem) minmax(0, 1fr) 13rem 11rem;
 	align-items: center;
 	gap: 4px 28px;
 	margin-inline: calc(var(--gap) * -0.5);
@@ -841,6 +888,39 @@ body:has(.hero) .top {
 	line-height: 1.4;
 	max-width: 30em;
 }
+/* The picture is a torn piece that comes with the pointer or the keyboard. */
+.row > img {
+	display: none;
+	position: absolute;
+	z-index: 3;
+	right: calc(var(--gap) * 0.5 + 12rem);
+	top: 50%;
+	width: 250px;
+	height: 160px;
+	object-fit: cover;
+	object-position: top;
+	border: 6px solid #fbf7ec;
+	box-shadow: 0 14px 30px rgb(0 0 0 / 0.32);
+	transform: translateY(-50%) rotate(-2deg);
+	pointer-events: none;
+}
+.row .status {
+	grid-column: -2;
+	white-space: normal;
+	line-height: 1.3;
+}
+.row:is(:focus-visible, :active) > img {
+	display: block;
+}
+.strong .row {
+	padding-block: 20px;
+}
+.strong strong {
+	font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+}
+.strong .row > span:not(.status) {
+	font-size: 1.3125rem;
+}
 .row:focus-visible {
 	color: var(--ink);
 }
@@ -853,6 +933,9 @@ body:has(.hero) .top {
 	}
 	.row:hover::before {
 		opacity: 1;
+	}
+	.row:hover > img {
+		display: block;
 	}
 }
 
@@ -1178,6 +1261,8 @@ footer.sheet {
 		mask-position: -860px 0;
 	}
 	.leaf .in {
+		--side: var(--gap);
+		--side-end: var(--gap);
 		padding: 16px var(--gap) 0;
 	}
 	.leaf h2 {
@@ -1222,9 +1307,28 @@ footer.sheet {
 		grid-template-columns: minmax(0, 1fr) auto;
 		padding-block: 14px;
 	}
-	.row > span:not(.status) {
+	.row > *,
+	.row .status {
 		grid-column: 1 / -1;
-		grid-row: 2;
+	}
+	.row > img {
+		right: 16px;
+		width: 44vw;
+		height: 30vw;
+	}
+	/* The strong ones always show their picture. */
+	.strong .row > img {
+		display: block;
+		position: relative;
+		inset: auto;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 10;
+		margin-top: 10px;
+		transform: rotate(-1deg);
+	}
+	.proof {
+		display: none;
 	}
 	.opening {
 		padding-block: 12px 80px;
