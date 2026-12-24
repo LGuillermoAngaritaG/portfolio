@@ -29,8 +29,8 @@
     en: A price alone tells you nothing. To know if a rent in Bogotá is fair, you need the homes like it, and what they ask.
     es: Un precio solo no dice nada. Para saber si un arriendo en Bogotá es justo hay que ver los que se le parecen y cuánto piden.
   decision:
-    en: Draw the answer as a street. Every building is a real listing and its height is its price. The pale band is the fair range. Each home gets its own range, and when that range is too wide the app says it does not know enough. It also writes a polite message to the owner, with the cheaper neighbors.
-    es: Dibujar la respuesta como una calle. Cada edificio es un anuncio real y su altura es su precio. La franja clara es el rango justo. Cada casa tiene su propio rango, y si queda demasiado ancho la app dice que no sabe lo suficiente. También escribe un mensaje amable para quien arrienda, con los vecinos más baratos.
+    en: Draw the answer as a street. Every building is a real listing and its height is its price. The pale band is the fair range. Each home gets its own range, and when that range is too wide the app says it does not know enough. Or turn the question around. $3.9 million pays for 68 m² in Santa Bárbara, or 88 m² in Cedritos.
+    es: Dibujar la respuesta como una calle. Cada edificio es un anuncio real y su altura es su precio. La franja clara es el rango justo. Cada casa tiene su propio rango, y si queda demasiado ancho la app dice que no sabe lo suficiente. O dale la vuelta a la pregunta. Con $3.9 millones pagas 68 m² en Santa Bárbara, u 88 m² en Cedritos.
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
@@ -144,7 +144,7 @@
   tags: [Video, Speech to Text, Browser]
   say:
     en: Press stop. The cut is already there.
-    es: Dale a parar. El corte ya está hecho.
+    es: Paras de grabar y el corte ya está hecho.
   today:
     en: A recorder and a manual editor in the browser.
     es: Un grabador y un editor manual en el navegador.
@@ -153,16 +153,21 @@
     es: Un editor de video hecho de palabras. Una toma de 57 segundos quedó en 41 y las palabras cortadas están tachadas.
   problem:
     en: Recording takes a minute. Cutting out the pauses and the mistakes takes the afternoon.
-    es: Grabar toma un minuto. Quitar las pausas y los errores toma la tarde.
+    es: Grabar es un minuto. Quitar las pausas y los errores es toda la tarde.
   decision:
-    en: You edit the video by crossing out words. The first cut is a proposal, every removed part stays visible, and one press brings it back. A cover, subtitles, chapters and up to three Shorts wait beside the cut.
-    es: El video se edita tachando palabras. El primer corte es una propuesta, todo lo que se quitó queda a la vista y con un toque vuelve. Al lado del corte esperan una portada, subtítulos, capítulos y hasta tres Shorts.
+    en: You edit the video by crossing out words. The first cut is a proposal, every removed part stays visible, and one press brings it back. The most likely mistakes play first, and one press cuts or keeps. A cover, subtitles, chapters and up to three Shorts wait beside the cut.
+    es: El video se edita tachando palabras. El primer corte es una propuesta, todo lo que se quitó queda a la vista y con un toque vuelve. Los errores más probables suenan primero, y con un toque los cortas o los dejas. Al lado del corte esperan una portada, subtítulos, capítulos y hasta tres Shorts.
   numbers:
     - en: Save a take of 57 seconds
       es: Guardar una toma de 57 segundos
       before: 16.0 s
       now: 0.6 to 1.0 s
       how: { en: 'in Chrome on a Mac', es: 'en Chrome en un Mac' }
+    - en: Remove 80% of the mistakes in 24 talks
+      es: Quitar el 80% de los errores en 24 charlas
+      before: 15.9 min
+      now: 8.9 min
+      how: { en: 'calculated, not timed with a person', es: 'calculado, no medido con una persona' }
     - en: Buttons on the front page
       es: Botones en la página de inicio
       before: '13'
@@ -173,13 +178,11 @@
     en:
       [
         'It cuts 46% of the mistakes and asks about another 12%, in 24 new talks read by computer voices. The rest you cross out yourself.',
-        The recorder page opens about 0.2 s slower than before.,
         Not tested with a real voice yet.
       ]
     es:
       [
         'Corta el 46% de los errores y pregunta por otro 12%, en 24 charlas nuevas leídas por voces de computador. El resto lo tachas tú.',
-        La página de grabar abre unos 0.2 s más lento que antes.,
         Todavía no se ha probado con una voz real.
       ]
 
@@ -256,8 +259,8 @@
     en: Food apps ask you to be an accountant. Most people stop after three days.
     es: Las apps de comida te piden ser contador. Casi todo el mundo abandona a los tres días.
   decision:
-    en: One line, written the way you say it. It knows 400 foods, many of them Colombian. No calorie goals and no red numbers. When it does not know, it says so.
-    es: Una sola línea, escrita como la dices. Conoce 400 alimentos, muchos colombianos. Sin metas de calorías ni números en rojo. Cuando no sabe, lo dice.
+    en: One line, written the way you say it. It knows 400 foods, many of them Colombian. No calorie goals and no red numbers. When it does not know, it says so. Correct a food once and it stays right, also in past meals. The week answers in one sentence, like "No food gave you more sugar than soda."
+    es: Una sola línea, escrita como la dices. Conoce 400 alimentos, muchos colombianos. Sin metas de calorías ni números en rojo. Cuando no sabe, lo dice. Corriges un alimento una vez y queda bien, también en las comidas pasadas. La semana responde en una frase, como «Nada te dio más azúcar que la gaseosa».
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
@@ -307,8 +310,8 @@
     en: Try enough trading rules on past prices and one will look brilliant by accident.
     es: Si pruebas suficientes reglas con precios pasados, alguna parecerá brillante por casualidad.
   decision:
-    en: A backtest that argues back. One line makes a report that questions its own result. The best verdict it can give is "Holds up so far."
-    es: Un backtest que te lleva la contraria. Una línea crea un informe que duda de su propio resultado. Lo mejor que puede decir es «Por ahora se sostiene».
+    en: A backtest that argues back. One line makes a report that questions its own result. The best verdict it can give is "Holds up so far." Ask it what would have to be true, and it says how many more years you need, or how much less cost.
+    es: Un backtest que te lleva la contraria. Una línea crea un informe que duda de su propio resultado. Lo mejor que puede decir es «Por ahora se sostiene». Pregúntale qué tendría que ser cierto y te dice cuántos años más necesitas, o cuánto menos costo.
   numbers:
     - en: Try 1,000 versions of a rule
       es: Probar 1,000 versiones de una regla
@@ -319,29 +322,29 @@
           en: '20 years of daily prices, on a laptop',
           es: '20 años de precios diarios, en un portátil'
         }
-    - en: Worthless rules that it calls good
-      es: Reglas sin valor que da por buenas
-      now: under 0.1%
+    - en: Worthless rules that it calls good, in the worst kind of market
+      es: Reglas sin valor que da por buenas, en el peor tipo de mercado
+      now: 1%
       how:
         {
-          en: '14,200 tests where the truth was known',
-          es: '14,200 pruebas donde se sabía la verdad'
+          en: '15,800 invented tests where the truth was known. If you hide 300 tries from it, 14%',
+          es: '15,800 pruebas inventadas donde se sabía la verdad. Si le escondes 300 intentos, 14%'
         }
     - en: Clearly good rules that it calls good
       es: Reglas claramente buenas que da por buenas
-      now: about half
-      how: { en: the price of being strict, es: el precio de ser estricto }
+      now: under half
+      how: { en: with ten years of prices, es: con diez años de precios }
   not:
     en:
       [
-        'It misses about half of the clearly good rules. Being strict costs that.',
-        'A small advantage with only 10 years of data is almost never found (3%).',
+        'It misses a bit more than half of the clearly good rules. Being strict costs that.',
+        'A small advantage with only 10 years of data is almost never found (3.6%).',
         'Simulation only. It places no orders and gives no advice.'
       ]
     es:
       [
-        'Se le escapa cerca de la mitad de las reglas claramente buenas. Ese es el costo de ser estricto.',
-        'Una ventaja pequeña con solo 10 años de datos casi nunca la encuentra (3%).',
+        'Se le escapa un poco más de la mitad de las reglas claramente buenas. Ese es el costo de ser estricto.',
+        'Una ventaja pequeña con solo 10 años de datos casi nunca la encuentra (3.6%).',
         'Solo simula. No hace operaciones ni da consejos.'
       ]
 
@@ -424,7 +427,11 @@
       es: Primera vez que abre en un celular lento
       before: 12.7 s
       now: 1.0 s
-      how: { en: 'the installed page, simulated slow phone', es: 'la página instalada, celular lento simulado' }
+      how:
+        {
+          en: 'the installed page, simulated slow phone',
+          es: 'la página instalada, celular lento simulado'
+        }
     - en: First proof that the results are the same
       es: Primera prueba de que los resultados son iguales
       before: 60 s
@@ -555,7 +562,7 @@
   tags: [Speech to Text, On-Device Models, Desktop App]
   say:
     en: Hold a key, talk, let go. It is typed.
-    es: Mantén una tecla, habla y suelta. Ya está escrito.
+    es: Oprime una tecla, habla y suelta. Ya está escrito.
   alt:
     en: A black capsule with white words that appear while somebody speaks, and an orange cursor.
     es: Una cápsula negra con palabras blancas que aparecen mientras alguien habla, y un cursor naranja.
@@ -630,7 +637,10 @@
       now: 0.6 s
       how: { en: simulated slow phone, es: celular lento simulado }
   not:
-    en: ['The list of decks still takes 1.4 to 1.7 s on a simulated slow phone, and the real sign-in was not measured.']
+    en:
+      [
+        'The list of decks still takes 1.4 to 1.7 s on a simulated slow phone, and the real sign-in was not measured.'
+      ]
     es:
       [
         'La lista de mazos todavía tarda de 1.4 a 1.7 s en un celular lento simulado, y no se midió el inicio de sesión real.'
@@ -654,30 +664,40 @@
     en: A vision agent can label a thousand photos. Finding the ten bad ones is the real work.
     es: Un agente con visión puede etiquetar mil fotos. El trabajo de verdad es encontrar las diez malas.
   decision:
-    en: Keep the model out of the tool. The agent draws, AnnoLabel checks and shows the doubtful ones first, and a person fixes them on one page. A finding is a reason to look, never a proof.
-    es: Dejar el modelo fuera de la herramienta. El agente dibuja, AnnoLabel revisa y muestra primero las dudosas, y una persona las corrige en una sola página. Un aviso es una razón para mirar, nunca una prueba.
+    en: Keep the model out of the tool. The agent draws, AnnoLabel checks and shows the doubtful ones first, and a person fixes them on one page until it says that it is fine to stop. A finding is a reason to look, never a proof.
+    es: Dejar el modelo fuera de la herramienta. El agente dibuja, AnnoLabel revisa y muestra primero las dudosas, y una persona las corrige en una sola página hasta que la app avisa que ya puede parar. Un aviso es una razón para mirar, nunca una prueba.
   numbers:
-    - en: Label 24 photos
-      es: Etiquetar 24 fotos
-      before: 83.8 s
-      now: 6.6 s
+    - en: Planted mistakes that were found and fixed
+      es: Errores sembrados que se encontraron y corrigieron
+      now: 27 of 27
       how:
         {
-          en: 'the tool alone, without the time of the agent',
-          es: 'solo la herramienta, sin el tiempo del agente'
+          en: 'drawn pictures with 240 labels. A person had to look at only 48',
+          es: 'dibujos con 240 etiquetas. Una persona solo tuvo que mirar 48'
+        }
+    - en: The commands for 24 photos
+      es: Los comandos para 24 fotos
+      before: 52 s
+      now: 4.3 s
+      how:
+        {
+          en: 'only the tool. Nobody timed the agent or a person',
+          es: 'solo la herramienta. Nadie midió al agente ni a una persona'
         }
     - en: Automatic tests
       es: Pruebas automáticas
-      now: '199'
+      now: '266'
       how: { en: counted in the repository, es: contadas en el repositorio }
   not:
     en:
       [
+        'Hard real photos save you less: a person needed 480 of 719 looks, and 6 of 39 mistakes stayed.',
         'No video, no key points and no outlines with holes.',
         'A valid outline can still be in the wrong place. A person has to look.'
       ]
     es:
       [
+        'Con fotos reales difíciles ayuda menos: hubo que mirar 480 de 719, y quedaron 6 de 39 errores.',
         'Sin video, sin puntos clave y sin contornos con huecos.',
         'Un contorno válido puede estar en el lugar equivocado. Alguien tiene que mirar.'
       ]
@@ -700,8 +720,8 @@
     en: A nurse or a carpenter has work to show, and no designer.
     es: Una enfermera o un carpintero tienen trabajo que mostrar, y ningún diseñador.
   decision:
-    en: Four finished designs, chosen with one line. Or drop your CV and see the four sites about you; the file never leaves your device. No settings. A mistake in the file gets an answer in plain words, with the line and the fix.
-    es: Cuatro diseños terminados, que se eligen con una línea. O suelta tu hoja de vida y mira los cuatro sitios sobre ti; el archivo nunca sale de tu equipo. Sin opciones. Un error en el archivo recibe una respuesta clara, con la línea y el arreglo.
+    en: Four finished designs, chosen with one line. Or drop your CV and see the four sites about you; the file never leaves your device. Nothing to set up. A mistake in the file gets an answer in plain words, with the line and the fix.
+    es: Cuatro diseños terminados, que se eligen con una línea. O suelta tu hoja de vida y mira los cuatro sitios sobre ti; el archivo nunca sale de tu equipo. Sin nada que configurar. Un error en el archivo recibe una respuesta clara, con la línea y el arreglo.
   numbers:
     - en: First page on a slow phone
       es: Primera página en un celular lento
@@ -724,11 +744,13 @@
   not:
     en:
       [
+        'With 8 very different CVs, 231 of 296 fields were right at the first try. It asks about the others.',
         Old portfolios will look very different after the update.,
         It has not been published from a real GitHub account yet.
       ]
     es:
       [
+        'Con 8 hojas de vida muy distintas, 231 de 296 datos salieron bien a la primera. Por los demás, pregunta.',
         Los portafolios antiguos se verán muy distintos al actualizar.,
         Todavía no se ha publicado desde una cuenta real de GitHub.
       ]
@@ -917,8 +939,8 @@
     en: A long fluid simulation needs a big rented computer. Forget to turn it off and the bill keeps growing.
     es: Una simulación de fluidos larga necesita un computador grande alquilado. Si se te olvida apagarlo, la cuenta sigue creciendo.
   decision:
-    en: One command. It shows the price first, then a live screen, then the results on your laptop, and it ends with "Nothing is left running". The money limit works on the rented machine, so it holds even with your laptop closed. At any time, one word answers "is anything costing me money now?", and one key stops everything.
-    es: Un solo comando. Primero muestra el precio, luego una pantalla en vivo, luego los resultados en tu portátil, y termina con «No quedó nada corriendo». El límite de plata vive en la máquina alquilada, así que funciona aunque cierres el portátil. En cualquier momento, una palabra responde «¿algo me está costando plata?», y una tecla lo apaga todo.
+    en: One command. It shows the price first, then a live screen, then the results on your laptop, and it ends with "Nothing is left running". Before it rents, it already gives the order to turn the machine off, so the money limit also holds with your laptop closed. At any time, one word answers "is anything costing me money now?", and one key stops everything.
+    es: Un solo comando. Primero muestra el precio, luego una pantalla en vivo, luego los resultados en tu portátil, y termina con «No quedó nada corriendo». Antes de alquilar ya deja dada la orden de apagar la máquina, así que el límite de plata se cumple aunque cierres el portátil. En cualquier momento, una palabra responde «¿algo me está costando plata?», y una tecla lo apaga todo.
   numbers:
     - en: Commands to learn
       es: Comandos por aprender
@@ -931,9 +953,14 @@
       now: '220'
       how: { en: against a pretend Amazon, es: contra un Amazon simulado }
   not:
-    en: ['It ran from start to end on a real Ubuntu with a real OpenFOAM, but never on the real Amazon.']
+    en:
+      [
+        'It ran from start to end on a real Ubuntu with a real OpenFOAM, but never on the real Amazon.'
+      ]
     es:
-      ['Corrió de principio a fin en un Ubuntu real con un OpenFOAM real, pero nunca en el Amazon real.']
+      [
+        'Corrió de principio a fin en un Ubuntu real con un OpenFOAM real, pero nunca en el Amazon real.'
+      ]
 
 - id: mi-novena
   name: Mi Novena

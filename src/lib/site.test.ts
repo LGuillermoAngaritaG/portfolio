@@ -112,6 +112,13 @@ describe('two languages', () => {
 		for (const app of apps)
 			if (picture(app.id, 'pic') || picture(app.id, 'newp')) expect(app.alt, app.id).toBeTruthy();
 	});
+	it('no English word stays in a Spanish number', () => {
+		for (const { id, numbers: list } of apps)
+			for (const { before = '', now } of list)
+				expect(measure(`${before} ${now}`, 'es'), id).not.toMatch(
+					/\b(to|of|under|half|about|late|up)\b/
+				);
+	});
 	it('numbers and dates follow the language', () => {
 		expect(numbers('3,249 later, 33.0%, version 0.3', 'en')).toBe(
 			'3,249 later, 33.0%, version 0.3'

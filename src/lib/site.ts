@@ -165,7 +165,7 @@ export function numbers(text: string, lang: Lang): string {
 }
 
 const WORDS: [RegExp, string][] = [
-	[/\babout half\b/, 'cerca de la mitad'],
+	[/\bunder half\b/, 'menos de la mitad'],
 	[/\babout\b/, 'cerca de'],
 	[/\bunder\b/, 'menos de'],
 	[/\bup to\b/, 'hasta'],
