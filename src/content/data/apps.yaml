@@ -978,14 +978,13 @@
       before: 103 s
       now: 49 s
       how: { en: on a Mac, es: en un Mac }
-    - en: Make the video again after changing one line
-      es: Rehacer el video después de cambiar una línea
-      before: 103 s
+    - en: Make it again after changing one sentence
+      es: Rehacerlo después de cambiar una frase
       now: 26 s
       how:
         {
-          en: 'the whole video against one changed line, on a Mac',
-          es: 'el video completo contra una línea cambiada, en un Mac'
+          en: '2 of 9 scenes, measured before the last speed-up',
+          es: '2 de 9 escenas, medido antes de la última mejora de velocidad'
         }
   not:
     en:
