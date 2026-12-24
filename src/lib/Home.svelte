@@ -105,7 +105,8 @@
 			</p>
 			<div class="proof">
 				{#each [t.years, t.built] as [big, small] (big)}<p>
-						<b>{big}</b> <span>{small}</span>
+						<b>{big}</b>
+						<span>{small}{big === t.years[0] ? ` ${jobs[0].company}.` : ''}</span>
 					</p>{/each}
 				<a
 					class="path"
@@ -159,7 +160,7 @@
 	<section class="sheet salvia" id="now">
 		<div class="wide">
 			<h2>{t.tearTitle}</h2>
-			<p class="lead">{t.tearText}</p>
+			<p class="lead">{t.tearText} <a href="#how">{t.tearWho}</a>.</p>
 			<div class="pairs">
 				<fieldset>
 					<legend class="unseen">{t.tearPick}</legend>
@@ -187,6 +188,18 @@
 						</div>
 					</article>
 				{/each}
+			</div>
+		</div>
+	</section>
+
+	<section class="sheet marino" id="how">
+		<div class="wide">
+			<h2>{t.howTitle}</h2>
+			<div class="three">
+				{#each t.how as [whose, what] (whose)}<div>
+						<h3>{whose}</h3>
+						<p>{what}</p>
+					</div>{/each}
 			</div>
 		</div>
 	</section>
@@ -233,16 +246,7 @@
 		</div>
 	</section>
 
-	<section class="sheet marino" id="how">
-		<div class="wide">
-			<h2>{t.howTitle}</h2>
-			<div class="three">
-				{#each t.how as line (line)}<p>{line}</p>{/each}
-			</div>
-		</div>
-	</section>
-
-	<section class="sheet ground" id="about">
+	<section class="sheet hueso" id="about">
 		<div class="wide">
 			<h2>{t.careerTitle}</h2>
 			<div class="bio">

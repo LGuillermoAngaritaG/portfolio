@@ -95,8 +95,8 @@
 			<b data-head>{said.head}</b> <span data-rest>{said.rest}</span>
 			<small
 				>{t(
-					'Real listings near Cedritos, Bogotá, like a home of 70 m². In pesos.',
-					'Anuncios reales cerca de Cedritos, Bogotá, parecidos a uno de 70 m².'
+					'Real listings in Bogotá, about 70 m², in pesos.',
+					'Anuncios reales en Bogotá, de unos 70 m².'
 				)}</small
 			>
 		</p>
@@ -118,7 +118,7 @@
 					d="M{x} {FLOOR}V{top + skew}L{x + WIDE} {top - skew}V{FLOOR}z"
 				/>{/each}
 			<path class="glass" d={houses.map(({ x, top }) => windows(x, top, WIDE, FLOOR)).join('')} />
-			<text class="range" x="688" y={FLOOR - FAIR[1] * UNIT + 26}
+			<text class="range" x="688" y={FLOOR - FAIR[0] * UNIT - 10}
 				>{t('Fair range', 'Rango justo')}</text
 			>
 			<g class="mine" style="--rent:{RENT}" data-keep>
@@ -199,6 +199,9 @@
 				><input type="radio" name="split" /><span>{t('Half each', 'Mitad y mitad')}</span></label
 			>
 		</fieldset>
+		<p class="try">
+			{t('Move the wall between them.', 'Mueve la pared entre los dos.')}
+		</p>
 	{:else if id === 'chord-changes'}
 		<fieldset class="choice" data-keep>
 			<legend class="unseen">{t('Play a chord', 'Toca un acorde')}</legend>
@@ -238,7 +241,23 @@
 			<img class="stand" src={art('monk-stand')} alt="" loading="lazy" draggable="false" />
 			<img class="fly" src={art('monk-fly')} alt="" loading="lazy" draggable="false" />
 		</span>
-		<button type="button" class="button" data-keep>{t('Hold to fly', 'Mantén para volar')}</button>
+		<p
+			class="radio"
+			data-live
+			data-home={t('of 212 people are home.', 'de 212 personas están en casa.')}
+			data-end={t('All 212 are home. Again?', 'Las 212 están en casa. ¿Otra vez?')}
+		>
+			{t('Hold the button and catch the people.', 'Mantén oprimido y recoge a la gente.')}
+		</p>
+		{#each [0, 1, 2] as i (i)}<span class="lost-one" aria-hidden="true"
+				><svg viewBox="0 0 40 48"
+					><path class="chute" d="M2 20a18 18 0 0 1 36 0z" /><path
+						class="cord"
+						d="M3 20l17 16M37 20L20 36M20 20v16"
+					/><path class="body" d="M16 31a4 4 0 1 1 8 0 4 4 0 0 1-8 0M14 48l2-11h8l2 11z" /></svg
+				><b></b></span
+			>{/each}
+		<button type="button" class="button" data-keep>{t('Hold to fly', 'Oprime para volar')}</button>
 	{:else if id === 'smart-nutrition'}
 		<label class="line" data-keep
 			><span>{t('What did you eat today?', '¿Qué comiste hoy?')}</span><textarea
@@ -306,14 +325,19 @@
 			<span
 				data-tries
 				data-live
-				data-one={t('rule tried.', 'regla probada.')}
-				data-many={t('rules tried.', 'reglas probadas.')}
-				>1 {t('rule tried.', 'regla probada.')}</span
+				data-many={t(
+					'rules tried. Can you find one that wins?',
+					'reglas probadas. ¿Encuentras una que gane?'
+				)}
+				data-win={t(
+					'rules, and you won. But these prices are random: it was only luck.',
+					'reglas, y ganaste. Pero estos precios son al azar: fue pura suerte.'
+				)}
+				>{t(
+					'Move the bar until your rule wins. Both start with $10,000.',
+					'Mueve la barra hasta que tu regla gane. Las dos empiezan con $10.000.'
+				)}</span
 			>
-			{t(
-				'It starts with $10,000. The prices are random: a rule that wins here wins by luck.',
-				'Empieza con $10.000 y precios al azar: la regla que gana aquí, gana por suerte.'
-			)}
 		</p>
 	{:else if id === 'dictaria'}
 		<p class="choice" data-keep>

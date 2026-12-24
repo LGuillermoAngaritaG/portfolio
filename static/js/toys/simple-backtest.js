@@ -39,6 +39,7 @@ export function start(root, lang) {
 	const [line, days, money, tries] = ['.rule', '[data-days]', '[data-money]', '[data-tries]'].map(
 		(name) => root.querySelector(name)
 	);
+	// The answer comes when the hand rests, so that running over the bar is one try and not fifty.
 	const tried = new Set([input.value]);
 	let timer;
 	input.addEventListener('input', () => {
@@ -51,7 +52,8 @@ export function start(root, lang) {
 		clearTimeout(timer);
 		timer = setTimeout(() => {
 			tried.add(input.value);
-			tries.textContent = `${tried.size} ${tried.size === 1 ? tries.dataset.one : tries.dataset.many}`;
+			const { many, win } = tries.dataset;
+			tries.textContent = `${tried.size} ${result.rule > result.hold ? win : many}`;
 		}, 200);
 	});
 }

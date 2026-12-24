@@ -248,6 +248,21 @@ button {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px 24px;
+	position: relative;
+}
+/* After a press on the address: it is copied too. */
+.copied {
+	font-size: 0.9375rem;
+	font-weight: 700;
+}
+.acts .copied {
+	position: absolute;
+	top: 100%;
+	left: 0;
+}
+footer .copied {
+	display: block;
+	margin-top: 8px;
 }
 
 /* A sheet of paper: its upper edge is torn and shows the white fiber. */
@@ -996,6 +1011,10 @@ body:has(.hero) .top {
 	gap: 20px clamp(28px, 4vw, 64px);
 	margin-top: 32px;
 	font-size: 1.125rem;
+}
+.three h3 {
+	margin-bottom: 8px;
+	font: 800 2rem/1 var(--display);
 }
 
 /* Career */

@@ -23,8 +23,25 @@ for (const button of all('[data-print]')) {
 	button.addEventListener('click', () => print());
 }
 
-// The pile: pull the top sheet away and it goes to the back.
+// Many computers have no mail program, so the address is copied too, and the page says it.
 const lang = document.documentElement.lang;
+for (const link of all('a[href^="mailto:"]')) {
+	link.addEventListener('click', async () => {
+		const address = link.href.slice(7);
+		try {
+			await navigator.clipboard.writeText(address);
+		} catch {
+			return; // The mail program opens anyway, and the address is at the bottom of the page.
+		}
+		const note = one('.copied', link.parentElement) ?? document.createElement('span');
+		note.className = 'copied';
+		note.setAttribute('role', 'status');
+		link.after(note);
+		note.textContent = `${lang === 'es' ? 'Copiado' : 'Copied'}: ${address}`;
+	});
+}
+
+// The pile: pull the top sheet away and it goes to the back.
 async function wake(toy) {
 	if (!toy || toy.dataset.woke) return;
 	toy.dataset.woke = 'yes';
@@ -41,6 +58,7 @@ function startPile(pile) {
 	const leaves = all('.leaf', pile);
 	const count = one('[data-count]', pile);
 	const names = all('[data-names] a', pile.parentElement);
+	// True when somebody knows that there are more sheets.
 	let touched = false;
 	let held;
 
@@ -58,6 +76,8 @@ function startPile(pile) {
 	function pull(way, next = (leaves.indexOf(top()) + 1) % leaves.length) {
 		const leaf = top();
 		if (leaf.classList.contains('gone') || leaf === leaves[next]) return;
+		touched = true;
+		clearTimeout(rest);
 		leaf.classList.add('gone');
 		leaf.style.transform = `translateX(${way * 112}%) rotate(${way * 4}deg)`;
 		arrange(next);
@@ -74,7 +94,6 @@ function startPile(pile) {
 	}
 
 	pile.addEventListener('pointerdown', (event) => {
-		touched = true;
 		if (event.target.closest('.turn, [data-keep]')) return;
 		const leaf = event.target.closest('.leaf');
 		if (event.button || !leaf || leaf.dataset.at !== '0') return;
@@ -116,39 +135,45 @@ function startPile(pile) {
 	pile.addEventListener('pointerup', drop);
 	pile.addEventListener('pointercancel', drop);
 	pile.addEventListener('dragstart', (event) => event.preventDefault());
-	pile.addEventListener('focusin', () => (touched = true));
 	one('[data-next]', pile).addEventListener('click', () => pull(1));
 	names.forEach((name, i) =>
 		name.addEventListener('click', (event) => {
 			if (event.metaKey || event.ctrlKey || event.shiftKey) return;
 			event.preventDefault();
-			touched = true;
 			pull(1, i);
 		})
 	);
 
-	// A link from the page of an app opens its sheet.
-	const asked = leaves.findIndex((leaf) => leaf.id && `#${leaf.id}` === location.hash);
-	if (asked >= 0) {
-		touched = true;
-		arrange(asked);
-		pile.scrollIntoView({ block: 'end', behavior: 'instant' });
-	}
-
-	// After the first sheet is there: its code, the pictures of the second one, and a small lift
-	// that shows that there is more under it.
-	const ready = () => {
-		pile.classList.add('ready');
-		wake(one('[data-toy]', top()));
-		if (calm.matches) return;
-		setTimeout(() => {
-			if (touched || scrollY > innerHeight / 2) return;
+	// When somebody has played with a sheet and rests, it lifts once: there is more under it.
+	let rest;
+	const played = (event) => {
+		clearTimeout(rest);
+		if (touched || calm.matches || !event.target.closest('[data-keep], [data-toy] input')) return;
+		rest = setTimeout(() => {
+			touched = true;
 			const lift = 'translateX(56px) rotate(2deg)';
 			top().animate([{}, { transform: lift, offset: 0.4 }, { transform: lift, offset: 0.55 }, {}], {
 				duration: 1100,
 				easing: 'ease-in-out'
 			});
-		}, 1200);
+		}, 1800);
+	};
+	for (const type of ['pointerup', 'keyup']) pile.addEventListener(type, played);
+	// Not while a finger or a key is still down, and not on a sheet that is leaving.
+	for (const type of ['pointerdown', 'keydown'])
+		pile.addEventListener(type, () => clearTimeout(rest));
+
+	// A link from the page of an app opens its sheet.
+	const asked = leaves.findIndex((leaf) => leaf.id && `#${leaf.id}` === location.hash);
+	if (asked >= 0) {
+		arrange(asked);
+		pile.scrollIntoView({ block: 'end', behavior: 'instant' });
+	}
+
+	// After the first sheet is there: its code, and the pictures of the second one.
+	const ready = () => {
+		pile.classList.add('ready');
+		wake(one('[data-toy]', top()));
 	};
 	if (document.readyState === 'complete') ready();
 	else addEventListener('load', ready, { once: true });

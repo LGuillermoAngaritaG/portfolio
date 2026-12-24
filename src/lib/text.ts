@@ -20,7 +20,7 @@ const en = {
 	next: 'Next app',
 	of: 'of',
 	names: 'Ten apps you can touch',
-	years: ['6+', 'years of data science and AI in industry'],
+	years: ['6+', 'years of data science and AI in industry. Today at'],
 	built: ['50+', 'applications with language models in the last three years, for clients'],
 	short: '6+ years in industry. Today at',
 	path: 'Career, to scale',
@@ -44,7 +44,8 @@ const en = {
 	download: 'Download',
 
 	tearTitle: 'Tear off the old one.',
-	tearText: 'These apps existed already. Pull the old version away and look at the new one.',
+	tearText: 'These apps existed already. In December 2026 AI agents rebuilt them, with my rules.',
+	tearWho: 'What I did, and what they did',
 	tearPick: 'Choose an app',
 	tearHandle: 'How much of the old version you see',
 	old: 'Before',
@@ -58,7 +59,7 @@ const en = {
 
 	askTitle: 'Ask, and see the proof.',
 	askText:
-		'Ask a question or paste your job description. Every answer is a line from this page, with its link. Nothing leaves your browser.',
+		'Paste your job description and see the proof for each requirement, and which ones have none. Or ask a question. Nothing leaves your browser.',
 
 	allTitle: 'Everything I have built.',
 	groups: {
@@ -72,12 +73,21 @@ const en = {
 
 	howTitle: 'I lead many AI agents at once.',
 	how: [
-		'In December 2026, agents made new versions of 18 of these apps, many of them at the same time. Agents write most of that code. The idea, the rules and the last word are mine.',
-		'Each agent gets one goal, clear rules and its own branch. No agent can break the work of another one, and I can throw away a result that is not good enough.',
-		'I accept no claim without a measurement. Each agent has to bring pictures and numbers from before and after, and say what still fails. The numbers on this page come from there.'
+		[
+			'My part',
+			'The idea, the rules and the last word. I can throw away a result that is not good enough.'
+		],
+		[
+			'Their part',
+			'Most of the code. In December 2026 they made new versions of 18 of these apps, many at the same time. Each agent had one goal and its own branch, so none could break the work of another.'
+		],
+		[
+			'The proof',
+			'I accept no claim without a measurement. Each agent has to bring pictures and numbers from before and after, and say what still fails. The numbers of the apps come from there.'
+		]
 	],
 
-	careerTitle: 'Before the apps, and beside them.',
+	careerTitle: 'My job, and what came before.',
 	about: 'About me',
 	experience: 'Experience',
 	education: 'Education',
@@ -85,7 +95,7 @@ const en = {
 	publications: 'Papers and talks',
 	certifications: 'Certificates',
 	contactTitle: 'Write to me.',
-	contactText: 'In English or Spanish.',
+	contactText: 'Tell me what you want to build, or send me the job. In English or Spanish.',
 
 	problem: 'The problem',
 	decision: 'The idea',
@@ -132,7 +142,7 @@ const es: typeof en = {
 	next: 'Siguiente app',
 	of: 'de',
 	names: 'Diez apps que puedes tocar',
-	years: ['6+', 'años de ciencia de datos e IA en la industria'],
+	years: ['6+', 'años de ciencia de datos e IA en la industria. Hoy en'],
 	built: ['50+', 'aplicaciones con modelos de lenguaje en los últimos tres años, para clientes'],
 	short: '6+ años en la industria. Hoy en',
 	path: 'Carrera, a escala',
@@ -155,8 +165,10 @@ const es: typeof en = {
 	code: 'Ver el código',
 	download: 'Descargar',
 
-	tearTitle: 'Arranca la versión vieja.',
-	tearText: 'Estas apps ya existían. Quita la versión anterior y mira la nueva.',
+	tearTitle: 'Despega la versión vieja.',
+	tearText:
+		'Estas apps ya existían. En diciembre de 2026 las rehicieron agentes de IA, con mis reglas.',
+	tearWho: 'Qué hice yo y qué hicieron ellos',
 	tearPick: 'Escoge una app',
 	tearHandle: 'Cuánto se ve de la versión anterior',
 	old: 'Antes',
@@ -170,7 +182,7 @@ const es: typeof en = {
 
 	askTitle: 'Pregunta y mira la prueba.',
 	askText:
-		'Haz una pregunta o pega la descripción de tu vacante. Cada respuesta es una línea de esta página, con su enlace. Nada sale de tu navegador.',
+		'Pega la descripción de tu vacante y mira la prueba de cada requisito, y cuáles no tienen. O haz una pregunta. Nada sale de tu navegador.',
 
 	allTitle: 'Todo lo que he construido.',
 	groups: {
@@ -184,12 +196,21 @@ const es: typeof en = {
 
 	howTitle: 'Dirijo muchos agentes de IA a la vez.',
 	how: [
-		'En diciembre de 2026, los agentes hicieron versiones nuevas de 18 de estas apps, muchas al mismo tiempo. Ellos escriben la mayor parte de ese código. La idea, las reglas y la última palabra son mías.',
-		'Cada agente recibe una meta, reglas claras y su propia rama. Ningún agente puede dañar el trabajo de otro, y puedo botar un resultado que no sea lo bastante bueno.',
-		'No acepto ninguna afirmación sin una medición. Cada agente tiene que traer imágenes y números de antes y después, y decir qué falla todavía. De ahí salen los números de esta página.'
+		[
+			'Mi parte',
+			'La idea, las reglas y la última palabra. Si un resultado no es lo bastante bueno, lo puedo botar.'
+		],
+		[
+			'La parte de ellos',
+			'La mayor parte del código. En diciembre de 2026 hicieron versiones nuevas de 18 de estas apps, muchas al mismo tiempo. Cada agente tenía una sola meta y su propia rama, para que ninguno dañara el trabajo de otro.'
+		],
+		[
+			'La prueba',
+			'Si no está medido, no lo acepto. Cada agente tiene que traer imágenes y números de antes y después, y decir qué falla todavía. De ahí salen los números de las apps.'
+		]
 	],
 
-	careerTitle: 'Antes de las apps, y al lado de ellas.',
+	careerTitle: 'Mi trabajo, y lo que vino antes.',
 	about: 'Sobre mí',
 	experience: 'Experiencia',
 	education: 'Educación',
@@ -197,7 +218,7 @@ const es: typeof en = {
 	publications: 'Artículos y charlas',
 	certifications: 'Certificados',
 	contactTitle: 'Escríbeme.',
-	contactText: 'En español o en inglés.',
+	contactText: 'Cuéntame qué quieres construir, o mándame la vacante. En español o en inglés.',
 
 	problem: 'El problema',
 	decision: 'La idea',
@@ -205,7 +226,7 @@ const es: typeof en = {
 	slow: 'El celular lento simulado es un navegador en un Mac con el procesador 4 veces más lento, 1.6 Mbit/s y 150 ms de demora.',
 	numbersTitle: 'Los números',
 	not: 'Lo que falta',
-	facts: 'Para saber',
+	facts: 'Más datos',
 	parts: 'De dónde viene',
 	partsText: 'Dos proyectos anteriores se volvieron este. Sus páginas y su código siguen aquí.',
 	partOf: 'Este proyecto ahora es parte de',

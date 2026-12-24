@@ -52,6 +52,8 @@ export function start(root, lang) {
 	};
 	const unit = Number(street.dataset.unit);
 	let from;
+	// Chrome ignores touch-action inside a drawing: without this a thumb on the roof moves the page.
+	house.addEventListener('touchstart', (event) => event.preventDefault(), { passive: false });
 	house.addEventListener('pointerdown', (event) => {
 		if (event.button) return;
 		house.setPointerCapture(event.pointerId);
@@ -60,9 +62,46 @@ export function start(root, lang) {
 	house.addEventListener('pointermove', (event) => {
 		if (!from) return;
 		input.value = from[1] + (from[0] - event.clientY) / from[2];
+		house.classList.add('pulled');
 		show();
 	});
 	for (const end of ['pointerup', 'pointercancel'])
 		house.addEventListener(end, () => (from = undefined));
 	input.addEventListener('input', show);
+
+	// Once, when the red building is in view: the roof goes down into the fair range and comes back.
+	// The first touch or key stops it.
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	const rent = Number(input.value);
+	const LOW = 3.3;
+	let frame = 0;
+	let wait = 0;
+	const watch = new IntersectionObserver(
+		([entry]) => {
+			clearTimeout(wait);
+			if (!entry.isIntersecting) return;
+			wait = setTimeout(() => {
+				watch.disconnect();
+				const from = performance.now();
+				const step = (time) => {
+					const passed = Math.max(0, time - from) / 1000;
+					// Down in 0.9 s, still for 1 s, up in 0.9 s.
+					const way = Math.min(1, passed / 0.9, Math.max(0, 2.8 - passed) / 0.9);
+					input.value = rent - (rent - LOW) * (way * way * (3 - 2 * way));
+					show();
+					if (passed < 2.8) frame = requestAnimationFrame(step);
+				};
+				frame = requestAnimationFrame(step);
+			}, 700);
+		},
+		{ threshold: 0.5 }
+	);
+	watch.observe(house);
+	const stop = () => {
+		watch.disconnect();
+		clearTimeout(wait);
+		cancelAnimationFrame(frame);
+	};
+	for (const type of ['pointerdown', 'keydown', 'input'])
+		root.addEventListener(type, stop, { once: true, capture: true });
 }
