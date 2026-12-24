@@ -10,13 +10,13 @@
 
 la-cuadra: next
 quire-writer: next
-web-editor: next
-fairsplit: next
+web-editor: online
+fairsplit: online
 smart-nutrition: next
 simple-backtest: next
-self-hosted-research: next
+self-hosted-research: online
 jupyter-improver: next # needs an address in apps.yaml, or it stays without a button
-smart-pomodoro: next
+smart-pomodoro: online
 audio-whisperer: next
 whisper-pal: next # needs an address in apps.yaml
 study-buddy: next
@@ -25,7 +25,7 @@ open-portfolio: next
 flow-atelier: next
 sim-aws: next # needs an address in apps.yaml
 mi-novena: next
-dog-potty-monitor: next
+dog-potty-monitor: online
 video-vox: next # needs an address in apps.yaml
 
 dictaria: online
