@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { engine } from './engine.js';
+import { sheet } from './sheet.js';
 import { PHRASES } from './words.js';
 
 const CSS = `
@@ -108,6 +109,7 @@ h3.part { margin-top: 2.5rem; font-size: 1.25rem; font-weight: 700; letter-spaci
 .online p { margin-top: .5rem; white-space: pre-line; }
 
 .missing { margin-top: .5rem; font-size: clamp(1.25rem, 2.6cqi, 1.75rem); line-height: 1.35; letter-spacing: -.012em; max-width: 36em; }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1.5rem; }
 .match { margin-top: 2rem; display: grid; }
 .pair { display: grid; gap: .75rem 2.5rem; padding-block: 1.25rem; border-top: 2px solid color-mix(in oklab, var(--text) 22%, transparent); }
 .pair > * { min-width: 0; }
@@ -142,6 +144,7 @@ details li { margin-bottom: .375rem; color: var(--quiet); }
 	.jobs { height: 4rem; }
 	.axis span:nth-child(even) { display: none; }
 	.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 .5rem; padding-inline: .25rem; }
+	.key { gap: .375rem; font-size: .875rem; }
 }
 `;
 
@@ -153,7 +156,8 @@ const MONTHS = { jan: 'ene', apr: 'abr', aug: 'ago', dec: 'dic', june: 'jun', ju
  * element: where to draw it. Its old content is replaced.
  * options.language: 'en' or 'es', the language at the start. The language of a question wins.
  * options.server: address of the chat server. Without it, nothing is ever sent.
- * options.facts: other facts, in the shape of facts.json. Only for tests.
+ * options.facts: other facts, in the shape of facts.json. Without it: the facts in this file.
+ * options.intro: true shows the name, the first sentence and three projects before the first question.
  * Returns { ask(text), language(code), destroy() }.
  */
 export function start(element, options = {}) {
@@ -258,8 +262,18 @@ export function start(element, options = {}) {
 	const contacts = () => el('div', { class: 'links' }, search.contacts.map(([name, url]) => link(name, url)));
 	const heading = text => (text ? el('h2', { class: 'title' }, text) : null);
 
-	// The page around it already says who this is, so the start is only the field and the board.
-	const welcome = () => [];
+	// A page that already says who this is needs only the field and the board.
+	function welcome() {
+		if (!options.intro) return [];
+		const profile = search.of('profile')[0], list = search.of('project').map(item => ({ item, line: item.lines[0] }));
+		const top = list.filter(entry => entry.item.first);
+		return [
+			heading(`${search.name}. ${(lang === 'es' && profile.lines[0].es) || profile.lines[0].en}`),
+			profile.lines[1] ? el('div', { class: 'said' }, words(profile.lines[1])) : null,
+			list.length ? el('h3', { class: 'part' }, t().first) : null,
+			el('ul', { class: 'big' }, (top.length ? top : list).slice(0, 3).map(card))
+		];
+	}
 
 	function page(entry) {
 		const { item, line, more } = entry;
@@ -335,6 +349,56 @@ export function start(element, options = {}) {
 		return [...parts, text.replaceAll('**', '').slice(end)];
 	}
 
+	// What stands beside one requirement: the fewest sentences that prove it, and what has no proof.
+	function chosen({ parts, note }) {
+		// One sentence can prove two words of the line. It is shown once, with both words marked.
+		const all = new Map(), proofs = [];
+		for (const part of parts) for (const entry of part.proof) {
+			const id = entry.line ?? entry.item;
+			if (!all.has(id)) all.set(id, { entry, parts: new Set() });
+			all.get(id).parts.add(part);
+		}
+		// First the sentences that prove most of the line, then one more if there was only one.
+		const open = new Set(parts.filter(part => part.proof.length));
+		while (open.size) {
+			const best = [...all.values()].map(proof => [proof, [...proof.parts].filter(part => open.has(part)).length]).reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+			proofs.push(best);
+			all.delete(best.entry.line ?? best.entry.item);
+			best.parts.forEach(part => open.delete(part));
+		}
+		if (proofs.length === 1 && all.size) proofs.push(all.values().next().value);
+		const lost = parts.filter(part => !part.proof.length).map(part => part.raw);
+		return {
+			proofs: proofs.map(proof => proof.entry),
+			gaps: [proofs.length ? (lost.length ? t().nothingOn(lost.join(', ')) : '') : t().noProof, note].filter(Boolean),
+			keys: parts.flatMap(part => part.keys ?? [part.key])
+		};
+	}
+	const counted = ({ rows }) => t().counted(rows.length, rows.filter(row => row.state === 'proof').length, rows.filter(row => row.state === 'part').length);
+	const tagsOf = entry => (entry.tag && entry.item.kind !== 'skill' && entry.item.kind !== 'profile' ? `${t().tagged}: ${entry.item.tags.join(', ')}` : '');
+
+	// One press makes one page in a new tab. It is a whole file: it can be printed, saved and sent.
+	function openSheet(result, text, status) {
+		const profile = search.of('profile')[0], first = text.trim().split('\n')[0].trim();
+		const html = sheet({
+			lang, t: t(), name: search.name, url: search.url, contacts: search.contacts, count: counted(result), missing: result.missing,
+			title: (lang === 'es' && profile.lines[0].es) || profile.lines[0].en,
+			job: first.length < 90 && result.skipped.includes(first.replace(/[.;]$/, '')) ? first : '',
+			date: new Date().toLocaleDateString(lang === 'es' ? 'es' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+			rows: result.rows.map(found => {
+				const { proofs, gaps } = chosen(found);
+				return {
+					requirement: found.requirement, gaps,
+					proofs: proofs.map(entry => ({ title: nameOf(entry.item), url: entry.item.url, when: whenOf(entry.item), text: [entry.line && entry.item.kind !== 'certification' ? (lang === 'es' && entry.line.es) || entry.line.en : '', tagsOf(entry)].filter(Boolean).join(' · ') }))
+				};
+			})
+		});
+		const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+		if (window.open(url)) return;
+		el('a', { href: url, download: `${search.name}.html` }).click();
+		status.textContent = t().sheetBlocked;
+	}
+
 	// The job description
 	function drawJob(text) {
 		if (!text.trim()) return [];
@@ -346,43 +410,24 @@ export function start(element, options = {}) {
 			el('p', { class: 'name' }, link(nameOf(entry.item), entry.item.url)),
 			el('p', { class: 'when' }, whenOf(entry.item)),
 			entry.line && entry.item.kind !== 'certification' ? words(entry.line, keys) : null,
-			entry.tag && entry.item.kind !== 'skill' && entry.item.kind !== 'profile' ? el('p', { class: 'tags' }, `${t().tagged}: ${entry.item.tags.join(', ')}`) : null);
-		const pair = ({ requirement, parts, note }) => {
-			// One sentence can prove two words of the line. It is shown once, with both words marked.
-			const all = new Map(), proofs = [];
-			for (const part of parts) for (const entry of part.proof) {
-				const id = entry.line ?? entry.item;
-				if (!all.has(id)) all.set(id, { entry, parts: new Set() });
-				all.get(id).parts.add(part);
-			}
-			// First the sentences that prove most of the line, then one more if there was only one.
-			const open = new Set(parts.filter(part => part.proof.length));
-			while (open.size) {
-				const best = [...all.values()].map(proof => [proof, [...proof.parts].filter(part => open.has(part)).length]).reduce((a, b) => (b[1] > a[1] ? b : a))[0];
-				proofs.push(best);
-				all.delete(best.entry.line ?? best.entry.item);
-				best.parts.forEach(part => open.delete(part));
-			}
-			if (proofs.length === 1 && all.size) proofs.push(all.values().next().value);
-			const keys = parts.flatMap(part => part.keys ?? [part.key]);
-			const lost = parts.filter(part => !part.proof.length).map(part => part.raw);
+			tagsOf(entry) ? el('p', { class: 'tags' }, tagsOf(entry)) : null);
+		const pair = found => {
+			const { proofs, gaps, keys } = chosen(found);
 			return el('li', { class: 'pair' },
-				el('p', { class: 'wanted' }, requirement),
+				el('p', { class: 'wanted' }, found.requirement),
 				el('div', { class: 'proof' },
-					proofs.length ? null : el('p', { class: 'no' }, t().noProof),
-					proofs.length && lost.length ? el('p', { class: 'no' }, t().nothingOn(lost.join(', '))) : null,
-					note ? el('p', { class: 'no' }, note) : null,
-					proofs.map(({ entry }) => proofOf(entry, keys))));
+					gaps.map(gap => el('p', { class: 'no' }, gap)),
+					proofs.map(entry => proofOf(entry, keys))));
 		};
 		const copied = el('span', { role: 'status' });
 		return [
-			heading(t().counted(result.rows.length, result.rows.filter(row => row.state === 'proof').length, result.rows.filter(row => row.state === 'part').length)),
+			heading(counted(result)),
 			el('p', { class: 'lead' }, result.missing.length ? `${t().noProofFor}:` : t().allProof),
 			result.missing.length ? el('p', { class: 'missing' }, result.missing.join(' · ')) : null,
+			el('div', { class: 'send' }, button(t().sheet, () => openSheet(result, text, copied), 'main'), button(t().copy, () => copy(result, copied)), copied),
 			el('div', { class: 'match' },
 				el('div', { class: 'columns', 'aria-hidden': 'true' }, el('p', {}, t().requirement), el('p', {}, t().proof)),
 				el('ul', {}, result.rows.map(pair))),
-			el('div', { class: 'under' }, el('p', {}, button(t().copy, () => copy(result, copied)), ' ', copied)),
 			result.skipped.length ? el('details', {}, el('summary', {}, t().notChecked(result.skipped.length)), el('ul', {}, result.skipped.map(line => el('li', {}, line)))) : null
 		];
 	}
@@ -405,7 +450,10 @@ export function start(element, options = {}) {
 	const from = search.start, until = Math.ceil(search.now), share = value => ((value - from) / (until - from)) * 100;
 	const inYear = year => search.items.filter(item => (item.kind !== 'experience' && item.from && Math.floor(item.from) === year) || (item.release && Math.floor(item.release[2]) === year));
 	const marks = new Map();
-	const legend = ['experience', 'education', 'publication', 'certification', 'project', 'skill'];
+	const legend = ['experience', 'education', 'publication', 'certification', 'project', 'skill'].filter(kind => search.of(kind).length);
+	// What can be asked, from the facts themselves: a tool, an employer and a year.
+	const employer = search.of('experience')[1] ?? search.of('experience')[0];
+	const hint = `${[search.of('skill')[0]?.tags[0], employer?.title.split(' | ')[0], employer && Math.floor(employer.from)].filter(Boolean).join(', ')}…`;
 	const board = el('div', { class: 'board', role: 'group' });
 	const stops = [];
 
@@ -424,9 +472,11 @@ export function start(element, options = {}) {
 			});
 			years.append(stop(el('button', { type: 'button', class: 'year', 'aria-label': t().year(year, entries.length), title: String(year), onclick: () => ask(String(year)) }, blocks)));
 		}
-		const jobs = el('div', { class: 'jobs' }, search.of('experience').slice().sort((a, b) => a.from - b.from).map(item => {
+		const jobs = el('div', { class: 'jobs' }, search.of('experience').slice().sort((a, b) => a.from - b.from).map((item, i, all) => {
+			// "2017 - 2021" and then "Mar 2021": a year without a month must not cover the next job.
+			const after = all[i + 1]?.from, end = item.to ?? search.now, to = after && end > after && end - after < 1 ? after : end;
 			const [company, role] = nameOf(item).split(' | ');
-			const block = stop(el('button', { type: 'button', class: 'job', style: `left: ${share(item.from)}%; width: calc(${share(item.to ?? search.now) - share(item.from)}% - 3px)`, onclick: () => ask(item.title.split(' | ')[0]) }, el('b', {}, company), el('span', {}, role ?? ''), el('span', {}, day(item.date))));
+			const block = stop(el('button', { type: 'button', class: 'job', style: `left: ${share(item.from)}%; width: calc(${share(to) - share(item.from)}% - 3px)`, onclick: () => ask(item.title.split(' | ')[0]) }, el('b', {}, company), el('span', {}, role ?? ''), el('span', {}, day(item.date))));
 			marks.set(item.number, [block]);
 			return block;
 		}));
@@ -482,7 +532,7 @@ export function start(element, options = {}) {
 		const phrases = t(), first = search.first;
 		label.textContent = phrases.label(first);
 		jobLabel.textContent = phrases.jobLabel;
-		input.placeholder = phrases.hint;
+		input.placeholder = hint;
 		area.placeholder = phrases.jobHint;
 		promise.textContent = phrases.promise;
 		jobPromise.textContent = phrases.jobPromise;
@@ -541,7 +591,8 @@ export function start(element, options = {}) {
 
 	input.addEventListener('input', () => { force = ''; render(true); });
 	input.addEventListener('keydown', event => { if (event.key === 'Escape' && input.value) { event.preventDefault(); clear.click(); } });
-	area.addEventListener('input', () => { force = ''; render(); });
+	// Some keyboards and tools insert a long text line by line. It is compared once, when it is complete.
+	area.addEventListener('input', () => { force = ''; clearTimeout(timer); timer = setTimeout(render, 60); });
 
 	const box = el('div', { lang, class: 'box' }, el('div', { class: 'top' }, label, jobLabel, other), askForm, jobForm, board, answer, status);
 	jobLabel.hidden = true;

@@ -86,6 +86,7 @@ jenkins: jenkins
 githubactions: github actions
 linux: linux
 git: git
+cursor: cursor
 scrum: scrum, scrum master
 agile: agile, agil, metodologias agiles
 jira: jira
@@ -136,22 +137,26 @@ license: license, licence, licencia
 statistics: statistics, statistical, estadistica
 annotation: annotation, annotations, labeling, labelling, anotacion, anotaciones, etiquetado de datos
 research: research, researcher, investigacion, investigador, investigadora
-teaching: teaching, teacher, teaching assistant, ensenanza, docente, asistente docente, docencia
+teaching: teaching, teacher, teaching assistant, teach, taught, dar clases, dado clases, dio clases, daba clases, ensenanza, docente, asistente docente, docencia
 mentoring: mentoring, mentor, mentoria
 podcast: podcast
-conference: conference, conferencia, congreso
+imageproc: image processing, procesamiento de imagenes
+sectors: industries, sectors, sector, sectores, industrias
+conference: conference, talks at conferences, talk at conferences, conference talk, spoken at conferences, speak at conferences, charlas en congresos, charlas en conferencias, conferencia, congreso
 whitepaper: whitepaper, white paper
 thesis: thesis, tesis
 scholarship: scholarship, beca
-lead: leader, lead, leadership, team lead, tech lead, lider, liderazgo
+lead: leader, lead, leadership, lider, liderazgo
+security: cybersecurity, cyber security, information security, ciberseguridad, seguridad informatica
+ios: ios, iphone
 support: customer support, customer service, soporte a clientes, atencion al cliente, servicio al cliente
 materials: materials science, materials engineering, material science, ciencia de materiales, ingenieria de materiales
 physics: physics, applied physics, fisica, fisica aplicada
 cs: computer science, ciencias de la computacion, informatica, ingenieria informatica
 softeng: software engineering, ingenieria de software
 syseng: ingenieria de sistemas, systems engineering
-bachelor: bachelor, bachelors, bs, bsc, undergraduate degree, pregrado, licenciatura, grado universitario
-master: master, masters, msc, ms c, maestria, postgrado, posgrado
+bachelor: bachelor, bachelors, bs, bsc, b sc, undergraduate degree, pregrado, licenciatura, grado universitario
+master: master, masters, msc, ms c, m sc, maestria, postgrado, posgrado
 phd: phd, ph d, doctorate, doctoral, doctorado
 nutrition: nutrition, nutritional, food, food label, nutricion, alimentos, comida, alimentacion
 guitar: guitar, guitarra, chord, acorde
@@ -173,7 +178,7 @@ desktopapp: desktop app, desktop application, aplicacion de escritorio
 satisfaction: client satisfaction, customer satisfaction, satisfaccion de los clientes, satisfaccion del cliente
 plainenglish: plain english, ingles sencillo
 english: english, ingles
-people: people management, team management, manage team, managing team, lead team, leading team, leadership of team, manage people, managing people, team of, direct report, liderar equipo, liderazgo de equipo, gestion de equipo, equipo de
+people: team lead, tech lead, lider de equipo, lider tecnico, people management, team management, manage team, managing team, lead team, leading team, leadership of team, manage people, managing people, team of, direct report, liderar equipo, liderazgo de equipo, gestion de equipo, equipo de
 `;
 
 // A sentence about the first is also a sentence about the second.
@@ -196,7 +201,7 @@ other else guillermo angarita luis portfolio information info work worked works 
 skills skilled ability abilities make makes made built build builds building create created creates develop developed develops developing
 write wrote written good familiar expertise expert proficient tool tools technology technologies tech stack involve involves
 involving related anything something say says want need find see look looking explain describe hi hello hey thanks thank ok yes no
-requirement requirements qualifications appear appears come comes first happen happened happening relevant proof evidence example examples hands practical real own personal program programs programming code codes coding system systems between before after until run runs running ever`,
+requirement requirements qualifications appear appears come comes first happen happened happening relevant proof evidence example examples hands practical real own personal program programs programming code codes coding system systems between before after until run runs running ever stay stayed spend spent`,
 	es: `a al algo alguna algunas alguno algunos algun ante como con cual cuales cuando cuanta cuantas cuanto cuantos de del dice donde e el
 ella ellos en era eres es esa ese eso esta estas este esto estos fue ha haber habia hace hacen hacer hecho hay hizo la las le les lo
 los mas me mi mis muy no nos o para pero por porque puede puedo que quien quienes se sea ser si sido sin sobre son su sus tambien te
@@ -204,7 +209,7 @@ tiene tienen tener tenido tu tus u un una uno unos y ya yo sabe saber conoce con
 trabajado trabajo trabajos experiencia habilidad habilidades herramienta herramientas tecnologia tecnologias dime cuentame muestrame muestra
 mostrar quiero ver explica describe hola gracias buenas buenos dias tardes portafolio informacion guillermo angarita luis creado crear
 creo desarrollado desarrollar desarrollo construido construir haya relacionado relacionados relacionada relacionadas ejemplo ejemplos paso pasado sucedio
-manejo maneja dominio domina propio propios todo todos toda todas actualmente ahora alguna vez programa programar sistema sistemas entre requisito requisitos buscamos ofrecemos deseable minimo aparece aparecen van va primero primeros antes despues hasta desde hacia funciona funcionan corre sirve sirven trata trato`
+manejo maneja dominio domina propio propios todo todos toda todas actualmente ahora alguna vez programa programar sistema sistemas entre requisito requisitos buscamos ofrecemos deseable minimo aparece aparecen van va primero primeros antes despues hasta desde hacia funciona funcionan estuvo duro corre sirve sirven trata trato`
 };
 
 // Words that say what kind of answer is wanted.
@@ -214,7 +219,7 @@ export const KINDS = {
 	certification: 'certification certifications certificate certificates certified cert certs course courses | certificacion certificaciones certificado certificados curso cursos',
 	publication: 'publication publications publish published paper papers article articles | publicacion publicaciones publicado publico publicar articulo articulos',
 	education: 'education degree degrees study studied studies academic university college graduate graduated graduation diploma | educacion academica formacion estudio estudios estudiado estudiar titulo titulos universidad carrera grado graduo',
-	experience: 'job jobs company companies employer employers employment career role roles position positions history | empresa empresas empleo empleos empleador puesto puestos cargo cargos profesional trayectoria historial historia'
+	experience: 'job jobs company companies employer employers employed employment career role roles position positions history | empresa empresas empleo empleos empleado empleada empleador puesto puestos cargo cargos profesional trayectoria historial historia'
 };
 
 export const ASKS = {
@@ -231,12 +236,31 @@ export const ASKS = {
 
 // Personal questions the portfolio does not answer. Some of these words also mean something else in it
 // ("live previews", "driver's license"), so alone they never count as found.
-export const PERSONAL = `colombian colombiano colombiana day days dia dias favorite favourite favorito favorita preferido live lives living based location located address city country move relocate relocation remote remotely onsite travel age old
+export const PERSONAL = `person guy candidate persona tipo candidato candidata nice smart honest reliable trustworthy lazy funny honesto honesta confiable listo lista inteligente perezoso perezosa
+libre contract contractor freelance freelancer relationship girlfriend boyfriend novio novia colombian colombiano colombiana day days dia dias favorite favourite favorito favorita preferido live lives living based location located address city country move relocate relocation remote remotely onsite travel age old
 birthday married marry single wife husband partner children kids family salary rate price cost money earn pay visa sponsorship citizenship nationality
 passport available availability notice hobby hobbies religion politics health speak speaks spoken fluent language languages english spanish french german
 driver driving smoke pet pets tall weight reference references vive vivir ubicado ubicacion direccion ciudad pais edad anios nacio cumpleanos casado casada soltero
 soltera esposa esposo pareja hijos familia salario sueldo tarifa precio cobra gana visado nacionalidad pasaporte disponible disponibilidad pasatiempos
 religion politica salud habla hablar idioma idiomas ingles espanol frances aleman remoto viajar mudarse referencias telefono phone whatsapp`;
+
+// A field of business. An app that reads bank messages is not experience in a bank, so only jobs and the profile count.
+export const BUSINESS = 'bank banks banking fintech finance financial insurance healthcare hospital hospitals retail telecom logistics government energy pharma | banco bancos banca financiero financiera finanzas seguros salud hospitales gobierno energia logistica';
+
+// Languages that people speak. An app with a Spanish voice is no proof that somebody speaks Spanish.
+export const SPOKEN = 'english spanish french german portuguese italian chinese japanese | ingles espanol frances aleman portugues italiano chino japones';
+
+// Answered only by a sentence of the profile that says it: "I am in Colombia, and I write in English and Spanish."
+export const PLACE = '(where|donde) .*(live|lives|living|based|located|is (he|she|they|{first})$|vive|esta$|ubicad[oa])|(location|ubicacion|based in|country|pais)$';
+export const IS_PLACE = '(i am|i live|based|estoy|vivo) in|(estoy|vivo) en';
+export const TONGUES = '(what|which|que|cuales|cuantos|how many) .*(languages?|idiomas?).*(speak|speaks|spoken|write|writes|habla|escribe)|(spoken languages?|idiomas?)$';
+export const LEVEL = 'fluent|fluency|advanced|native|excellent|spoken|proficien|bilingual|[bc][12]\\b|avanzad|fluid|nativ|hablad|excelente|bilingue';
+
+// Asked with a person: "can I call him", "send me the CV", "are they looking for a job", "¿cuántos años tiene?".
+export const REACH = '(call|phone|text|message|meet|talk to|speak (to|with)|interview) (him|her|them|{first})|can we (talk|meet|speak|chat)|(schedule|book|arrange|set up)( a| an)? (call|meeting|interview|chat)|(agendar|programar)( una)? (llamada|entrevista|reunion)|(send|share|download|see|get)( me)?( \\w+)? (cv|resume)|((llamar|entrevistar|contactar|escribir)l[oae]|hablar con)|(lo|la|le) (puedo|podemos|podria|podriamos) (llamar|entrevistar|contactar|escribir)|(enviame|enviar|mandame|descargar|ver)( \\w+)? (cv|hoja de vida|curriculum)';
+// A question about the person, not about an app.
+export const PERSON = 'he|she|they|you|{first}|puede|puedes|podria|tiene|sabe|ha|es|esta';
+export const PRIVATE = '(looking|searching|open) (for|to)( an?)?( new)? (jobs?|work|roles?|positions?|offers?)|(busca|buscando|abiert[oa] a)( un| una)?( nuevo| nueva)? (trabajo|empleo|puesto|ofertas?)|cuantos anos tiene( {first})?$|where (is|are) (he|she|they|you|{first}) from|de donde (es|eres|viene)|(a|biggest|greatest|worst|main|your|his|her|their) (failure|weakness(es)?|mistake|regret)|(peor|mayor|su|un) (fracaso|error|debilidad|defecto)|how many years old|(are|do) you .*(ai|bot|robot|human|chatgpt)|owns? (a|an|his|her|their) (company|business)|tiene (una )?empresa';
 
 export const NOT = 'not dont doesnt didnt isnt cant cannot never without except lacks lack nunca sin tampoco excepto';
 
@@ -244,19 +268,20 @@ export const NOT = 'not dont doesnt didnt isnt cant cannot never without except 
 export const JOB = {
 	wants: `require|required|requirement|must|need|experience|experienced|knowledge|proficien|familiar|understanding|skill|degree|bachelor|master|phd|years|fluent|ability|able to|strong|solid|expert|certif|background|track record|hands-on|comfortable|
 requisito|requer|necesit|experiencia|conocimiento|manejo|dominio|habilidad|capacidad|titulo|pregrado|maestria|doctorado|anos|ingles|solid|certific|formacion|deseable|valora|imprescindible|looking for|has built|has worked`,
+	// Daily tasks. Only the ones that name a skill are compared.
+	duties: 'responsibilit|what you.{1,4}(ll|will) (do|work)|you will do|your (role|tasks|day)|the role|funciones|responsabilidad|que haras|lo que haras|tareas',
 	yes: 'requirement|qualification|what you|what we need|what we want|we need|you have|you bring|you are|you will need|must have|nice to have|skills|about you|who you are|looking for|preferred|plus|bonus|stack|requisito|perfil|que buscamos|buscamos|necesitas|que necesitamos|deseable|conocimientos|experiencia|formacion|valoramos|se valora|tecnologias',
 	no: 'we offer|benefit|perks|about us|about the company|who we are|our company|what we offer|compensation|salary|how to apply|equal opportunit|ofrecemos|beneficio|sobre nosotros|quienes somos|nuestra empresa|que ofrecemos|salario|como aplicar|como postular',
 	// Words around "5 years of experience" that do not name a field of work.
 	plain: 'year experience professional industry relevant total overall least minimum minimo work hand proven strong solid plus more similar role laboral profesional industria relevante menos al total equivalente yr',
 	// Ideas that a job text also uses for daily work, not for a skill.
-	daily: '#license #meetings #planning #books #study #sourcecode',
+	daily: '#sectors #license #meetings #planning #books #study #sourcecode',
 	not: 'not required|not needed|no need|not necessary|no es necesari|no se requiere|no hace falta|sin necesidad'
 };
 
 export const PHRASES = {
 	en: {
 		label: n => `Ask about ${n}’s work`,
-		hint: 'Python, voice agents, 2021…',
 		promise: 'Answers appear while you type, in the exact words of this portfolio.',
 		job: 'Paste a job description',
 		jobLabel: 'Job description',
@@ -291,16 +316,22 @@ export const PHRASES = {
 		studies: 'Studies', papers: 'Publications', certs: 'Certificates',
 		jobEmpty: 'Paste a longer text, with the requirements of the job.',
 		jobNoLines: 'No requirement found in this text. Paste the part that lists what the job needs.',
+		people: 'leading people',
 		requirement: 'The job asks for', proof: 'The portfolio shows',
 		noProof: 'No proof in the portfolio',
 		noProofFor: 'No proof in the portfolio for',
-		counted: (all, full, some) => `Proof for ${full} of ${all} requirements${some ? `, and for a part of ${some} more` : ''}`,
+		counted: (all, full, some) => `The portfolio names what ${full} of ${all} requirements ask for${some ? `, and a part of ${some} more` : ''}`,
 		allProof: 'Every requirement found in this text has something beside it. Read each one and decide.',
 		notChecked: n => `${n} ${n === 1 ? 'line was' : 'lines were'} not read as a requirement`,
 		nothingOn: w => `Nothing about ${w}.`,
 		noYearsFor: 'It does not say for how many years.',
+		noLevelFor: 'It does not say the level.',
 		yearsLess: y => `The portfolio says ${y}, not more.`,
-		copy: 'Copy this comparison', copied: 'Copied', copyFailed: 'Could not copy. Select the text and copy it by hand.',
+		sheet: 'Make a page to send', sheetBlocked: 'The browser blocked the new page. It was saved as a file.',
+		sheetPrint: 'Print or save as PDF', sheetHint: 'Or save this page as a file and send it.',
+		sheetFor: job => `Compared with: ${job}`,
+		sheetSource: date => `Each proof is a sentence, a title or a tag of the portfolio, as it was on ${date}. This page gives no grade.`,
+		copy: 'Copy as text', copied: 'Copied', copyFailed: 'Could not copy. Select the text and copy it by hand.',
 		sample: 'Try an example',
 		sampleText: 'What you will need:\n- 4+ years of experience in data science\n- Python and SQL\n- Experience with LLMs, RAG and AWS\n- Kubernetes and Terraform\n- Experience with voice agents\n- A PhD in Computer Science',
 		small: 'Licence, platforms and limits',
@@ -315,7 +346,6 @@ export const PHRASES = {
 	},
 	es: {
 		label: n => `Pregunta por el trabajo de ${n}`,
-		hint: 'Python, agentes de voz, 2021…',
 		promise: 'Las respuestas aparecen mientras escribes, con las palabras de este portafolio.',
 		job: 'Pegar una oferta de trabajo',
 		jobLabel: 'Oferta de trabajo',
@@ -350,16 +380,22 @@ export const PHRASES = {
 		studies: 'Estudios', papers: 'Publicaciones', certs: 'Certificados',
 		jobEmpty: 'Pega un texto más largo, con los requisitos del trabajo.',
 		jobNoLines: 'No encontré requisitos en este texto. Pega la parte que dice qué necesita el trabajo.',
+		people: 'liderar personas',
 		requirement: 'El trabajo pide', proof: 'El portafolio muestra',
 		noProof: 'Sin prueba en el portafolio',
 		noProofFor: 'Sin prueba en el portafolio para',
-		counted: (all, full, some) => `Prueba para ${full} de ${all} requisitos${some ? ` y para una parte de ${some} más` : ''}`,
+		counted: (all, full, some) => `El portafolio nombra lo que piden ${full} de ${all} requisitos${some ? ` y una parte de ${some} más` : ''}`,
 		allProof: 'Cada requisito encontrado en este texto tiene algo al lado. Lee cada uno y decide.',
 		notChecked: n => `${n} ${n === 1 ? 'línea no se leyó' : 'líneas no se leyeron'} como requisito`,
 		nothingOn: w => `Nada sobre ${w}.`,
 		noYearsFor: 'No dice durante cuántos años.',
+		noLevelFor: 'No dice el nivel.',
 		yearsLess: y => `El portafolio dice ${y}, no más.`,
-		copy: 'Copiar esta comparación', copied: 'Copiado', copyFailed: 'No se pudo copiar. Selecciona el texto y cópialo a mano.',
+		sheet: 'Hacer una página para enviar', sheetBlocked: 'El navegador bloqueó la página nueva. Se guardó como archivo.',
+		sheetPrint: 'Imprimir o guardar como PDF', sheetHint: 'O guarda esta página como archivo y envíala.',
+		sheetFor: job => `Comparado con: ${job}`,
+		sheetSource: date => `Cada prueba es una frase, un título o una etiqueta del portafolio, como estaba el ${date}. Esta página no pone nota.`,
+		copy: 'Copiar como texto', copied: 'Copiado', copyFailed: 'No se pudo copiar. Selecciona el texto y cópialo a mano.',
 		sample: 'Probar un ejemplo',
 		sampleText: 'Requisitos:\n- Mínimo 4 años de experiencia en ciencia de datos\n- Python y SQL\n- Experiencia con LLM, RAG y AWS\n- Kubernetes y Terraform\n- Experiencia con agentes de voz\n- Doctorado en informática',
 		small: 'Licencia, plataformas y límites',
@@ -375,7 +411,7 @@ export const PHRASES = {
 };
 
 // Questions about these are answered by the small print of a project page.
-export const SMALL_PRINT = '#opensource #privatesource #publicsource #license #macos #windows #linux ~mit ~apache ~gpl ~prototyp ~prototip ~beta ~playtest';
+export const SMALL_PRINT = '#ios #opensource #privatesource #publicsource #license #macos #windows #linux ~mit ~apache ~gpl ~prototyp ~prototip ~beta ~playtest';
 
 // The portfolio does not grade the person, so these get the proof under "does not say".
-export const GRADE = 'why|por que|how (good|well|bad|skilled)|good (at|with)|teach me|experts?|proficient|(que|cual) (tan|es el nivel)|bueno (en|con)|expert[oa]s?|domina';
+export const GRADE = 'why|an? (good|great|bad|strong)|(buen|mal)[oa]?|por que|how (good|well|bad|skilled)|good (at|with)|teach me|experts?|proficient|(que|cual) (tan|es el nivel)|bueno (en|con)|expert[oa]s?|domina';

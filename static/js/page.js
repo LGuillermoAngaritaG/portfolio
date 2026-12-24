@@ -268,7 +268,8 @@ for (const box of all('[data-answers]')) {
 			import(`${from}/view.js`),
 			fetch(`${from}.json`).then((response) => response.json()),
 			import(`${from}/engine.js`),
-			import(`${from}/words.js`)
+			import(`${from}/words.js`),
+			import(`${from}/sheet.js`)
 		]);
 		const typed = box.shadowRoot && one('input', box.shadowRoot)?.value;
 		const answers = start(box, { facts, language: lang });

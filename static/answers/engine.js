@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { ASKS, GRADE, IDEAS, IMPLIES, JOB, KINDS, NOT, PERSONAL, PHRASES, SHORT_NAMES, SMALL_PRINT, STOP } from './words.js';
+import { ASKS, BUSINESS, GRADE, IDEAS, IMPLIES, IS_PLACE, JOB, KINDS, LEVEL, NOT, PERSON, PERSONAL, PHRASES, PLACE, PRIVATE, REACH, SHORT_NAMES, SMALL_PRINT, SPOKEN, STOP, TONGUES } from './words.js';
 
 // Finds the sentences of the portfolio that answer a question. It never writes a sentence about the person.
 // A word is found only when a sentence, a title or a tag of the portfolio has it. If one is missing,
@@ -78,10 +78,10 @@ export function engine(facts) {
 	}
 	const set = text => new Set(list(text).map(single));
 	const stop = new Set([...set(STOP.en), ...set(STOP.es), ...split(facts.name).map(token => token.word)]);
-	const not = set(NOT), personal = set(PERSONAL);
+	const not = set(NOT), personal = set(PERSONAL), business = new Set(list(BUSINESS).map(stem)), spoken = new Set(list(SPOKEN).map(stem));
 	const asks = Object.entries(ASKS).map(([name, words]) => [name, set(words)]);
 	const kinds = Object.entries(KINDS).map(([name, words]) => [name, set(words)]);
-	for (const words of [stop, not, personal, ...asks.map(ask => ask[1]), ...kinds.map(kind => kind[1])]) words.forEach(word => learn(word));
+	for (const words of [stop, not, personal, set(BUSINESS), ...asks.map(ask => ask[1]), ...kinds.map(kind => kind[1])]) words.forEach(word => learn(word));
 	// For the first word of a phrase, the most words such a phrase has.
 	const longest = new Map();
 	for (const text of [...ideas.keys(), ...names.keys()]) {
@@ -112,6 +112,8 @@ export function engine(facts) {
 		const keys = new Set();
 		for (const token of keysOf(text)) {
 			keys.add(token.key);
+			// "Services in Go", but not "Go to the page" and not the "R" of a name.
+			if (SHORT_NAMES[token.word] && token.start > 0 && /^[A-Z]/.test(token.raw) && !/\.\s*$/.test(text.slice(0, token.start)) && text[token.end] !== '.') keys.add(`#${SHORT_NAMES[token.word]}`);
 			// "machine learning" is also found by someone who asks for "learning".
 			for (const part of token.parts ?? []) if (part.word.length > 2) keys.add(`~${stem(part.word)}`);
 		}
@@ -150,6 +152,8 @@ export function engine(facts) {
 		if (!best) for (const [other, weight] of known) {
 			if (other[0] !== word[0] || other.length < 4 || Math.abs(other.length - word.length) > limit) continue;
 			const steps = distance(word, other, limit);
+			// "Teach" is not "tech": a short word becomes only the name of a skill or a project.
+			if (size < 7 && weight < 2) continue;
 			if (steps <= limit && (!best || steps < best.steps || (steps === best.steps && weight > best.weight))) best = { other, steps, weight };
 		}
 		fixes.set(word, best);
@@ -217,7 +221,7 @@ export function engine(facts) {
 			question.terms.push({ key: `~${stem('study')}`, raw: 'study' });
 		}
 		question.terms = question.terms.filter((term, i, all) => all.findIndex(other => other.key === term.key) === i);
-		if (question.named.length) question.terms = question.terms.filter(term => !/^~(availabl|disponibl)/.test(term.key));
+		if (question.named.length) question.terms = question.terms.filter(term => !/^~(availabl|disponibl|onlin|live|line)/.test(term.key));
 		if (/\b(work(ed|s|ing)?|jobs?) (at|for)\b|trabaj\S* para\b/i.test(text) && !question.terms.some(term => term.key[0] === '#')) question.kinds.add('experience');
 		return question;
 	}
@@ -273,7 +277,14 @@ export function engine(facts) {
 		return result;
 	}
 
+	// Entries about the person at work. The only ones that prove a business or a spoken language.
+	const working = items.filter(item => ['experience', 'profile', 'education'].includes(item.kind));
+	const inWords = (words, key) => words.has(key.slice(1));
+	const says = (words, text) => new RegExp(`\\b(${words.replaceAll('{first}', flat(first))})(?!\\p{L})`, 'u').test(flat(text).replace(/[^\p{L}\p{N} ]/gu, '').trim());
 	const grade = text => new RegExp(`\\b(${GRADE})\\b`).test(flat(text));
+
+	// The words that ask for something else than a place or a spoken language: "tests in English".
+	const tokensLeft = q => q.terms.filter(term => !personal.has(single(bare(term.raw))) && !spoken.has(stem(bare(term.raw)))).length;
 
 	function decide(q, t) {
 		const { terms, named, years } = q;
@@ -286,6 +297,16 @@ export function engine(facts) {
 		// Nothing to look for
 		if (!q.tokens.length) return { shape: 'start' };
 		if (q.not) return none();
+		if (says(REACH, q.text)) return { shape: 'contact', title: t.contact(first) };
+		if (says(PRIVATE, q.text)) return none();
+		const tongues = q.tokens.filter(token => spoken.has(stem(token.word))), tongue = tongues.map(token => `~${stem(token.word)}`);
+		const about = says(PLACE, q.text) ? line => says(IS_PLACE, line.en) : says(TONGUES, q.text) || tongues.length ? line => [...line.keys].some(key => inWords(spoken, key)) : null;
+		if (about && !named.length && !kind && (tongues.length || q.personal) && tokensLeft(q) < 1) {
+			const rows = of('profile').flatMap(item => item.lines.filter(about).map(line => ({ item, line, more: [] }))).slice(0, 1);
+			if (!rows.length) return none();
+			const said = tongue.every(key => rows[0].line.keys.has(key) || rows[0].line.keys.has(ideas.get(key.slice(1))));
+			return said && !grade(q.text) ? { shape: 'tool', title: t.says, rows } : none(rows, t.says);
+		}
 		if (q.personal && terms.length < 2 && !named.length && !kind) return none();
 
 		// One project or one employer
@@ -302,7 +323,7 @@ export function engine(facts) {
 				if (rows.length) return { shape: 'tool', title, rows };
 				return none(pool.map(item => row(item)), t.aboutRest(title));
 			}
-			if (asked('best') || grade(q.text)) return none(pool.map(page), t.aboutRest(title));
+			if (asked('best') || grade(q.text) || (/\b(who|quien(es)?)\b/.test(flat(q.text)) && !/\b(who|quien) (is|es)\b/.test(flat(q.text)))) return none(pool.map(page), t.aboutRest(title));
 			if (asked('time') || asked('now')) {
 				const dated = pool.filter(item => item.from || item.release);
 				return dated.length ? { shape: 'time', title, rows: dated.map(page) } : none(pool.map(item => row(item)), t.aboutRest(title));
@@ -322,7 +343,12 @@ export function engine(facts) {
 		}
 
 		if (terms.length) {
-			const everywhere = find(terms, items, { small: terms.some(term => SMALL_PRINT.split(' ').includes(term.key)), authors: kind === 'publication' });
+			const field = terms.some(term => inWords(business, term.key)) && kind !== 'project';
+			// "When can he start?" is not answered by an app that starts. A plain word of such a question must be in the
+			// tags of an app, not only in its name or in one of its sentences.
+			const chance = !kind && q.tokens.length > 2 && terms.every(term => term.key[0] === '~') && says(PERSON, q.text);
+			const aside = entry => chance && ['project', 'game'].includes(entry.item.kind) && !terms.every(({ key }) => entry.item.tagged.has(key));
+			const everywhere = find(terms, field ? working : items, { small: terms.some(term => SMALL_PRINT.split(' ').includes(term.key)), authors: kind === 'publication' }).filter(entry => !aside(entry));
 			const wide = kind === 'project' ? ['project', 'game'] : [kind];
 			const degree = entry => kind === 'education' && ['#bachelor', '#master'].some(key => entry.line?.keys.has(key));
 			const rows = kind ? everywhere.filter(entry => wide.includes(entry.item.kind) || degree(entry)) : everywhere;
@@ -386,7 +412,7 @@ export function engine(facts) {
 
 	// Job description
 	const re = words => new RegExp(`(^|[^a-z])(${words.replace(/\n/g, '')})`);
-	const wants = re(JOB.wants), yes = re(JOB.yes), no = re(JOB.no), notNeeded = re(JOB.not);
+	const wants = re(JOB.wants), yes = re(JOB.yes), no = re(JOB.no), duties = re(JOB.duties), notNeeded = re(JOB.not);
 
 	function requirements(text) {
 		const found = [], skipped = [];
@@ -396,14 +422,14 @@ export function engine(facts) {
 			const line = raw.slice(bullet?.[0].length ?? 0).trim();
 			if (!/\p{L}/u.test(line)) continue;
 			const low = flat(line);
-			if (!bullet && line.length < 60 && !/[.;,]$/.test(line) && (/:$/.test(line) || split(line).length < 7) && (yes.test(low) || no.test(low) || /:$/.test(line))) {
-				section = no.test(low) ? 'no' : yes.test(low) ? 'yes' : '';
+			if (!bullet && line.length < 60 && !/[.;,]$/.test(line) && (/:$/.test(line) || split(line).length < 7) && (yes.test(low) || no.test(low) || duties.test(low) || /:$/.test(line))) {
+				section = no.test(low) ? 'no' : duties.test(low) ? 'duties' : yes.test(low) ? 'yes' : '';
 				continue;
 			}
 			for (const part of line.split(/(?<=[.;!?])\s+(?=[\p{Lu}¿¡])/u)) {
 				const lowPart = flat(part), offer = no.test(lowPart);
 				const ideasIn = keysOf(part).some(token => token.key[0] === '#');
-				const wanted = section === 'yes' ? !!bullet || ideasIn || wants.test(lowPart) : wants.test(lowPart) || (ideasIn && !!bullet);
+				const wanted = section === 'duties' ? ideasIn && !!bullet : section === 'yes' ? !!bullet || ideasIn || wants.test(lowPart) : wants.test(lowPart) || (ideasIn && !!bullet);
 				(section !== 'no' && !offer && wanted && !notNeeded.test(lowPart) ? found : skipped).push(part.replace(/[.;]$/, ''));
 			}
 		}
@@ -423,7 +449,8 @@ export function engine(facts) {
 		let last = null;
 		keysOf(requirement).forEach((token, i) => {
 			const raw = requirement.slice(token.start, token.end);
-			if (SHORT_NAMES[token.word] && /^[A-Z]/.test(raw)) terms.push({ key: `#${SHORT_NAMES[token.word]}`, raw });
+			if (spoken.has(stem(bare(raw)))) terms.push({ key: token.key, raw });
+			else if (SHORT_NAMES[token.word] && /^[A-Z]/.test(raw)) terms.push({ key: `#${SHORT_NAMES[token.word]}`, raw });
 			else if (token.key[0] === '#') { if (!daily.has(token.key)) terms.push({ key: token.key, raw }); }
 			else if (publications.has(token.word)) terms.push({ key: '', raw, proof: published });
 			else if (last && /^[ -]$/.test(requirement.slice(last.end, token.start)) && /^\p{Lu}/u.test(raw)) {
@@ -445,6 +472,7 @@ export function engine(facts) {
 
 	function proof(term, keys) {
 		if (term.proof) return term.proof;
+		if (spoken.has(stem(bare(term.raw)))) return find([{ key: `~${stem(bare(term.raw))}` }, { key: term.key }].slice(term.key[0] === '#' ? 1 : 0, term.key[0] === '#' ? 2 : 1), working).slice(0, 1);
 		// A name that is not in the list of ideas must be in the portfolio letter by letter.
 		if (term.name) return texts.filter(entry => entry.text.split(/[\s,;:()|·]+/).join(' ').includes(` ${term.raw} `)).slice(0, 2).map(entry => row(entry.item, entry.item.lines.find(line => line.en.includes(term.raw))));
 		// The sentence that also has the other words of the requirement says more.
@@ -468,7 +496,9 @@ export function engine(facts) {
 		}))[0];
 		const rows = found.map(requirement => {
 			const terms = named(requirement);
-			let parts = terms.filter((term, i) => terms.findIndex(other => other.key === term.key) === i).map((term, i, all) => ({ ...term, proof: proof(term, all.map(other => other.key)) }));
+			// The words that say what is asked, without "experience", "strong" and the like.
+			const content = keysOf(requirement).filter(token => token.key && !token.parts && !stop.has(token.word) && !wants.test(token.word) && !plain.has(token.word));
+			let parts = terms.filter((term, i) => terms.findIndex(other => other.key === term.key) === i).map(term => ({ ...term, raw: /^(teams? of|team|equipo de)$/i.test(term.raw) ? t.people : term.raw, proof: proof(term, [...new Set([...terms.map(other => other.key), ...content.map(token => token.key)])]) }));
 			let note = '', less = false;
 			const years = /(\d+)\s*(?:\+|-|–|to|a)?\s*\d*\s*\+?\s*(?:years?|yrs|anos)/.exec(flat(requirement));
 			if (years) {
@@ -485,10 +515,16 @@ export function engine(facts) {
 			}
 			if (!parts.length && !years) {
 				// No name of a tool: every word that is left must be in one sentence, and one word alone is chance.
-				const left = keysOf(requirement).filter(token => token.key && !token.parts && !stop.has(token.word) && !wants.test(token.word) && !plain.has(token.word));
-				const all = left.length > 1 ? find(left).slice(0, 2) : [];
-				if (all.length) parts = [{ key: '', keys: left.map(token => token.key), raw: requirement, proof: all }];
+				// "Thin films or coatings" asks for one of the two, so each side is tried when the whole is not found.
+				const whole = [content], sides = requirement.split(/\s(?:or|o|u)\s/i).map(side => content.filter(token => side.includes(requirement.slice(token.start, token.end))));
+				for (const left of sides.length > 1 ? [...whole, ...sides] : whole) {
+					const all = left.length > 1 && !left.some(token => inWords(business, token.key)) ? find(left).slice(0, 2) : [];
+					if (!all.length) continue;
+					parts = [{ key: '', keys: left.map(token => token.key), raw: requirement, proof: all }];
+					break;
+				}
 			}
+			if (!note && parts.some(part => part.proof.length && spoken.has(stem(bare(part.raw)))) && new RegExp(`\\b(${LEVEL})`).test(flat(requirement))) note = t.noLevelFor;
 			const proven = parts.filter(part => part.proof.length).length;
 			return { requirement, parts, note, less, state: !proven ? 'none' : proven < parts.length || note ? 'part' : 'proof' };
 		});
@@ -502,5 +538,5 @@ export function engine(facts) {
 		return keysOf(text).filter(token => token.word?.length !== 1 || SHORT_NAMES[token.word] ? wanted.has(token.key) || (IMPLIES[token.key.slice(1)] ?? []).some(more => wanted.has(`#${more}`)) || (token.parts ?? []).some(part => wanted.has(`~${stem(part.word)}`)) || (SHORT_NAMES[token.word] && wanted.has(`#${SHORT_NAMES[token.word]}`) && /^[A-Z]/.test(token.raw)) : false).map(token => [token.start, token.end]);
 	}
 
-	return { answer, compare, marks, items, of, first, start, now, contacts: facts.contacts, name: facts.name };
+	return { answer, compare, marks, items, of, first, start, now, contacts: facts.contacts, name: facts.name, url: facts.url };
 }

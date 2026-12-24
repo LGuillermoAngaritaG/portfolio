@@ -379,14 +379,14 @@
       es: Problemas sembrados que encontró
       now: 26 of 27
       how: { en: an exam with a real local model, es: un examen con un modelo local real }
-    - en: Of 25 invented mistakes, how many looked proven
-      es: De 25 errores inventados, cuántos parecían probados
+    - en: Of 25 known mistakes, how many looked proven
+      es: De 25 errores conocidos, cuántos parecían probados
       before: '10'
       now: '0'
       how:
         {
-          en: 'the checks were made with these 25 in view. Of 15 new mistakes, 2 still look proven',
-          es: 'las revisiones se hicieron conociendo estos 25. De 15 errores nuevos, 2 todavía parecen probados'
+          en: 'of 12 new mistakes that nobody had prepared it for, a small AI model on a laptop let 2 look proven',
+          es: 'de 12 errores nuevos para los que nadie la había preparado, un modelo pequeño de IA en un portátil dejó pasar 2 como probados'
         }
     - en: Services to start
       es: Servicios por arrancar
@@ -437,10 +437,14 @@
       before: 60 s
       now: 3.7 s
       how: { en: the installed version, es: la versión instalada }
-    - en: Random notebooks with the same results after cleaning
-      es: Notebooks al azar con los mismos resultados después de limpiar
-      now: '14,400'
-      how: { en: made by a test, es: creados por una prueba }
+    - en: Realistic notebooks tested
+      es: Notebooks realistas con los que se probó
+      now: '56'
+      how:
+        {
+          en: 'a separate check found no changed result behind a "Proven" sign',
+          es: 'una revisión aparte no encontró ningún resultado cambiado detrás de un aviso de «Comprobado»'
+        }
   race: [12.7, 1.0]
   not:
     en:
@@ -482,26 +486,32 @@
       how: { en: measured in Chrome, es: medido en Chrome }
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
-      before: 1.31 s
-      now: 0.95 s
-      how: { en: simulated slow phone, es: celular lento simulado }
+      before: 996 ms
+      now: 906 ms
+      how:
+        {
+          en: 'simulated slow phone. The second open is more than twice as fast: 312 to 140 ms',
+          es: 'celular lento simulado. La segunda vez abre más del doble de rápido: de 312 a 140 ms'
+        }
     - en: First download
       es: Primera descarga
-      before: 654 KB
-      now: 166 KB
+      before: 624 KB
+      now: 96 KB
       how: { en: compressed files, es: archivos comprimidos }
   not:
     en:
       [
         The iPhone app cannot schedule its notifications yet.,
         'When several devices change the same list, 0 to 2% of the removed items come back.',
-        '"Start focus" is a little slower than before: 27 ms, it was 18.'
+        '"Start focus" is a little slower than before on a slow processor: 11 ms, it was 8.',
+        'In random tests, 1 of 50,000 stories lost a task: three tabs open and an Undo at the same moment.'
       ]
     es:
       [
         La app de iPhone todavía no puede programar sus avisos.,
         'Cuando varios equipos cambian la misma lista, vuelve entre el 0 y el 2% de lo que se había quitado.',
-        '«Empezar» es un poco más lento que antes: 27 ms, eran 18.'
+        '«Empezar» es un poco más lento que antes en un procesador lento: 11 ms, eran 8.',
+        'En pruebas al azar, 1 de 50,000 historias perdió una tarea: tres pestañas abiertas y un «Deshacer» en el mismo momento.'
       ]
 
 - id: audio-whisperer
