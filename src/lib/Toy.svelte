@@ -33,9 +33,11 @@
 	const windows = (x: number, top: number, wide: number, tall: number) => {
 		const across = Math.floor((wide - 8) / 15);
 		const side = (wide - across * 15 + 7) / 2;
+		// Each column of windows is one dashed line.
+		const end = Math.round(top) + 4 + Math.ceil((tall - 34 - top) / 24) * 24;
 		let path = '';
-		for (let y = top + 16; y < tall - 18; y += 24)
-			for (let k = 0; k < across; k++) path += `M${x + side + k * 15} ${y}h8v12h-8z`;
+		for (let k = 0; k < across; k++)
+			path += `M${x + side + k * 15 + 4} ${Math.round(top) + 16}V${end}`;
 		return path;
 	};
 	const said = $derived(verdict(RENT, lang));
@@ -349,7 +351,7 @@
 				{#each MEETING[lang] as [who, words], i (i)}
 					<p data-line={i}>
 						<b>{who}</b>
-						{#each String(words).split(' ') as word, k (k)}<span>{word + ' '}</span>{/each}
+						<span>{words}</span>
 					</p>
 				{/each}
 			</div>

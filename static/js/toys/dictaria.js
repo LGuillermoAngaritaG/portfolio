@@ -32,6 +32,16 @@ export function start(root) {
 	const [play, plug] = root.querySelectorAll('button');
 	const internet = root.querySelector('[data-internet]');
 	const lines = [...root.querySelectorAll('.talk p')];
+	// Every word on its own, so that they can arrive one by one.
+	for (const line of lines) {
+		const said = line.querySelector('span');
+		const words = said.textContent.split(' ').map((word) => {
+			const part = document.createElement('span');
+			part.textContent = `${word} `;
+			return part;
+		});
+		said.replaceWith(...words);
+	}
 	const notes = [...root.querySelectorAll('.notes li')];
 	const names = [play.textContent, play.dataset.stop];
 	let timer;

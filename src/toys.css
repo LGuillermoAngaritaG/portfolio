@@ -141,8 +141,13 @@
 .la-cuadra .h3 {
 	fill: #98a7ab;
 }
+.la-cuadra :is(.glass, .lit) {
+	fill: none;
+	stroke-width: 8;
+	stroke-dasharray: 12;
+}
 .la-cuadra .glass {
-	fill: #55676f;
+	stroke: #55676f;
 }
 .la-cuadra .ground {
 	fill: #2a3a44;
@@ -151,7 +156,7 @@
 	fill: #a8322a;
 }
 .la-cuadra .lit {
-	fill: #f3dc9c;
+	stroke: #f3dc9c;
 	transform: translateY(12px);
 }
 .la-cuadra text {
