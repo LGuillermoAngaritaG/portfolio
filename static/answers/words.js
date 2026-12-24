@@ -1,0 +1,379 @@
+// @ts-nocheck
+// The words the assistant understands, in English and Spanish. Nothing here says what the portfolio
+// contains: a word only counts as proof when a sentence of the portfolio has it too.
+
+// One idea per line. All spellings of an idea are the same word for the search, so a line holds only true
+// synonyms. Neo4j is a graph database, but a sentence about graph databases does not say Neo4j.
+export const IDEAS = `
+python: python, python3
+sql: sql
+rlang: r language, lenguaje r, rstudio
+javascript: javascript, js, ecmascript
+typescript: typescript, ts
+golang: golang, go language, lenguaje go
+java: java
+kotlin: kotlin
+swift: swift, swiftui
+rust: rust, rustlang
+cpp: cpp
+csharp: csharp
+dotnet: dotnet
+php: php
+laravel: laravel
+ruby: ruby
+rails: rails, ruby on rails
+matlab: matlab
+sas: sas
+excel: excel
+html: html, html5, css, css3
+pandas: pandas
+numpy: numpy
+scipy: scipy
+spark: spark, pyspark, apache spark
+hadoop: hadoop
+hive: hive
+powerbi: power bi, powerbi
+tableau: tableau
+looker: looker
+d3: d3, d3js
+fastapi: fastapi, fast api
+flask: flask
+django: django
+react: react, reactjs, react js, react native
+reactagent: react agent, react agents, agente react
+proglang: programming language, coding language, lenguaje de programacion
+macos: macos, mac
+windows: windows
+angular: angular
+vue: vue, vuejs
+svelte: svelte, sveltekit
+nextjs: nextjs
+nodejs: nodejs
+sklearn: scikit learn, sklearn, scikitlearn
+tensorflow: tensorflow
+keras: keras
+pytorch: pytorch, torch
+aws: aws, amazon web services
+bedrock: bedrock, aws bedrock, amazon bedrock
+sagemaker: sagemaker
+gcp: gcp, google cloud, google cloud platform
+vertex: vertex ai
+azure: azure, microsoft azure
+docker: docker
+kubernetes: kubernetes, k8s, kubernets
+containers: container, containerization, containerized, contenedor, contenedores
+terraform: terraform, infrastructure as code, iac
+databricks: databricks
+snowflake: snowflake
+bigquery: bigquery, big query
+kafka: kafka
+dbt: dbt
+postgres: postgres, postgresql
+mysql: mysql
+mongodb: mongodb, mongo
+redis: redis
+langchain: langchain
+langgraph: langgraph
+llamaindex: llamaindex, llama index
+huggingface: hugging face, huggingface
+vectordb: vector database, vector db, vector store, base de datos vectorial, bases de datos vectoriales
+pinecone: pinecone
+embeddings: embedding
+finetuning: fine tuning, fine tune, finetuning, ajuste fino
+rlhf: reinforcement learning, aprendizaje por refuerzo, rlhf
+cicd: cicd, continuous integration, integracion continua
+jenkins: jenkins
+githubactions: github actions
+linux: linux
+git: git
+scrum: scrum, scrum master
+agile: agile, agil, metodologias agiles
+jira: jira
+figma: figma
+ml: machine learning, ml, aprendizaje automatico, aprendizaje de maquina
+dl: deep learning, dl, neural network, neural networks, aprendizaje profundo, redes neuronales, red neuronal
+nlp: nlp, natural language processing, procesamiento de lenguaje natural, procesamiento del lenguaje natural, pln
+cv: computer vision, vision por computador, vision por computadora, vision artificial, image recognition, reconocimiento de imagenes
+genai: generative ai, genai, gen ai, ia generativa, inteligencia artificial generativa
+llm: llm, llms, large language model, large language models, language model, language models, modelos de lenguaje, modelo de lenguaje, grandes modelos de lenguaje, llm powered
+ai: ai, ia, artificial intelligence, inteligencia artificial, ai engineer
+rag: rag, retrieval augmented generation, generacion aumentada por recuperacion, retrieval augmented
+agent: agent, agentic, ai agent, ai agents, agente, agent driven, agente de ia
+multiagent: multi agent, multiagent, multiagente, multi agente
+chatbot: chatbot, chat bot, conversational ai, virtual assistant, asistente virtual, bot de chat, chat based assistant, asistente de chat
+voice: voice, voz
+voicebot: voicebot, voice bot, voice agent, agente de voz, voice assistant, asistente de voz
+speech: speech, speech processing, procesamiento de voz
+tts: text to speech, tts, texto a voz, narration, narracion
+transcription: speech to text, voz a texto, speech recognition, transcription, transcribe, transcript, transcripcion, transcribir
+guardrails: guardrail
+graphdb: graph database, graph databases, graph db, base de datos de grafos, bases de datos de grafos
+neo4j: neo4j
+abtest: ab testing, ab test, pruebas ab, prueba ab
+api: api, apis, rest api, rest apis, web service
+mlops: mlops, ml ops
+deployment: model deployment, despliegue de modelos
+devops: devops
+cloud: cloud, nube
+dataeng: data engineering, data engineer, data engineers, ingenieria de datos, ingeniero de datos
+etl: etl
+pipelines: data pipeline, pipeline de datos
+datasci: data science, data scientist, data scientists, ciencia de datos, ciencia de los datos, cientifico de datos, cientifica de datos
+dataviz: data visualization, data visualisation, visualizacion de datos, dashboard, tablero
+dataanalysis: data analysis, data analytics, analisis de datos, analitica de datos
+scraping: scraping, web scraping, scraper, crawler, crawling
+timeseries: time series, series de tiempo, series temporales
+forecasting: forecasting
+recsys: recommendation system, recommendation systems, recommender, recommender system, sistema de recomendacion, sistemas de recomendacion
+frontend: frontend, front end
+backend: backend, back end
+fullstack: full stack, fullstack
+opensource: open source, codigo abierto
+privatesource: private source, private project, closed source, proyecto privado, codigo privado, codigo cerrado
+publicsource: public source, public project, proyecto publico, codigo publico
+sourcecode: source code, codigo fuente
+license: license, licence, licencia
+statistics: statistics, statistical, estadistica
+annotation: annotation, annotations, labeling, labelling, anotacion, anotaciones, etiquetado de datos
+research: research, researcher, investigacion, investigador, investigadora
+teaching: teaching, teacher, teaching assistant, ensenanza, docente, asistente docente, docencia
+mentoring: mentoring, mentor, mentoria
+podcast: podcast
+conference: conference, conferencia, congreso
+whitepaper: whitepaper, white paper
+thesis: thesis, tesis
+scholarship: scholarship, beca
+lead: leader, lead, leadership, team lead, tech lead, lider, liderazgo
+support: customer support, customer service, soporte a clientes, atencion al cliente, servicio al cliente
+materials: materials science, materials engineering, material science, ciencia de materiales, ingenieria de materiales
+physics: physics, applied physics, fisica, fisica aplicada
+cs: computer science, ciencias de la computacion, informatica, ingenieria informatica
+softeng: software engineering, ingenieria de software
+syseng: ingenieria de sistemas, systems engineering
+bachelor: bachelor, bachelors, bs, bsc, undergraduate degree, pregrado, licenciatura, grado universitario
+master: master, masters, msc, ms c, maestria, postgrado, posgrado
+phd: phd, ph d, doctorate, doctoral, doctorado
+nutrition: nutrition, nutritional, food, food label, nutricion, alimentos, comida, alimentacion
+guitar: guitar, guitarra, chord, acorde
+expenses: split bill, splits bill, splitting bill, split expense, dividir gasto, expense, expenses, shared expenses, bills, gastos, gastos compartidos
+books: book, libro
+study: study material, material de estudio
+meetings: meeting, reunion, reuniones
+trading: trading, trading strategies, backtest, backtesting, estrategias de trading, estrategias de inversion
+video: video, videos, screen recording, grabacion de pantalla, video editing, edicion de video
+timer: pomodoro, focus timer, timer, temporizador
+game: game, videogame, video game, game development, juego, videojuego, desarrollo de videojuegos
+multiplayer: multiplayer, multijugador
+planning: planner, planning, planificacion, planning workspace
+template: template, plantilla
+workflow: workflow, flujo de trabajo
+automation: automation, automatizacion
+webapp: web app, web apps, webapp, web application, aplicacion web, aplicaciones web
+desktopapp: desktop app, desktop application, aplicacion de escritorio
+satisfaction: client satisfaction, customer satisfaction, satisfaccion de los clientes, satisfaccion del cliente
+plainenglish: plain english, ingles sencillo
+english: english, ingles
+people: people management, team management, manage team, managing team, lead team, leading team, leadership of team, manage people, managing people, team of, direct report, liderar equipo, liderazgo de equipo, gestion de equipo, equipo de
+`;
+
+// A sentence about the first is also a sentence about the second.
+export const IMPLIES = {
+	aws: ['cloud'], azure: ['cloud'], gcp: ['cloud'], bedrock: ['aws', 'cloud'], docker: ['containers'],
+	kubernetes: ['containers'], llm: ['genai', 'ai'], genai: ['ai'], ml: ['ai'], dl: ['ml', 'ai'], rag: ['llm', 'genai', 'ai'], fastapi: ['api'],
+	speech: ['voice'], tts: ['speech', 'voice'], transcription: ['speech'], voicebot: ['voice'], multiagent: ['agent'],
+	opensource: ['sourcecode', 'license'], privatesource: ['sourcecode'], publicsource: ['sourcecode', 'license'], reactagent: ['agent']
+};
+
+// Names that are also common words count only next to a word that shows a tool is meant.
+export const SHORT_NAMES = { r: 'rlang', go: 'golang' };
+
+export const STOP = {
+	en: `a an and any are as at be been by can could did do does doing done for from get give had has have having he her
+him his i if in into is it its just know knows known knew let like list me my of on one or our please she show so some tell that the
+their them there these they thing things this those to us use used uses using was we were what whats when where which who whom whose
+will with would you your s t about also really actually currently now ever yet kind kinds sort type types many much how all more
+other else guillermo angarita luis portfolio information info work worked works working experience experienced background skill
+skills skilled ability abilities make makes made built build builds building create created creates develop developed develops developing
+write wrote written good familiar expertise expert proficient tool tools technology technologies tech stack involve involves
+involving related anything something say says want need find see look looking explain describe hi hello hey thanks thank ok yes no
+requirement requirements qualifications appear appears come comes first happen happened happening relevant proof evidence example examples hands practical real own personal program programs programming code codes coding system systems between before after until run runs running ever`,
+	es: `a al algo alguna algunas alguno algunos algun ante como con cual cuales cuando cuanta cuantas cuanto cuantos de del dice donde e el
+ella ellos en era eres es esa ese eso esta estas este esto estos fue ha haber habia hace hacen hacer hecho hay hizo la las le les lo
+los mas me mi mis muy no nos o para pero por porque puede puedo que quien quienes se sea ser si sido sin sobre son su sus tambien te
+tiene tienen tener tenido tu tus u un una uno unos y ya yo sabe saber conoce conocer conocimiento conocimientos usa usar usado usan uso utiliza utilizado trabaja trabajar
+trabajado trabajo trabajos experiencia habilidad habilidades herramienta herramientas tecnologia tecnologias dime cuentame muestrame muestra
+mostrar quiero ver explica describe hola gracias buenas buenos dias tardes portafolio informacion guillermo angarita luis creado crear
+creo desarrollado desarrollar desarrollo construido construir haya relacionado relacionados relacionada relacionadas ejemplo ejemplos paso pasado sucedio
+manejo maneja dominio domina propio propios todo todos toda todas actualmente ahora alguna vez programa programar sistema sistemas entre requisito requisitos buscamos ofrecemos deseable minimo aparece aparecen van va primero primeros antes despues hasta desde hacia funciona funcionan corre sirve sirven trata trato`
+};
+
+// Words that say what kind of answer is wanted.
+export const KINDS = {
+	project: 'project projects app apps product products | proyecto proyectos producto productos aplicacion aplicaciones',
+	game: 'games | juegos videojuegos',
+	certification: 'certification certifications certificate certificates certified cert certs course courses | certificacion certificaciones certificado certificados curso cursos',
+	publication: 'publication publications publish published paper papers article articles | publicacion publicaciones publicado publico publicar articulo articulos',
+	education: 'education degree degrees study studied studies academic university college graduate graduated graduation diploma | educacion academica formacion estudio estudios estudiado estudiar titulo titulos universidad carrera grado graduo',
+	experience: 'job jobs company companies employer employers employment career role roles position positions history | empresa empresas empleo empleos empleador puesto puestos cargo cargos profesional trayectoria historial historia'
+};
+
+export const ASKS = {
+	contact: 'contact email mail reach hire linkedin github cv resume | curriculum contactar contacto contactarme correo contratar contrato escribirle hoja vida',
+	time: 'year years long since timeline when released release launch launched finish finished leave left join joined start started begin began duration period date dates | termino salio ano anos tiempo desde periodo fecha fechas empezo comenzo cuando',
+	now: 'current currently present today now latest | actual actualmente hoy ahora',
+	count: 'many number | cuantos cuantas numero',
+	best: 'best main top strongest key important impressive notable featured better | mejores mejor principales principal destacados destacado importantes importante fuertes fuerte',
+	who: 'who summary profile bio intro introduction about | quien resumen perfil presentacion',
+	skill: 'skill skills tool tools technology technologies tech stack strength strengths ability abilities code coding program programming | programar habilidad habilidades herramienta herramientas tecnologia tecnologias fortalezas competencias',
+	work: 'work works worked working experience | trabajo trabajos trabaja trabajado trabajar trabajando experiencia',
+	made: 'make makes made built build builds building create created creates develop developed | creado creo construido desarrollado hecho hizo'
+};
+
+// Personal questions the portfolio does not answer. Some of these words also mean something else in it
+// ("live previews", "driver's license"), so alone they never count as found.
+export const PERSONAL = `day days dia dias favorite favourite favorito favorita preferido live lives living based location located address city country move relocate relocation remote remotely onsite travel age old
+birthday married marry single wife husband partner children kids family salary rate price cost money earn pay visa sponsorship citizenship nationality
+passport available availability notice hobby hobbies religion politics health speak speaks spoken fluent language languages english spanish french german
+driver driving smoke pet pets tall weight reference references vive vivir ubicado ubicacion direccion ciudad pais edad anios nacio cumpleanos casado casada soltero
+soltera esposa esposo pareja hijos familia salario sueldo tarifa precio cobra gana visado nacionalidad pasaporte disponible disponibilidad pasatiempos
+religion politica salud habla hablar idioma idiomas ingles espanol frances aleman remoto viajar mudarse referencias telefono phone whatsapp`;
+
+export const NOT = 'not dont doesnt didnt isnt cant cannot never without except lacks lack nunca sin tampoco excepto';
+
+// How job texts are cut into requirements.
+export const JOB = {
+	wants: `require|required|requirement|must|need|experience|experienced|knowledge|proficien|familiar|understanding|skill|degree|bachelor|master|phd|years|fluent|ability|able to|strong|solid|expert|certif|background|track record|hands-on|comfortable|
+requisito|requer|necesit|experiencia|conocimiento|manejo|dominio|habilidad|capacidad|titulo|pregrado|maestria|doctorado|anos|ingles|solid|certific|formacion|deseable|valora|imprescindible|looking for|has built|has worked`,
+	yes: 'requirement|qualification|what you|you have|you bring|you are|you will need|must have|nice to have|skills|about you|who you are|looking for|preferred|plus|bonus|stack|requisito|perfil|que buscamos|buscamos|necesitas|que necesitamos|deseable|conocimientos|experiencia|formacion|valoramos|se valora|tecnologias',
+	no: 'we offer|benefit|perks|about us|about the company|who we are|our company|what we offer|compensation|salary|how to apply|equal opportunit|ofrecemos|beneficio|sobre nosotros|quienes somos|nuestra empresa|que ofrecemos|salario|como aplicar|como postular',
+	// Words around "5 years of experience" that do not name a field of work.
+	plain: 'year experience professional industry relevant total overall least minimum minimo work hand proven strong solid plus more similar role laboral profesional industria relevante menos al total equivalente yr',
+	// Ideas that a job text also uses for daily work, not for a skill.
+	daily: '#license #meetings #planning #books #study #sourcecode',
+	not: 'not required|not needed|no need|not necessary|no es necesari|no se requiere|no hace falta|sin necesidad'
+};
+
+export const PHRASES = {
+	en: {
+		label: n => `Ask about ${n}’s work`,
+		hint: 'Python, voice agents, 2021…',
+		promise: 'Answers appear while you type, in the exact words of this portfolio.',
+		job: 'Paste a job description',
+		jobLabel: 'Job description',
+		jobHint: 'Paste the whole text here',
+		jobPromise: 'The text stays in this page. It is compared in your browser and is not sent anywhere.',
+		back: 'Back to questions',
+		clear: 'Clear',
+		other: 'Español',
+		none: 'The portfolio does not say that.',
+		noneYears: 'The portfolio does not say how long.',
+		aboutRest: w => `This is what it says about ${w}:`,
+		nothingAbout: w => `The portfolio says nothing about ${w}.`,
+		askDirect: n => `You can ask ${n} directly:`,
+		contact: n => `Contact ${n}`,
+		corrected: w => `Showing ${w}`,
+		where: w => `Where ${w} appears in the portfolio`,
+		says: 'What the portfolio says',
+		years: 'Drawn to scale',
+		inYear: y => `${y} in the portfolio`,
+		before: y => `Before ${y}`,
+		now: 'Current role in the portfolio',
+		count: { project: n => `The portfolio lists ${n} projects.`, certification: n => `The portfolio lists ${n} certifications.`, publication: n => `The portfolio lists ${n} publications.`, experience: n => `The portfolio lists ${n} jobs.`, education: n => `The portfolio lists ${n} degrees.`, game: n => `The portfolio lists ${n} ${n === 1 ? 'game' : 'games'}.` },
+		kind: { project: 'Projects', certification: 'Certifications', publication: 'Publications', experience: 'Jobs', education: 'Education', skill: 'Skills', game: 'Games', profile: 'Profile' },
+		first: 'First in the portfolio',
+		rest: 'The rest, by kind',
+		category: { agents: 'AI agents and language models', data: 'Data science', voice: 'Voice, sound and video', daily: 'Daily life', dev: 'Tools for developers', games: 'Games', other: 'Other' },
+		more: n => `Show ${n} more`,
+		next: 'Ask next',
+		nextNames: { who: n => `Who is ${n}?`, work: n => `Where has ${n} worked?`, projects: () => 'Which projects come first?', contact: n => `How can I contact ${n}?`, tool: t => `Where does ${t} appear?`, page: t => `What is ${t}?`, year: y => `What happened in ${y}?`, study: n => `What did ${n} study?`, long: n => `How many years of experience does ${n} have?` },
+		today: 'today',
+		map: 'The career in this portfolio, drawn to scale',
+		studies: 'Studies', papers: 'Publications', certs: 'Certificates',
+		jobEmpty: 'Paste a longer text, with the requirements of the job.',
+		jobNoLines: 'No requirement found in this text. Paste the part that lists what the job needs.',
+		requirement: 'The job asks for', proof: 'The portfolio shows',
+		noProof: 'No proof in the portfolio',
+		noProofFor: 'No proof in the portfolio for',
+		allProof: 'Every requirement found in this text has something beside it. Read each one and decide.',
+		notChecked: n => `${n} ${n === 1 ? 'line was' : 'lines were'} not read as a requirement`,
+		nothingOn: w => `Nothing about ${w}.`,
+		noYearsFor: 'It does not say for how many years.',
+		yearsLess: y => `The portfolio says ${y}, not more.`,
+		copy: 'Copy this comparison', copied: 'Copied', copyFailed: 'Could not copy. Select the text and copy it by hand.',
+		sample: 'Try an example',
+		sampleText: 'What you will need:\n- 4+ years of experience in data science\n- Python and SQL\n- Experience with LLMs, RAG and AWS\n- Kubernetes and Terraform\n- Experience with voice agents\n- A PhD in Computer Science',
+		small: 'Licence, platforms and limits',
+		open: 'Open the page', site: 'Visit', release: 'Release',
+		tagged: 'Tagged',
+		legend: { experience: 'Jobs', education: 'Studies', publication: 'Publications', certification: 'Certificates', project: 'Projects', skill: 'Skills' },
+		year: (y, n) => `${y}: ${n} ${n === 1 ? 'entry' : 'entries'}`,
+		ready: n => `${n} ${n === 1 ? 'entry' : 'entries'} shown`,
+		server: 'Ask the assistant online', serverNote: 'This sends your question to the server of this portfolio.',
+		serverWait: 'Waiting for the server', serverFail: 'The server did not answer. Try again, or ask directly.',
+		original: 'Original in English'
+	},
+	es: {
+		label: n => `Pregunta por el trabajo de ${n}`,
+		hint: 'Python, agentes de voz, 2021…',
+		promise: 'Las respuestas aparecen mientras escribes, con las palabras de este portafolio.',
+		job: 'Pegar una oferta de trabajo',
+		jobLabel: 'Oferta de trabajo',
+		jobHint: 'Pega aquí el texto completo',
+		jobPromise: 'El texto se queda en esta página. Se compara en tu navegador y no se envía a ninguna parte.',
+		back: 'Volver a las preguntas',
+		clear: 'Borrar',
+		other: 'English',
+		none: 'El portafolio no dice eso.',
+		noneYears: 'El portafolio no dice cuánto tiempo.',
+		aboutRest: w => `Esto es lo que dice sobre ${w}:`,
+		nothingAbout: w => `El portafolio no dice nada sobre ${w}.`,
+		askDirect: n => `Puedes preguntarle directamente a ${n}:`,
+		contact: n => `Contacto de ${n}`,
+		corrected: w => `Mostrando ${w}`,
+		where: w => `Dónde aparece ${w} en el portafolio`,
+		says: 'Lo que dice el portafolio',
+		years: 'Dibujado a escala',
+		inYear: y => `${y} en el portafolio`,
+		before: y => `Antes de ${y}`,
+		now: 'Trabajo actual en el portafolio',
+		count: { project: n => `El portafolio muestra ${n} proyectos.`, certification: n => `El portafolio muestra ${n} certificaciones.`, publication: n => `El portafolio muestra ${n} publicaciones.`, experience: n => `El portafolio muestra ${n} trabajos.`, education: n => `El portafolio muestra ${n} títulos.`, game: n => `El portafolio muestra ${n} ${n === 1 ? 'juego' : 'juegos'}.` },
+		kind: { project: 'Proyectos', certification: 'Certificaciones', publication: 'Publicaciones', experience: 'Trabajos', education: 'Estudios', skill: 'Habilidades', game: 'Juegos', profile: 'Perfil' },
+		first: 'Primeros en el portafolio',
+		rest: 'El resto, por tipo',
+		category: { agents: 'Agentes de IA y modelos de lenguaje', data: 'Ciencia de datos', voice: 'Voz, sonido y video', daily: 'Vida diaria', dev: 'Herramientas para desarrolladores', games: 'Juegos', other: 'Otros' },
+		more: n => `Mostrar ${n} más`,
+		next: 'Otras preguntas',
+		nextNames: { who: n => `¿Quién es ${n}?`, work: n => `¿Dónde ha trabajado ${n}?`, projects: () => '¿Qué proyectos van primero?', contact: n => `¿Cómo contactar a ${n}?`, tool: t => `¿Dónde aparece ${t}?`, page: t => `¿Qué es ${t}?`, year: y => `¿Qué pasó en ${y}?`, study: n => `¿Qué estudió ${n}?`, long: n => `¿Cuántos años de experiencia tiene ${n}?` },
+		today: 'hoy',
+		map: 'La carrera en este portafolio, dibujada a escala',
+		studies: 'Estudios', papers: 'Publicaciones', certs: 'Certificados',
+		jobEmpty: 'Pega un texto más largo, con los requisitos del trabajo.',
+		jobNoLines: 'No encontré requisitos en este texto. Pega la parte que dice qué necesita el trabajo.',
+		requirement: 'El trabajo pide', proof: 'El portafolio muestra',
+		noProof: 'Sin prueba en el portafolio',
+		noProofFor: 'Sin prueba en el portafolio para',
+		allProof: 'Cada requisito encontrado en este texto tiene algo al lado. Lee cada uno y decide.',
+		notChecked: n => `${n} ${n === 1 ? 'línea no se leyó' : 'líneas no se leyeron'} como requisito`,
+		nothingOn: w => `Nada sobre ${w}.`,
+		noYearsFor: 'No dice durante cuántos años.',
+		yearsLess: y => `El portafolio dice ${y}, no más.`,
+		copy: 'Copiar esta comparación', copied: 'Copiado', copyFailed: 'No se pudo copiar. Selecciona el texto y cópialo a mano.',
+		sample: 'Probar un ejemplo',
+		sampleText: 'Requisitos:\n- Mínimo 4 años de experiencia en ciencia de datos\n- Python y SQL\n- Experiencia con LLM, RAG y AWS\n- Kubernetes y Terraform\n- Experiencia con agentes de voz\n- Doctorado en informática',
+		small: 'Licencia, plataformas y límites',
+		open: 'Abrir la página', site: 'Visitar', release: 'Versión',
+		tagged: 'Etiquetas',
+		legend: { experience: 'Trabajos', education: 'Estudios', publication: 'Publicaciones', certification: 'Certificados', project: 'Proyectos', skill: 'Habilidades' },
+		year: (y, n) => `${y}: ${n} ${n === 1 ? 'entrada' : 'entradas'}`,
+		ready: n => `${n} ${n === 1 ? 'entrada' : 'entradas'} en pantalla`,
+		server: 'Preguntar al asistente en línea', serverNote: 'Esto envía tu pregunta al servidor de este portafolio.',
+		serverWait: 'Esperando al servidor', serverFail: 'El servidor no respondió. Intenta otra vez o pregunta directamente.',
+		original: 'Original en inglés'
+	}
+};
+
+// Questions about these are answered by the small print of a project page.
+export const SMALL_PRINT = '#opensource #privatesource #publicsource #license #macos #windows #linux ~mit ~apache ~gpl ~prototyp ~prototip ~beta ~playtest';
+
+// The portfolio does not grade the person, so these get the proof under "does not say".
+export const GRADE = 'why|por que|how (good|well|bad|skilled)|good (at|with)|teach me|experts?|proficient|(que|cual) (tan|es el nivel)|bueno (en|con)|expert[oa]s?|domina';
