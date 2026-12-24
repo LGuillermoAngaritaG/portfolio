@@ -3,14 +3,14 @@ publication: 'published'
 title: 'Property Scraping Demo'
 date: '2026-10-11'
 link: 'https://github.com/LGuillermoAngaritaG/scraping_properties'
-tags: ['Web Scraping', 'Data Engineering']
+tags: ['Web Scraping', 'Data Engineering', 'Open Source']
 category: 'research'
 source_visibility: 'public'
 license: null
 status: 'prototype'
 description: 'A smaller property-scraping experiment.'
 skip: false
-display_order: 18
+display_order: 20
 image: 'projects/scraping-properties.webp'
 image_alt: 'Concept illustration of extracting property listings into structured data. Not a product screenshot.'
 image_fit: 'contain'

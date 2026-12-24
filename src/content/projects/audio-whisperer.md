@@ -3,7 +3,7 @@ publication: 'published'
 title: 'Audio Whisperer'
 date: '2026-10-11'
 link: 'https://audio-whisperer.andesprit.com/'
-tags: ['Speech Processing', 'NLP', 'Frontend']
+tags: ['Speech Processing', 'NLP', 'Frontend', 'Open Source']
 category: 'web-app'
 source_visibility: 'public'
 license: 'GPL-3.0'

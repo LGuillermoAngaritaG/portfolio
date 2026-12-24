@@ -3,14 +3,14 @@ publication: 'published'
 title: 'AnnoLabel'
 date: '2026-10-11'
 link: 'https://annolabel.andesprit.com/'
-tags: ['Computer Vision', 'Data Annotation', 'Developer Tools']
+tags: ['Computer Vision', 'Data Annotation', 'Developer Tools', 'Open Source']
 category: 'developer-tool'
 source_visibility: 'public'
 license: 'MIT'
 status: 'unspecified'
 description: 'Validate and visually review agent-supplied image annotations, then export labels, boxes and polygons as COCO.'
 skip: false
-display_order: 2
+display_order: 3
 image: 'projects/annolabel.webp'
 image_alt: 'Concept illustration of reviewing bounding boxes and polygons before COCO export. Not a product screenshot.'
 image_fit: 'contain'

@@ -113,11 +113,46 @@ sections:
     truncation_limit: 150
     cards_before_pagination: 5
     content:
+      - date: 'In progress'
+        icon: ''
+        link: 'https://www.databricks.com/learn/certification/machine-learning-professional'
+        title: '**Databricks** Certified Machine Learning Professional'
+        keywords: ['In progress']
+
+      - date: 'In progress'
+        icon: ''
+        link: 'https://aws.amazon.com/certification/'
+        title: '**AWS** Certified Generative AI Developer - Professional'
+        keywords: ['In progress']
+
+      - date: 'In progress'
+        icon: ''
+        link: 'https://learn.microsoft.com/en-us/credentials/'
+        title: '**Microsoft** Azure MLOps Engineer (AI-300)'
+        keywords: ['In progress']
+
+      - date: 'In progress'
+        icon: ''
+        link: 'https://cloud.google.com/learn/certification/machine-learning-engineer'
+        title: '**Google Cloud** Professional Machine Learning Engineer'
+        keywords: ['In progress']
+
       - date: 'May 2025'
         icon: ''
         link: 'https://www.credly.com/badges/50fcaab3-526d-4ed0-acb6-1d15737ebfd5'
         title: '**NVIDIA** - Certified Associate: Generative AI LLMs'
         keywords: ['Generative AI', 'NVIDIA']
+      - date: 'Mar 2022'
+        icon: ''
+        link: 'https://pdf.classmarker.com/pdf/certificate/?certificate_id=59592&sid=65941551&nrg_id=996241&test_id=1644588&aid=4238890&utype=SD&cert_token=db1c00584e41f7d87f23f487b385361e&tprtoken=3ETG'
+        title: '**CERTIPROF** Scrum Master'
+        keywords: ['Scrum']
+
+  - title: 'Courses'
+    type: 'cards'
+    truncation_limit: 150
+    cards_before_pagination: 5
+    content:
       - date: 'Aug 2023'
         icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-01fe990b-7d9a-401f-ab70-27116d90b427.pdf'
@@ -163,11 +198,6 @@ sections:
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-abe9a4ee-39d4-4ead-a5d7-5a395c50874e.pdf'
         title: '**UDEMY** Write better emails: tactics for smarter team communication'
         keywords: ['Presentations']
-      - date: 'Mar 2022'
-        icon: ''
-        link: 'https://pdf.classmarker.com/pdf/certificate/?certificate_id=59592&sid=65941551&nrg_id=996241&test_id=1644588&aid=4238890&utype=SD&cert_token=db1c00584e41f7d87f23f487b385361e&tprtoken=3ETG'
-        title: '**CERTIPROF** Scrum Master'
-        keywords: ['Scrum']
       - date: 'Jan 2021'
         icon: ''
         link: 'https://www.coursera.org/account/accomplishments/specialization/certificate/DB7E39N8QE8B'
@@ -218,6 +248,11 @@ sections:
     truncation_limit: 400
     cards_before_pagination: 3
     content:
+      - date: 'In progress'
+        description: "PhD candidate. My research is on pumps working as turbines, combining laboratory experiments with image processing, data analysis and machine learning."
+        icon: ''
+        link: 'https://www.eafit.edu.co'
+        title: 'EAFIT University | PhD in Engineering'
       - date: '2017'
         description: "My thesis was about ReB2, a super-hard material. I was able to synthesize this material using a novel Magnetron Sputtering production method, which was not done previously in the world. Additionally, discovered critical stability properties leading to the identification of Re2O3 as a superior catalyst material under specific conditions. This research contributed significantly to the field of advanced materials science and industrial applications."
         icon: ''
@@ -235,7 +270,7 @@ sections:
     cards_before_pagination: 3
     content:
       - date: '2025'
-        description: "**Journal:** Softserve - Whitepapers. \n\n **Authors:** Luis Angarita and Constanza García"
+        description: "**White paper:** SoftServe. \n\n **Authors:** Luis Angarita and Constanza García"
         link: 'https://info.softserveinc.com/summarization-tasks-for-llm-white-paper'
         title: 'Improve Asset Management with LLM Evaluation Pipelines'
         keywords: ['Whitepaper']
@@ -303,9 +338,9 @@ sections:
 settings:
   basePath: '/portfolio'
   bio: |
-    **Data Scientist** with **6+ years** of industry experience delivering production-ready AI solutions—ranging from high-throughput APIs to full-stack applications. Skilled in **Python**, **SQL**, and modern cloud/MLOps stacks (**AWS**, **GCP**, **Azure**, **Docker**, **Kubernetes**). Previously spent **7 years** as a university research assistant in materials science and hydrodynamics, earning a Bachelor's in Materials Engineering and a Master's in Applied Physics.
+    **AI Engineer** and **ML Engineer** with **6+ years** of industry experience delivering production-ready AI solutions—ranging from high-throughput APIs to full-stack applications. Skilled in **Python**, **SQL**, and modern cloud/MLOps stacks (**AWS**, **GCP**, **Azure**, **Docker**, **Kubernetes**). Previously spent **7 years** as a university research assistant in materials science and hydrodynamics, earning a Bachelor's in Materials Engineering and a Master's in Applied Physics.
 
-    Passionate about **NLP and generative AI**; built and deployed **50+ LLM-powered applications** over the last three years for clients across multiple sectors around the world, I pride myself in delivering applications that consistently uphold the highest standards of performance, reliability, and best practices. I'm always looking for new challenges, things to learn and opportunities to grow as a **Data Scientist** and **AI Engineer**.
+    Passionate about **NLP and generative AI**; built and deployed **50+ LLM-powered applications** over the last three years for clients across multiple sectors around the world, I pride myself in delivering applications that consistently uphold the highest standards of performance, reliability, and best practices. I'm always looking for new challenges, things to learn and opportunities to grow as an **AI Engineer**, **ML Engineer** and **Data Scientist**.
   expertises:
     - "Machine Learning"
     - "Deep Learning"
@@ -317,7 +352,7 @@ settings:
   name: 'Guillermo Angarita'
   potrait_image: 'images/potrait.jpg'
   theme: 'minimal-dark'
-  title: 'Data Scientist & AI Engineer'
+  title: 'AI Engineer, ML Engineer & Data Scientist'
   favicon: 'favicon.png'
 
 social:

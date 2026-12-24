@@ -3,14 +3,14 @@ publication: 'published'
 title: 'Smart Pomodoro'
 date: '2026-10-11'
 link: 'https://smart-pomodoro.andesprit.com/'
-tags: ['Frontend', 'Backend', 'State Management']
+tags: ['Frontend', 'Backend', 'State Management', 'Closed Source']
 category: 'web-app'
 source_visibility: 'private'
 license: null
 status: 'unspecified'
 description: 'A focus timer with work sessions and adaptive breaks.'
 skip: false
-display_order: 10
+display_order: 16
 image: 'projects/smart-pomodoro.webp'
 image_alt: 'Concept illustration of alternating focus sessions and breaks. Not a product screenshot.'
 image_fit: 'contain'

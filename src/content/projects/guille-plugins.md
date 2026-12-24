@@ -3,14 +3,14 @@ publication: 'published'
 title: 'guille-plugins'
 date: '2026-10-17'
 link: 'https://github.com/LGuillermoAngaritaG/claude-plugins'
-tags: ['Agents', 'Developer Tools', 'Workflow Automation']
+tags: ['Agents', 'Developer Tools', 'Workflow Automation', 'Open Source']
 category: 'developer-tool'
 source_visibility: 'public'
 license: null
 status: 'unspecified'
 description: 'Claude Code plugins for status, Python workflows, diagrams, plain-English rewrites, AI-writing style checks and Colab-based media generation.'
 skip: false
-display_order: 15
+display_order: 13
 image: 'projects/guille-plugins.webp'
 image_alt: 'Concept illustration of Claude Code tools for status, diagrams, Python and everyday development. Not a product screenshot.'
 image_fit: 'contain'

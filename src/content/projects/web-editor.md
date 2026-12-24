@@ -3,14 +3,14 @@ publication: 'published'
 title: 'Web Editor'
 date: '2026-10-11'
 link: 'https://webeditor.andesprit.com/'
-tags: ['Frontend', 'Backend', 'Video Processing', 'Media Capture']
+tags: ['Frontend', 'Backend', 'Video Processing', 'Media Capture', 'Closed Source']
 category: 'web-app'
 source_visibility: 'private'
 license: null
 status: 'unspecified'
 description: 'Record your screen, camera or both, cut and frame the take, then export video or audio in the browser.'
 skip: false
-display_order: 19
+display_order: 18
 image: 'projects/web-editor.webp'
 image_alt: "Concept illustration of recording, editing a video timeline and exporting a video file. Not the application's actual interface."
 image_fit: 'contain'

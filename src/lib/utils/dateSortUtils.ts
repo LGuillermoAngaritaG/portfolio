@@ -15,8 +15,8 @@ function parseDate(dateStr: string): Date {
     
     const str = dateStr.toLowerCase().trim();
     
-    // Handle "Present" cases - use current date
-    if (str.includes('present')) {
+    // Handle "Present" and "In progress" cases - use current date
+    if (str.includes('present') || str.includes('in progress')) {
         return new Date();
     }
     

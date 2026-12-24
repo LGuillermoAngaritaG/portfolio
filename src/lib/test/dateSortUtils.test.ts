@@ -14,6 +14,15 @@ describe('dateSortUtils', () => {
     expect(result[1].title).toBe('Old');
   });
 
+  it('sortItemsByDate puts in-progress items first', () => {
+    const items = [
+      { date: 'May 2025', title: 'Done' },
+      { date: 'In progress', title: 'Ongoing' }
+    ];
+
+    expect(sortItemsByDate(items)[0].title).toBe('Ongoing');
+  });
+
   it('shouldSortSectionByDate returns true when content has dates', () => {
     const section = {
       content: [{ date: '2023-01-01', title: 'Item' }]

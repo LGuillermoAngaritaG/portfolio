@@ -1006,12 +1006,12 @@
 		},
 		{
 			"id": "scraping-pipeline",
-			"name": "Scraping Pipeline",
+			"name": "Colombian Rent, Sale and Used-Car Prices",
 			"aliases": [],
 			"category": "research",
 			"owner": "Guillermo Angarita",
 			"maintainer": "Guillermo Angarita",
-			"reviewed": "2026-10-11",
+			"reviewed": "2026-12-19",
 			"publication": "published",
 			"studio": false,
 			"personal": true,
@@ -1024,32 +1024,23 @@
 			},
 			"source": {
 				"visibility": "public",
-				"license": null,
+				"license": "MIT",
 				"licenseEvidence": null,
 				"fork": false
 			},
 			"platforms": [],
 			"en": {
-				"description": "Configure Scrapy and Playwright property-listing scrapers with YAML. Academic and educational scope.",
-				"limitation": "The README and license scope need reconciliation before asserting an unrestricted MIT grant."
+				"description": "End-to-end ML on Databricks: daily scrapers feed a medallion pipeline, monthly retrains promote a model only when it beats the champion, and every listing gets a price range and a good-deal flag.",
+				"limitation": "Academic and educational scope. Built on Databricks Free Edition."
 			},
 			"es": {
-				"description": "Configura con YAML extractores de anuncios inmobiliarios basados en Scrapy y Playwright. Alcance académico y educativo.",
-				"limitation": "Es necesario conciliar el alcance del README y la licencia antes de afirmar una licencia MIT sin restricciones."
+				"description": "ML de punta a punta en Databricks: extractores diarios alimentan un pipeline medallion, los reentrenamientos mensuales solo promueven un modelo que supera al campeón y cada anuncio recibe un rango de precio y una marca de buena oferta.",
+				"limitation": "Alcance académico y educativo. Construido en Databricks Free Edition."
 			},
-			"tags": ["Web Scraping", "Data Engineering", "Browser Automation"],
-			"visual": {
-				"path": "assets/illustrations/scraping-pipeline.webp",
-				"kind": "illustration",
-				"fit": "contain",
-				"en": "Concept illustration of a YAML workflow collecting and structuring a dataset. Not a product screenshot.",
-				"es": "Ilustración conceptual de un flujo YAML que recopila y estructura un conjunto de datos. No es una captura del producto.",
-				"width": 1586,
-				"height": 992
-			},
+			"tags": ["Machine Learning", "MLOps", "Databricks", "Data Engineering", "Web Scraping"],
 			"typeLabel": "Research & experiments",
 			"statusLabel": "Prototype",
-			"sourceLabel": "Public source · license unspecified",
+			"sourceLabel": "Public source · MIT",
 			"action": {
 				"label": "View source",
 				"url": "https://github.com/LGuillermoAngaritaG/scraping_listings"
@@ -1173,6 +1164,90 @@
 			"action": {
 				"label": "Visit project",
 				"url": "https://webeditor.andesprit.com/"
+			}
+		},
+		{
+			"id": "orangepi-dog-potty",
+			"name": "Dog Potty Monitor",
+			"aliases": [],
+			"category": "research",
+			"owner": "Guillermo Angarita",
+			"maintainer": "Guillermo Angarita",
+			"reviewed": "2026-12-19",
+			"publication": "published",
+			"studio": false,
+			"personal": true,
+			"featured": false,
+			"status": "prototype",
+			"access": "source",
+			"urls": {
+				"canonical": "https://github.com/LGuillermoAngaritaG/orangepi-dog-potty",
+				"source": "https://github.com/LGuillermoAngaritaG/orangepi-dog-potty"
+			},
+			"source": {
+				"visibility": "public",
+				"license": "MIT",
+				"licenseEvidence": null,
+				"fork": false
+			},
+			"platforms": [],
+			"en": {
+				"description": "A camera and an Orange Pi 5 decide after each dog visit whether the patio floor is clean, rinse it when it is, and alert the phone when it is not. Runs fully local on the NPU.",
+				"limitation": ""
+			},
+			"es": {
+				"description": "Una cámara y una Orange Pi 5 deciden tras cada visita del perro si el piso está limpio, lo enjuagan si lo está y avisan al teléfono si no. Todo corre local en la NPU.",
+				"limitation": ""
+			},
+			"tags": ["Computer Vision", "Edge AI", "Home Automation"],
+			"typeLabel": "Research & experiments",
+			"statusLabel": "Prototype",
+			"sourceLabel": "Public source · MIT",
+			"action": {
+				"label": "View source",
+				"url": "https://github.com/LGuillermoAngaritaG/orangepi-dog-potty"
+			}
+		},
+		{
+			"id": "herdr-orchestra-lite",
+			"name": "Orchestra Lite for Herdr",
+			"aliases": [],
+			"category": "developer-tool",
+			"owner": "Guillermo Angarita",
+			"maintainer": "Guillermo Angarita",
+			"reviewed": "2026-12-19",
+			"publication": "published",
+			"studio": false,
+			"personal": true,
+			"featured": false,
+			"status": "prototype",
+			"access": "source",
+			"urls": {
+				"canonical": "https://github.com/LGuillermoAngaritaG/herdr-orchestra-lite",
+				"source": "https://github.com/LGuillermoAngaritaG/herdr-orchestra-lite"
+			},
+			"source": {
+				"visibility": "public",
+				"license": null,
+				"licenseEvidence": null,
+				"fork": false
+			},
+			"platforms": [],
+			"en": {
+				"description": "A Herdr panel that runs a small team of coding agents: an orchestrator splits one goal into tasks, workers do them in parallel git worktrees, and a reviewer checks the work.",
+				"limitation": ""
+			},
+			"es": {
+				"description": "Un panel de Herdr que dirige un pequeño equipo de agentes de código: un orquestador divide una meta en tareas, los trabajadores las hacen en worktrees de git en paralelo y un revisor comprueba el trabajo.",
+				"limitation": ""
+			},
+			"tags": ["Agents", "Multi-Agent Orchestration", "Developer Tools"],
+			"typeLabel": "Developer tool",
+			"statusLabel": "Prototype",
+			"sourceLabel": "Public source · license unspecified",
+			"action": {
+				"label": "View source",
+				"url": "https://github.com/LGuillermoAngaritaG/herdr-orchestra-lite"
 			}
 		}
 	]

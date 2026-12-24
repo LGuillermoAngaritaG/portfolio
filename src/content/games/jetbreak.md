@@ -3,7 +3,7 @@ publication: 'published'
 title: 'JETBREAK'
 date: '2026-10-11'
 link: 'https://jetbreak.andesprit.com/'
-tags: ['Game Development', 'Multiplayer', 'Networking']
+tags: ['Game Development', 'Multiplayer', 'Networking', 'Closed Source']
 category: 'game'
 source_visibility: 'private'
 license: null

@@ -3,14 +3,14 @@ publication: 'published'
 title: 'Simple Backtest'
 date: '2026-10-11'
 link: 'https://github.com/Andesprit/simple-backtest'
-tags: ['Classification', 'Time Series', 'Optimization', 'Simulation']
+tags: ['Classification', 'Time Series', 'Optimization', 'Simulation', 'Open Source']
 category: 'research'
 source_visibility: 'public'
 license: 'MIT'
 status: 'unspecified'
 description: 'A framework for simulating and comparing trading strategies. Simulation only; no live trading.'
 skip: false
-display_order: 13
+display_order: 7
 image: 'projects/simple-backtest.webp'
 image_alt: 'Concept illustration of historical data and strategies feeding a simulation. Not a product screenshot.'
 image_fit: 'contain'
