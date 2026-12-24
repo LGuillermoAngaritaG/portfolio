@@ -23,15 +23,32 @@
     en: The collection and pricing pipeline, with its code in public.
     es: El sistema que recoge anuncios y calcula precios, con el código público.
   alt:
-    en: A street of grey buildings, one for each real listing. The red one is 670,000 pesos over the fair range.
-    es: Una calle de edificios grises, uno por cada anuncio real. El rojo está $670,000 por encima de lo justo.
+    en: A street of grey buildings, one for each real listing. The red one is 890,000 pesos a month over the fair range.
+    es: Una calle de edificios grises, uno por cada anuncio real. El rojo está $890,000 al mes por encima de lo justo.
   problem:
     en: A price alone tells you nothing. To know if a rent in Bogotá is fair, you need the homes like it, and what they ask.
     es: Un precio solo no dice nada. Para saber si un arriendo en Bogotá es justo hay que ver los que se le parecen y cuánto piden.
   decision:
-    en: Draw the answer as a street. Every building is a real listing and its height is its price. The pale band is the fair range. A new price model replaces the old one only if it wins on the same listings.
-    es: Dibujar la respuesta como una calle. Cada edificio es un anuncio real y su altura es su precio. La franja clara es el rango justo. Un modelo nuevo reemplaza al anterior solo si le gana con los mismos anuncios.
+    en: Draw the answer as a street. Every building is a real listing and its height is its price. The pale band is the fair range. Each home gets its own range, and when that range is too wide the app says it does not know enough. It also writes a polite message to the owner, with the cheaper neighbors.
+    es: Dibujar la respuesta como una calle. Cada edificio es un anuncio real y su altura es su precio. La franja clara es el rango justo. Cada casa tiene su propio rango, y si queda demasiado ancho la app dice que no sabe lo suficiente. También escribe un mensaje amable para quien arrienda, con los vecinos más baratos.
   numbers:
+    - en: First open on a slow phone
+      es: Primera vez que abre en un celular lento
+      before: 15.3 s
+      now: 0.76 s
+      how:
+        {
+          en: 'simulated slow phone, old app and new app in turns, 5 times',
+          es: 'celular lento simulado, app vieja y nueva por turnos, 5 veces'
+        }
+    - en: Homes whose real rent was inside the range
+      es: Casas con el arriendo real dentro del rango
+      now: 79%
+      how:
+        {
+          en: 'the app promises 8 of 10; tested on 5,948 rental homes it had never seen',
+          es: 'la app promete 8 de 10; probado con 5,948 arriendos que nunca había visto'
+        }
     - en: Cheap homes wrongly called "below fair"
       es: Casas baratas marcadas por error como «por debajo de lo justo»
       before: 79%
@@ -41,26 +58,26 @@
           en: checked on listings the model had not seen,
           es: comprobado con anuncios que el modelo no había visto
         }
-    - en: Average miss on a rent
-      es: Error promedio en un arriendo
-      before: 35.3%
-      now: 33.0%
-      how: { en: '3,249 later listings', es: '3,249 anuncios posteriores' }
     - en: Pages opened for each run on Fincaraiz
       es: Páginas abiertas en cada corrida en Fincaraiz
       before: '100'
       now: '13'
       how: { en: a replay of a saved run, es: repetición de una corrida guardada }
+  race: [15.3, 0.76]
   not:
     en:
       [
-        'A 33% miss is still a lot. That is why it shows a range and the neighbors, not one number.',
-        'The new version has not run against the real sites yet.'
+        'An estimate still misses by 33% on average, on 3,249 later listings. That is why it shows a range and the neighbors, not one number.',
+        'Very cheap homes: only 64% of them fall inside the range.',
+        'The new version has not run against the real sites yet.',
+        'It gives no price for offices, shops or warehouses.'
       ]
     es:
       [
-        'Un error del 33% todavía es mucho. Por eso muestra un rango y los vecinos, no un solo número.',
-        'La versión nueva todavía no ha corrido contra los sitios reales.'
+        'Un cálculo todavía falla en promedio por 33%, con 3,249 anuncios posteriores. Por eso muestra un rango y los vecinos, no un solo número.',
+        'Las casas muy baratas: solo el 64% queda dentro del rango.',
+        'La versión nueva todavía no ha corrido contra los sitios reales.',
+        'No da precio para oficinas, locales ni bodegas.'
       ]
 
 - id: quire-writer
@@ -187,25 +204,33 @@
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
-      before: 2.6 s
-      now: 0.7 s
+      before: 2.2 s
+      now: 0.5 s
       how: { en: simulated slow phone, es: celular lento simulado }
+    - en: Lines of a bank or chat text read right
+      es: Líneas de un banco o un chat bien leídas
+      now: 170 of 179
+      how:
+        {
+          en: 'lines it had never seen; 6 came out wrong and 3 were missed',
+          es: 'líneas que nunca había visto; 6 salieron mal y 3 se perdieron'
+        }
     - en: Automatic tests
       es: Pruebas automáticas
       before: '90'
-      now: '162'
+      now: '180'
       how: { en: counted in the repository, es: contadas en el repositorio }
-  race: [2.6, 0.7]
+  race: [2.2, 0.5]
   not:
     en:
       [
         'Others see your percentage, not your salary. Somebody who knows their own income can still work out yours. The app says so.',
-        'Signed in on a new device, the first open is almost the same as before (2.9 s).'
+        'The first sign-in on a new device still takes 3.1 s on a simulated slow phone.'
       ]
     es:
       [
         'Los demás ven tu porcentaje, no tu sueldo. Quien conoce el suyo todavía puede calcular el tuyo. La app lo dice.',
-        'Con la sesión abierta en un equipo nuevo, la primera vez tarda casi lo mismo que antes (2.9 s).'
+        'Entrar por primera vez en un equipo nuevo todavía tarda 3.1 s en un celular lento simulado.'
       ]
 
 - id: smart-nutrition
@@ -513,12 +538,13 @@
   numbers:
     - en: Text ready after you let go of the key
       es: Texto listo después de soltar la tecla
-      now: 0.04 to 0.2 s
-      how:
-        {
-          en: '8 seconds of recorded speech, on a busy Mac',
-          es: '8 segundos de voz grabada, en un Mac ocupado'
-        }
+      now: 0.15 to 0.17 s
+      how: { en: '12 real pastes, on a Mac', es: '12 textos pegados de verdad, en un Mac' }
+    - en: First open of its website on a slow phone
+      es: Primera vez que abre su sitio en un celular lento
+      before: 1.2 s
+      now: 0.49 s
+      how: { en: simulated slow phone, es: celular lento simulado }
     - en: Names written right, of 117
       es: Nombres bien escritos, de 117
       before: '55'
@@ -529,13 +555,13 @@
       [
         'It still gets 42 of 117 names wrong.',
         It fails when a crowd is as loud as you.,
-        It has been tested with computer voices only.
+        Nobody has run the Windows version yet.
       ]
     es:
       [
         'Todavía escribe mal 42 de 117 nombres.',
         Falla cuando hay gente hablando tan fuerte como tú.,
-        Solo se ha probado con voces de computador.
+        Nadie ha probado todavía la versión de Windows.
       ]
 
 - id: study-buddy
@@ -638,20 +664,28 @@
     en: The free template, with ten color themes.
     es: La plantilla gratis, con diez temas de color.
   alt:
-    en: A portfolio that looks like the front page of a newspaper, and a second one with a name in huge letters.
-    es: Un portafolio que parece la primera página de un periódico, y otro con un nombre en letras enormes.
+    en: A form with a name, a job and a place to drop a CV. Under it, the same person in four finished designs.
+    es: Un formulario con un nombre, un oficio y un lugar para soltar la hoja de vida. Debajo, la misma persona en cuatro diseños terminados.
   problem:
     en: A nurse or a carpenter has work to show, and no designer.
     es: Una enfermera o un carpintero tienen trabajo que mostrar, y ningún diseñador.
   decision:
-    en: Four finished designs, chosen with one line. No settings. A mistake in the file gets an answer in plain words, with the line and the fix.
-    es: Cuatro diseños terminados, que se eligen con una línea. Sin opciones. Un error en el archivo recibe una respuesta clara, con la línea y el arreglo.
+    en: Four finished designs, chosen with one line. Or drop your CV and see the four sites about you; the file never leaves your device. No settings. A mistake in the file gets an answer in plain words, with the line and the fix.
+    es: Cuatro diseños terminados, que se eligen con una línea. O suelta tu hoja de vida y mira los cuatro sitios sobre ti; el archivo nunca sale de tu equipo. Sin opciones. Un error en el archivo recibe una respuesta clara, con la línea y el arreglo.
   numbers:
     - en: First page on a slow phone
       es: Primera página en un celular lento
       before: 1.8 s
       now: 0.3 s
       how: { en: simulated slow phone, es: celular lento simulado }
+    - en: Fields of a CV read right
+      es: Datos de una hoja de vida bien leídos
+      now: 95%
+      how:
+        {
+          en: '374 fields, on invented CVs it had never seen',
+          es: '374 datos, en hojas de vida inventadas que nunca había visto'
+        }
     - en: JavaScript that a visitor downloads
       es: JavaScript que descarga un visitante
       before: 63 KB

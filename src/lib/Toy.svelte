@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	/** The apps whose sheet can be used. The code of each one is in static/js/toys. */
 	export const TOYS =
-		'la-cuadra day-conductor fairsplit chord-changes jetbreak smart-nutrition quire-writer simple-backtest'.split(
+		'la-cuadra day-conductor fairsplit chord-changes jetbreak smart-nutrition quire-writer simple-backtest dictaria flow-atelier'.split(
 			' '
 		);
 </script>
@@ -9,6 +9,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { CHORDS } from '../../static/js/toys/chord-changes.js';
+	import { MEETING } from '../../static/js/toys/dictaria.js';
 	import { money, split } from '../../static/js/toys/fairsplit.js';
 	import { FAIR, NEIGHBORS, verdict } from '../../static/js/toys/la-cuadra.js';
 	import { backtest } from '../../static/js/toys/simple-backtest.js';
@@ -46,7 +47,12 @@
 		['avocado', t('Cook for two', 'Cocinar para dos')]
 	]);
 
-	const meal = $derived(t('2 arepas with cheese and a coffee', '2 arepas con queso y un café'));
+	const meal = $derived(
+		t(
+			'Cheese arepa, bandeja paisa with avocado, coconut lemonade and a mango',
+			'Arepa con queso, bandeja paisa con aguacate, limonada de coco y un mango'
+		)
+	);
 
 	const letter = $derived([
 		[t('Bread is ', 'El pan es ')],
@@ -71,12 +77,26 @@
 		['.']
 	]);
 	const rule = backtest(40);
+
+	const flow = $derived([
+		['write', t('Write the text', 'Escribir el texto')],
+		['facts', t('Check the facts', 'Revisar los datos')],
+		['spelling', t('Check the spelling', 'Revisar la ortografía')],
+		['you', t('Your yes', 'Tu sí')],
+		['send', t('Publish', 'Publicar')]
+	]);
 </script>
 
 <div class="toy {id}" data-toy={id}>
 	{#if id === 'la-cuadra'}
 		<p class="verdict" data-live>
 			<b data-head>{said.head}</b> <span data-rest>{said.rest}</span>
+			<small
+				>{t(
+					'Real listings near Cedritos, Bogotá, like a home of 70 m². In pesos.',
+					'Anuncios reales cerca de Cedritos, Bogotá, parecidos a uno de 70 m².'
+				)}</small
+			>
 		</p>
 		<label class="unseen"
 			>{t(
@@ -219,13 +239,13 @@
 		<button type="button" class="button" data-keep>{t('Hold to fly', 'Mantén para volar')}</button>
 	{:else if id === 'smart-nutrition'}
 		<label class="line" data-keep
-			><span>{t('What did you eat?', '¿Qué comiste?')}</span><input
-				type="text"
-				value={meal}
+			><span>{t('What did you eat today?', '¿Qué comiste hoy?')}</span><textarea
+				rows="2"
 				autocomplete="off"
 				spellcheck="false"
-				maxlength="120"
-			/></label
+				maxlength="160"
+				value={meal}
+			></textarea></label
 		>
 		<ul data-live>
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -- only names from our own table -->
@@ -237,8 +257,8 @@
 			data-unknown={t('This small piece does not know:', 'Este pedazo pequeño no conoce:')}
 		>
 			{t(
-				'This sheet knows 27 foods. The app knows 400.',
-				'Esta hoja conoce 27 alimentos. La app, 400.'
+				'Change the line. This sheet knows 38 foods; the app knows 400.',
+				'Cambia la línea. Esta hoja conoce 38 alimentos; la app, 400.'
 			)}
 		</p>
 	{:else if id === 'quire-writer'}
@@ -292,6 +312,115 @@
 				'It starts with $10,000. The prices are random: a rule that wins here wins by luck.',
 				'Empieza con $10.000 y precios al azar: la regla que gana aquí, gana por suerte.'
 			)}
+		</p>
+	{:else if id === 'dictaria'}
+		<p class="choice" data-keep>
+			<button type="button" class="button" data-stop={t('Show it all', 'Mostrar todo')}
+				>{t('Play the meeting', 'Ver la reunión')}</button
+			>
+			<button
+				type="button"
+				class="plug"
+				aria-pressed="false"
+				aria-label={t('Pull the plug of the internet', 'Desconectar el internet')}
+			>
+				<svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"
+					><path class="wall" d="M2 4h26v32H2z" /><path
+						class="holes"
+						d="M12 13h16v4H12zM12 23h16v4H12z"
+					/><g
+						><path d="M28 13h12v4H28zM28 23h12v4H28zM40 8h20l8 7v10l-8 7H40z" /><path
+							class="cable"
+							d="M68 20C84 20 84 32 100 32S116 24 120 20"
+						/></g
+					></svg
+				><span class="plug-text">{t('Pull the plug', 'Desconectar')}</span></button
+			>
+			<span
+				data-internet
+				data-live
+				data-in={t('The internet is on, and not used.', 'Hay internet, y no se usa.')}
+				data-out={t('No internet. It keeps going.', 'Sin internet. Todo sigue igual.')}
+				>{t('The internet is on, and not used.', 'Hay internet, y no se usa.')}</span
+			>
+		</p>
+		<div class="talk">
+			<div>
+				{#each MEETING[lang] as [who, words], i (i)}
+					<p data-line={i}>
+						<b>{who}</b>
+						{#each String(words).split(' ') as word, k (k)}<span>{word}</span>{' '}{/each}
+					</p>
+				{/each}
+			</div>
+		</div>
+		<ul class="notes" data-live>
+			{#each MEETING[lang] as [, , note], i (i)}{#if note}<li data-from={i}>
+						<b>{note[0]}</b>
+						<span
+							>{note[1]}{#if note[2]}{' '}<strong>{note[2]}</strong>{/if}</span
+						>
+					</li>{/if}{/each}
+		</ul>
+		<p class="try">
+			{t('An example with invented people.', 'Un ejemplo con personas inventadas.')}
+			<span
+				>{t(
+					'In the app, sound and words stay on your computer unless you choose the cloud.',
+					'En la app, el audio y las palabras se quedan en tu computador, salvo que escojas la nube.'
+				)}</span
+			>
+		</p>
+	{:else if id === 'flow-atelier'}
+		<ol
+			class="flow"
+			data-keep
+			data-wait={t('waiting', 'en espera')}
+			data-run={t('working', 'trabajando')}
+			data-fail={t('failed, tries again', 'falló, lo intenta otra vez')}
+			data-done={t('done', 'listo')}
+			data-ask={t('it waits for you', 'te está esperando')}
+			data-said={t('you said yes', 'dijiste que sí')}
+		>
+			{#each flow as [step, what] (step)}
+				<li data-step={step} data-state="wait">
+					<b>{what}</b>
+					<small>{t('waiting', 'en espera')}</small>
+					{#if step === 'you'}<span class="gate">
+							<button type="button" data-yes aria-disabled="true">{t('Yes', 'Sí')}</button>
+							<button type="button" data-no aria-disabled="true">No</button>
+						</span>{/if}
+				</li>
+			{/each}
+		</ol>
+		<p class="choice" data-keep>
+			<button
+				type="button"
+				class="button"
+				data-begin
+				data-stop={t('Stop', 'Parar')}
+				data-again={t('Again', 'Otra vez')}
+				>{t('Start the flow', 'Arrancar el flujo')}</button
+			>
+			<span
+				data-say
+				data-live
+				data-run={t('Two agents check at the same time.', 'Dos agentes revisan al mismo tiempo.')}
+				data-ask={t(
+					'Nothing is published without you. Yes or no?',
+					'Nada se publica sin ti. ¿Sí o no?'
+				)}
+				data-no={t('You said no. It goes back one step.', 'Dijiste que no. Vuelve un paso atrás.')}
+				data-done={t(
+					'Published with your yes. It is only a demo.',
+					'Publicado con tu sí. Es solo una demostración.'
+				)}
+				data-stopped={t('Stopped.', 'Detenido.')}
+				>{t(
+					'A small demo. It runs in this page.',
+					'Una demostración pequeña. Corre en esta página.'
+				)}</span
+			>
 		</p>
 	{/if}
 </div>

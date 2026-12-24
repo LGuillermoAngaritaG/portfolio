@@ -1,5 +1,5 @@
 // @ts-nocheck -- plain browser code, also used to draw the sheet at build time
-// A small piece of the real table: 26 of its 400 foods, with the usual grams of one of each.
+// A small piece of the real table: 38 of its 400 foods, with the usual grams of one of each.
 // Each line: group, grams, how people write it in English | in Spanish. The first name is shown.
 const TABLE = `
 grain 120 cheese arepa,arepa with cheese|arepa con queso,arepa de queso
@@ -13,6 +13,12 @@ grain 200 pasta,spaghetti|pasta,espagueti
 grain 120 potato|papa
 grain 240 oatmeal,oats|avena
 grain 140 pizza|pizza
+bandeja 650 bandeja paisa,paisa platter|bandeja paisa
+ajiaco 450 ajiaco|ajiaco
+sancocho 450 sancocho|sancocho
+grain 60 patacon,tostone|patacón,tostón
+protein 75 huevos pericos|huevos pericos,huevo perico
+protein 70 chicharron,pork belly|chicharrón
 protein 50 egg|huevo
 protein 120 chicken|pollo
 protein 130 steak,beef,meat|carne,bistec
@@ -23,12 +29,17 @@ dairy 30 fresh cheese,cheese|queso
 dairy 170 yogurt|yogur,yogurt
 veg 120 tomato|tomate
 veg 70 avocado|aguacate
+veg 120 salad|ensalada
+fruit 165 mango|mango
 fruit 118 banana|banano,banana
 fruit 180 apple|manzana
 drink 240 coffee|café,tinto
 drink 244 milk|leche
 drink 330 beer|cerveza
-drink 250 hot chocolate|chocolate caliente,chocolate`;
+drink 248 hot chocolate,chocolate|chocolate,chocolate caliente
+drink 250 coconut lemonade|limonada de coco
+drink 250 lemonade|limonada
+drink 250 blackberry juice|jugo de mora`;
 const COUNTS = {
 	en: { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, half: 0.5 },
 	es: { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, media: 0.5, medio: 0.5 }
@@ -95,7 +106,7 @@ export function bands(found, lang) {
 }
 
 export function start(root, lang) {
-	const input = root.querySelector('input');
+	const input = root.querySelector('textarea');
 	const list = root.querySelector('ul');
 	const note = root.querySelector('[data-note]');
 	const usual = note.textContent;

@@ -152,7 +152,8 @@ a:hover {
 	text-decoration-thickness: 2px;
 }
 button,
-input {
+input,
+textarea {
 	font: inherit;
 	color: inherit;
 }
@@ -345,7 +346,7 @@ body:has(.hero) .top {
 	justify-content: flex-start;
 }
 .who {
-	padding: 104px 40px 40px var(--edge);
+	padding: 92px 40px 40px var(--edge);
 }
 .who h1 {
 	font-size: clamp(3.5rem, 7.6vw, 7.5rem);
@@ -362,7 +363,7 @@ body:has(.hero) .top {
 .proof {
 	display: grid;
 	gap: 14px;
-	margin-top: clamp(28px, 6vh, 64px);
+	margin-top: clamp(24px, 4vh, 64px);
 	max-width: 25rem;
 }
 .proof > p {
@@ -403,6 +404,26 @@ body:has(.hero) .top {
 }
 .path:hover b {
 	text-decoration: underline;
+}
+/* The names of the sheets in the pile. The one on top is marked. */
+.names {
+	margin-top: clamp(16px, 2.6vh, 40px);
+	max-width: 26rem;
+	font-size: 0.9375rem;
+}
+.names > b {
+	display: block;
+}
+.names a {
+	display: inline-block;
+	margin: 0 10px 0 -5px;
+	padding: 1px 5px;
+	white-space: nowrap;
+}
+.names [aria-current] {
+	background: var(--ink);
+	color: var(--paper);
+	text-decoration: none;
 }
 .pile {
 	position: relative;
@@ -556,6 +577,19 @@ body:has(.hero) .top {
 	bottom: 44px;
 	display: flex;
 	gap: 8px;
+}
+.count {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: center;
+	justify-content: center;
+	gap: 0 0.3em;
+	padding: 0 14px;
+	line-height: 1.25;
+	background: #1f1a15;
+	color: #fbf7ec;
+	font-weight: 700;
+	white-space: nowrap;
 }
 .turn .button {
 	background: #fbf7ec;
@@ -997,13 +1031,18 @@ body:has(.hero) .top {
 .part .papers > li + li {
 	margin-top: 14px;
 }
-#certifications ol {
-	columns: 26rem 2;
-	column-gap: 40px;
+summary {
+	cursor: pointer;
+	list-style: none;
 }
-#certifications li {
-	grid-template-columns: 5.5rem minmax(0, 1fr);
-	break-inside: avoid;
+summary::-webkit-details-marker {
+	display: none;
+}
+[open] > summary {
+	margin-bottom: 8px;
+}
+.papers + details {
+	margin-top: 12px;
 }
 .papers h4 {
 	font-size: 1.0625rem;
@@ -1251,7 +1290,7 @@ footer.sheet {
 	}
 	/* On a phone the sheets are torn at the top. */
 	.pile {
-		height: max(30rem, 74svh);
+		height: max(36rem, 74svh);
 		margin: 76px 0 0;
 	}
 	.leaf {
@@ -1304,6 +1343,10 @@ footer.sheet {
 	.turn {
 		right: var(--gap);
 	}
+	.count {
+		width: 4.4em;
+		padding: 0 6px;
+	}
 	.pair,
 	.pair:has(.tall),
 	.opening,
@@ -1345,7 +1388,8 @@ footer.sheet {
 		margin-top: 10px;
 		transform: rotate(-1deg);
 	}
-	.proof {
+	.proof,
+	.names {
 		display: none;
 	}
 	.opening {
@@ -1392,7 +1436,30 @@ footer.sheet {
 	}
 }
 @media (max-width: 360px) {
+	.pile {
+		height: max(37rem, 74svh);
+	}
+	.leaf h2 {
+		font-size: 1.875rem;
+	}
+	.leaf .more {
+		padding: 0 5px;
+	}
+	.turn .button {
+		padding: 0 8px;
+	}
+	.count {
+		width: 3em;
+		padding: 0;
+	}
 	.top a[href$='#ask'] {
+		display: none;
+	}
+}
+
+/* A low window keeps the buttons of the sheet on the first screen. */
+@media (max-height: 879px) {
+	.names {
 		display: none;
 	}
 }

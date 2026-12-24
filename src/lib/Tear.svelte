@@ -12,7 +12,9 @@
 		old: app.state === 'older' ? t.oldOnline : t.old,
 		new: app.online ? t.new : t.waiting
 	});
-	const said = $derived(app.race?.map((seconds) => measure(`${seconds.toFixed(1)} s`, lang)));
+	const said = $derived(
+		app.race?.map((time) => measure(`${time < 1 ? time : time.toFixed(1)} s`, lang))
+	);
 </script>
 
 {#snippet shot(kind: 'old' | 'new')}

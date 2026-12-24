@@ -18,6 +18,8 @@ const en = {
 
 	pile: 'Some of the apps',
 	next: 'Next app',
+	of: 'of',
+	names: 'Ten apps you can touch',
 	years: ['6+', 'years of data science and AI in industry'],
 	built: ['50+', 'applications with language models, for clients around the world'],
 	path: 'Career, to scale',
@@ -100,6 +102,7 @@ const en = {
 	made: 'Topics',
 	nextApp: 'Next',
 	all: 'All projects',
+	rest: 'Show the other',
 	print: 'Print or save as PDF',
 	selected: 'Selected projects',
 	lost: 'This sheet is not in the pile.',
@@ -124,6 +127,8 @@ const es: typeof en = {
 
 	pile: 'Algunas de las apps',
 	next: 'Siguiente app',
+	of: 'de',
+	names: 'Diez apps que puedes tocar',
 	years: ['6+', 'años de ciencia de datos e IA en la industria'],
 	built: ['50+', 'aplicaciones con modelos de lenguaje, para clientes de todo el mundo'],
 	path: 'Carrera, a escala',
@@ -206,6 +211,7 @@ const es: typeof en = {
 	made: 'Temas',
 	nextApp: 'Siguiente',
 	all: 'Todos los proyectos',
+	rest: 'Mostrar los otros',
 	print: 'Imprimir o guardar en PDF',
 	selected: 'Proyectos escogidos',
 	lost: 'Esta hoja no está en la pila.',

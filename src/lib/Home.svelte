@@ -54,6 +54,19 @@
 			to: moment(to) ?? new Date().getFullYear() + new Date().getMonth() / 12
 		};
 	});
+	// The papers and certificates that say most to somebody who hires. The others open with a press.
+	const papers = halves('Publications', /LLM Evaluation|MLOps|El universo/);
+	const certificates = halves(
+		'Certifications',
+		/NVIDIA|DataBricks|DP-100|DeepLearning|Stanford|IBM/
+	);
+	function halves(title: string, first: RegExp) {
+		const all = section(title);
+		return [
+			all.filter((item) => first.test(item.title)),
+			all.filter((item) => !first.test(item.title))
+		];
+	}
 	const label = (item: App) => (lang === 'es' && item.name_es) || item.name;
 
 	const person = {
@@ -105,6 +118,13 @@
 						>{/each}
 				</a>
 			</div>
+			<nav class="names" aria-label={t.names} data-names>
+				<b>{t.names}</b>
+				{#each pile as item, i (item.id)}<a
+						href="{to}{item.path}"
+						aria-current={i ? undefined : 'true'}>{label(item)}</a
+					>{' '}{/each}
+			</nav>
 		</div>
 		<div class="pile" role="group" aria-roledescription="carousel" aria-label={t.pile} data-pile>
 			{#each pile as item, i (item.id)}
@@ -129,6 +149,7 @@
 				</article>
 			{/each}
 			<p class="turn" hidden>
+				<span class="count"><span data-count>1</span> {t.of} {pile.length}</span>
 				<button type="button" class="button" data-next>{t.next}</button>
 			</p>
 		</div>
@@ -284,34 +305,35 @@
 				</dl>
 			</div>
 
-			<div class="part" id="publications">
-				<h3>{t.publications} <small>{section('Publications').length}</small></h3>
-				<ol class="papers">
-					{#each section('Publications') as paper, i (i)}
-						<li>
-							<p class="date">{paper.date}</p>
-							<div>
-								<h4>
-									{#if paper.link}<a href={paper.link}>{paper.title}</a>{:else}{paper.title}{/if}
-								</h4>
-								<p class="small">{paper.keywords?.join(', ')}</p>
-							</div>
-						</li>
-					{/each}
-				</ol>
-			</div>
-
-			<div class="part" id="certifications">
-				<h3>{t.certifications} <small>{section('Certifications').length}</small></h3>
-				<ol class="papers">
-					{#each section('Certifications') as paper, i (i)}
-						<li>
-							<p class="date">{when(paper.date, lang)}</p>
-							<h4><a href={paper.link}>{plain(paper.title)}</a></h4>
-						</li>
-					{/each}
-				</ol>
-			</div>
+			{#snippet paper(item: (typeof papers)[0][0])}
+				<li>
+					<p class="date">{when(item.date, lang)}</p>
+					<div>
+						<h4>
+							{#if item.link}<a href={item.link}>{plain(item.title)}</a>{:else}{plain(
+									item.title
+								)}{/if}
+						</h4>
+						{#if item.keywords}<p class="small">{item.keywords.join(', ')}</p>{/if}
+					</div>
+				</li>
+			{/snippet}
+			{#each [['publications', papers], ['certifications', certificates]] as const as [id, [first, rest]] (id)}
+				<div class="part" {id}>
+					<h3>{t[id]} <small>{first.length + rest.length}</small></h3>
+					<div>
+						<ol class="papers">
+							{#each first as item, i (i)}{@render paper(item)}{/each}
+						</ol>
+						<details>
+							<summary class="quiet">{t.rest} {rest.length}</summary>
+							<ol class="papers">
+								{#each rest as item, i (i)}{@render paper(item)}{/each}
+							</ol>
+						</details>
+					</div>
+				</div>
+			{/each}
 		</div>
 	</section>
 </main>

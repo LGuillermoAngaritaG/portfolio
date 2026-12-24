@@ -1,9 +1,9 @@
 // @ts-nocheck -- plain browser code, also used to draw the sheet at build time
 // Is this rent fair? Millions of pesos a month, 24 real listings of 70 m² in Cedritos, Bogotá.
-export const FAIR = [2.4, 4.13];
+export const FAIR = [2.26, 3.91];
 export const NEIGHBORS = [
-	3.2, 2.7, 3.5, 2.6, 3.8, 3.0, 2.9, 3.5, 3.2, 4.05, 2.8, 3.6, 2.0, 2.3, 1.9, 2.6, 3.4, 4.5, 2.7,
-	3.2, 3.9, 3.2, 3.5, 3.8
+	3.2, 2.7, 3.5, 2.6, 3.6, 3.05, 2.9, 3.5, 3.2, 3.9, 2.85, 3.4, 1.9, 2.2, 2.65, 2.75, 4.5, 2.65,
+	3.1, 3.5, 2.95, 4.2, 3.05, 4.9
 ];
 const pesos = (millions, lang) =>
 	`$${Math.round(millions * 1e6)
@@ -15,8 +15,8 @@ export function verdict(rent, lang) {
 	const [low, high] = FAIR;
 	const [over, under, fair] =
 		lang === 'es'
-			? ['por encima de lo justo', 'por debajo de lo justo', 'Está en el rango justo']
-			: ['over the fair range', 'under the fair range', 'It is in the fair range'];
+			? ['al mes por encima de lo justo', 'al mes por debajo de lo justo', 'Está en el rango justo']
+			: ['a month over the fair range', 'a month under the fair range', 'It is in the fair range'];
 	const cheaper = NEIGHBORS.filter((price) => price < rent).length;
 	const many = NEIGHBORS.length;
 	const rest =

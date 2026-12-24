@@ -39,6 +39,8 @@ async function wake(toy) {
 }
 function startPile(pile) {
 	const leaves = all('.leaf', pile);
+	const count = one('[data-count]', pile);
+	const names = all('[data-names] a', pile.parentElement);
 	let touched = false;
 	let held;
 
@@ -47,13 +49,15 @@ function startPile(pile) {
 		leaf.dataset.at = at;
 		leaf.inert = at > 0;
 	};
-	function pull(way) {
+	// Pull the top sheet away. The next one is under it, or the one that was asked for.
+	function pull(way, next = (leaves.indexOf(top()) + 1) % leaves.length) {
 		const leaf = top();
-		if (leaf.classList.contains('gone')) return;
+		if (leaf.classList.contains('gone') || leaf === leaves[next]) return;
 		leaf.classList.add('gone');
 		leaf.style.transform = `translateX(${way * 112}%) rotate(${way * 4}deg)`;
-		for (const other of leaves) if (other !== leaf) place(other, other.dataset.at - 1);
-		place(leaf, leaves.length - 1);
+		leaves.forEach((other, i) => place(other, (i - next + leaves.length) % leaves.length));
+		count.textContent = next + 1;
+		names.forEach((name, i) => name.toggleAttribute('aria-current', i === next));
 		wake(one('[data-toy]', top()));
 		setTimeout(
 			() => {
@@ -111,6 +115,14 @@ function startPile(pile) {
 	pile.addEventListener('dragstart', (event) => event.preventDefault());
 	pile.addEventListener('focusin', () => (touched = true));
 	one('[data-next]', pile).addEventListener('click', () => pull(1));
+	names.forEach((name, i) =>
+		name.addEventListener('click', (event) => {
+			if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+			event.preventDefault();
+			touched = true;
+			pull(1, i);
+		})
+	);
 
 	// After the first sheet is there: its code, the pictures of the second one, and a small lift
 	// that shows that there is more under it.
@@ -173,6 +185,7 @@ for (const tear of all('[data-tear]')) {
 	if (!race) continue;
 	const button = one('button', race);
 	const seconds = race.dataset.race.split(' ').map(Number);
+	const ends = seconds.map((time) => (time < 1 ? time : time.toFixed(1)));
 	const clocks = all('.clock', stage);
 	const label = button.textContent;
 	const comma = lang === 'es' ? ',' : '.';
@@ -198,7 +211,8 @@ for (const tear of all('[data-tear]')) {
 				const waiting = passed < seconds[i];
 				tear.classList.toggle(`wait-${i}`, waiting);
 				clock.hidden = false;
-				clock.textContent = `${Math.min(passed, seconds[i]).toFixed(1).replace('.', comma)} s`;
+				const shown = waiting ? passed.toFixed(1) : ends[i];
+				clock.textContent = `${String(shown).replace('.', comma)} s`;
 			});
 			if (passed < Math.max(...seconds)) frame = requestAnimationFrame(tick);
 			else stop();

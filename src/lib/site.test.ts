@@ -157,10 +157,10 @@ describe('the live sheets', () => {
 	it('La Cuadra judges a rent by the fair range', () => {
 		expect(verdict(4.8, 'en')).toEqual({
 			price: '$4,800,000',
-			head: '$670,000 over the fair range.',
-			rest: 'All 24 neighbors ask for less.'
+			head: '$890,000 a month over the fair range.',
+			rest: '23 of 24 neighbors ask for less.'
 		});
-		expect(verdict(2, 'es').head).toBe('$400.000 por debajo de lo justo.');
+		expect(verdict(2, 'es').head).toBe('$260.000 al mes por debajo de lo justo.');
 		expect(verdict(3, 'en').head).toBe('It is in the fair range.');
 	});
 	it('Smart Nutrition reads a line in both languages and says what it does not know', () => {
