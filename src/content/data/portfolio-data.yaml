@@ -6,29 +6,42 @@ sections:
     content:
       - date: 'Sept 2023 - Present'
         description: |
-          * Developed multi-agent chatbots that improved performance of the llm models from 63 to 98%.
-          * Developed a chat-based assistant using llms from aws bedrock. This chatbot used guardrails, a react agent and retrieval augmented generation. Improving by 87% the quality of the responses to the users.
-          * Made an application that uses llms from Aws Bedrock to generate and query Graph databases, this improved the performance of Rag tasks by 70%.
-        icon: ''
+          * Built multi-agent chatbots that raised the performance of the LLM models from 63 to 98%.
+          * Built a chat assistant with LLMs from AWS Bedrock, with guardrails, a ReAct agent and retrieval augmented generation (RAG). The quality of the answers to users improved by 87%.
+          * Made an application that uses LLMs from AWS Bedrock to generate and query graph databases. It improved the performance of RAG tasks by 70%.
+        description_es: |
+          * Construí chatbots multiagente que subieron el desempeño de los modelos LLM del 63 al 98%.
+          * Construí un asistente de chat con LLM de AWS Bedrock, con guardrails, un agente ReAct y generación aumentada por recuperación (RAG). La calidad de las respuestas a los usuarios mejoró un 87%.
+          * Hice una aplicación que usa LLM de AWS Bedrock para generar y consultar bases de datos de grafos. Mejoró el desempeño de las tareas de RAG un 70%.
         link: 'https://www.softserveinc.com/'
         title: 'SoftServe | Data Scientist'
 
       - date: 'Jan 2021 - Sept 2023'
         description: |
-          * Implemented Large language models in chatbots and automation tools to analyze text and provide customer support, which resulted in 50x communication efficiency and 85% increase in client satisfaction.
-          * Created an A/B testing framework to improve customer experience for a ChatBot with 1 million conversations per month, resulting in an 80% growth in customer satisfaction.
-          * Developed more than 20 APIs and WebApps to serve machine learning models, which resulted in an average improvement in efficiency of 350% against existing APIs and processes.
-          * Leveraged NLP techniques and APIs from Azure, Twilio, and AWS to develop a voicebot application capable of calling 2000 clients per minute, providing them with information and responding to voice commands.
+          * Put large language models into chatbots and automation tools that analyze text and support customers. Communication became 50x more efficient and client satisfaction rose by 85%.
+          * Created an A/B testing framework for a chatbot with 1 million conversations per month. Customer satisfaction grew by 80%.
+          * Developed more than 20 APIs and web apps that serve machine learning models. They were on average 350% more efficient than the APIs and processes that existed.
+          * Used NLP techniques and APIs from Azure, Twilio and AWS to develop a voicebot that can call 2000 clients per minute, give them information and respond to voice commands.
+        description_es: |
+          * Puse grandes modelos de lenguaje en chatbots y herramientas de automatización que analizan texto y atienden clientes. La comunicación fue 50 veces más eficiente y la satisfacción de los clientes subió un 85%.
+          * Creé un sistema de pruebas A/B para un chatbot con 1 millón de conversaciones al mes. La satisfacción de los clientes creció un 80%.
+          * Desarrollé más de 20 APIs y aplicaciones web que sirven modelos de machine learning. En promedio fueron un 350% más eficientes que las APIs y los procesos que existían.
+          * Usé técnicas de NLP y APIs de Azure, Twilio y AWS para desarrollar un voicebot que puede llamar a 2000 clientes por minuto, darles información y responder a comandos de voz.
         link: 'https://www.xolit.com'
         title: 'XOLIT | AI Leader, Senior Data Scientist'
 
       - date: 'Jul 2013 - Jan 2021'
         description: |
-          * Worked as a research assistant in 5 projects about new materials and energy efficiency. I was also awarded an scholarships to pursue a Master's degree in Applied Physics.
-          * Employed data analysis techniques and machine learning models to communicate research findings in 5 scientific papers and  8 conferences.
-          * Served as a teaching assistant for 4 post-graduate courses, providing support to students in their academic pursuits.
+          * Worked as a research assistant in 5 projects about new materials and energy efficiency, and received a scholarship for a Master's degree in Applied Physics.
+          * Used data analysis and machine learning models to present research results in 5 scientific papers and 8 conferences.
+          * Was a teaching assistant in 4 postgraduate courses.
+        description_es: |
+          * Trabajé como asistente de investigación en 5 proyectos sobre nuevos materiales y eficiencia energética, y recibí una beca para la maestría en Física Aplicada.
+          * Usé análisis de datos y modelos de machine learning para presentar resultados de investigación en 5 artículos científicos y 8 conferencias.
+          * Fui asistente docente en 4 cursos de posgrado.
         link: 'https://www.eafit.edu.co'
         title: 'EAFIT University | Research Assistant'
+        title_es: 'Universidad EAFIT | Asistente de investigación'
 
   - title: 'Projects'
     type: 'cards_outside'
@@ -45,8 +58,8 @@ sections:
   - title: 'Skills'
     type: 'cards_with_icons'
     content:
-      - icon: 'icons/programming-icon.svg'
-        name: 'Programming Languages'
+      - name: 'Programming Languages'
+        name_es: 'Lenguajes de programación'
         skills:
           - 'Python'
           - 'SQL'
@@ -55,8 +68,8 @@ sections:
           - 'Scala'
           - 'Go'
 
-      - icon: 'icons/database-icon.svg'
-        name: 'Data Analysis'
+      - name: 'Data Analysis'
+        name_es: 'Análisis de datos'
         skills:
           - 'Pandas'
           - 'Polars'
@@ -65,8 +78,8 @@ sections:
           - 'Dask'
           - 'Spark (PySpark)'
 
-      - icon: 'icons/chart-icon.svg'
-        name: 'Data Visualization'
+      - name: 'Data Visualization'
+        name_es: 'Visualización de datos'
         skills:
           - 'Tableau'
           - 'Power BI'
@@ -75,8 +88,8 @@ sections:
           - 'D3.js'
           - 'Seaborn'
 
-      - icon: 'icons/website-icon.svg'
-        name: 'Application Development'
+      - name: 'Application Development'
+        name_es: 'Desarrollo de aplicaciones'
         skills:
           - 'FastApi'
           - 'Streamlit'
@@ -85,8 +98,8 @@ sections:
           - 'Svelte'
           - 'NextJs'
 
-      - icon: 'icons/ml-icon.svg'
-        name: 'Artificial Intelligence'
+      - name: 'Artificial Intelligence'
+        name_es: 'Inteligencia artificial'
         skills:
           - 'PyTorch'
           - 'TensorFlow'
@@ -96,8 +109,8 @@ sections:
           - 'Pycaret'
           - 'H2O'
 
-      - icon: 'icons/cloud-icon.svg'
-        name: 'Cloud & MLOps'
+      - name: 'Cloud & MLOps'
+        name_es: 'Nube y MLOps'
         skills:
           - 'AWS'
           - 'Azure'
@@ -114,96 +127,77 @@ sections:
     cards_before_pagination: 5
     content:
       - date: 'May 2025'
-        icon: ''
         link: 'https://www.credly.com/badges/50fcaab3-526d-4ed0-acb6-1d15737ebfd5'
         title: '**NVIDIA** - Certified Associate: Generative AI LLMs'
         keywords: ['Generative AI', 'NVIDIA']
       - date: 'Aug 2023'
-        icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-01fe990b-7d9a-401f-ab70-27116d90b427.pdf'
         title: '**UDEMY** Azure DataBricks & Spark for Data Engineers (Pyspark/SQL)'
         keywords: ['DataBricks', 'Spark']
       - date: 'Aug 2023'
-        icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-b310e6a5-f6fe-4577-98e9-783ed1ce29db.pdf'
         title: '**UDEMY** Deep learning: Recurrent neural networks in Python'
         keywords: ['Deep Learning', 'Recurrent Neural Networks']
       - date: 'Jul 2023'
-        icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-a8ac8901-4254-4a75-98ef-9cb3e0cec15c.pdf'
         title: '**UDEMY** DP-100 Azure Machine Learning Using Azure Machine Learning'
         keywords: ['Azure', 'Machine Learning']
       - date: 'Mar 2023'
-        icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-34ec8d43-c680-4892-9cb3-c892f88c50b2.pdf'
         title: '**UDEMY** Deep Learning: Neural Networks, AI & ChatGPT'
         keywords: ['Deep Learning', 'Neural Networks', 'ChatGPT']
       - date: 'Jan 2023'
-        icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-1cd480e1-8fcb-4f2f-8128-29954f4d8961.pdf'
         title: '**UDEMY** Data Storytelling and Data Visualization'
         keywords: ['Presentations', 'Data Visualization']
       - date: 'Jan 2023'
-        icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-481be81f-1bd1-44ac-8e27-c59c431696fc.pdf'
         title: '**UDEMY** Git Going Fast One Hour Git Crash Course'
         keywords: ['Git', 'GitHub']
       - date: 'Dec 2022'
-        icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-51b9301c-864e-4485-ae83-2dbef5350d3d.pdf'
         title: '**UDEMY** Cognotechnics: Tools to think more and better'
         keywords: ['Presentations']
       - date: 'Nov 2022'
-        icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-74b7bd41-1e6e-42cd-ae2a-02276bacd52a.pdf'
         title: '**UDEMY** Essential Powerpoint for management consultants & analysts'
         keywords: ['Presentations']
       - date: 'Nov 2022'
-        icon: ''
         link: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-abe9a4ee-39d4-4ead-a5d7-5a395c50874e.pdf'
         title: '**UDEMY** Write better emails: tactics for smarter team communication'
         keywords: ['Presentations']
       - date: 'Mar 2022'
-        icon: ''
         link: 'https://pdf.classmarker.com/pdf/certificate/?certificate_id=59592&sid=65941551&nrg_id=996241&test_id=1644588&aid=4238890&utype=SD&cert_token=db1c00584e41f7d87f23f487b385361e&tprtoken=3ETG'
         title: '**CERTIPROF** Scrum Master'
         keywords: ['Scrum']
       - date: 'Jan 2021'
-        icon: ''
         link: 'https://www.coursera.org/account/accomplishments/specialization/certificate/DB7E39N8QE8B'
         title: '**DeepLearning.AI** Deep Learning Specialization'
         keywords: ['Deep Learning']
       - date: 'Dec 2020'
-        icon: ''
         link: 'https://www.coursera.org/account/accomplishments/certificate/NNPXYBQCDW7H'
         title: '**McMaster University** Experimentation for Improvement'
         keywords: ['Statistics']
       - date: 'Dec 2020'
-        icon: ''
         link: 'https://www.coursera.org/account/accomplishments/certificate/8C4HWXBH4UV6'
         title: '**Stanford University** Machine Learning Certification'
         keywords: ['Machine Learning']
       - date: 'Aug 2020'
-        icon: ''
         link: 'https://www.credential.net/0dc88b94-484f-4a32-8806-8cbbef7a2330'
         title: '**Correlation One** Data Science For All'
         keywords: ['Data Science', 'Machine Learning', 'Deep Learning']
       - date: 'Apr 2020'
-        icon: ''
         link: 'https://www.coursera.org/account/accomplishments/specialization/certificate/CR47LGH4KXDV'
         title: '**IBM** Data Science Specialization'
         keywords: ['Data Science', 'Machine Learning', 'Deep Learning']
       - date: 'Apr 2020'
-        icon: ''
         link: 'https://www.coursera.org/account/accomplishments/specialization/certificate/DRKSQCUTHXW8'
         title: '**University of Michigan** Python for Everybody Specialization'
         keywords: ['Python']
       - date: 'june 2019'
-        icon: ''
         link: 'https://www.michigan.edu/my-certificates'
         title: 'Devops specialist'
       - date: 'may 2020'
-        icon: ''
         link: 'https://www.coursera.org/my-certificates'
         title: 'Machine Learning Specialization'
 
@@ -219,15 +213,17 @@ sections:
     cards_before_pagination: 3
     content:
       - date: '2017'
-        description: "My thesis was about ReB2, a super-hard material. I was able to synthesize this material using a novel Magnetron Sputtering production method, which was not done previously in the world. Additionally, discovered critical stability properties leading to the identification of Re2O3 as a superior catalyst material under specific conditions. This research contributed significantly to the field of advanced materials science and industrial applications."
-        icon: ''
+        description: 'My thesis was about ReB2, a super-hard material. I made it with magnetron sputtering, which nobody in the world had done before. I also found critical stability properties that pointed to Re2O3 as a better catalyst material under specific conditions.'
+        description_es: 'Mi tesis fue sobre el ReB2, un material superduro. Lo fabriqué con magnetron sputtering, algo que nadie en el mundo había hecho antes. También encontré propiedades críticas de estabilidad que señalaron al Re2O3 como un mejor catalizador en ciertas condiciones.'
         link: 'https://www.eafit.edu.co/maestria-fisica-aplicada'
-        title: 'EAFIT University | Ms.C in Applied Physics'
+        title: 'EAFIT University | M.Sc. in Applied Physics'
+        title_es: 'Universidad EAFIT | Maestría en Física Aplicada'
       - date: '2013'
-        description: "My thesis focused on optimizing duraluminum alloy properties through innovative heat treatment processes. By developing a novel thermal treatment protocol, I achieved a 40% reduction in production defects while enhancing material strength by 25%. This breakthrough directly translated to $5,000-$8,000 in monthly cost savings for the manufacturing facility while delivering superior product quality to end users."
-        icon: ''
+        description: 'My thesis was about duralumin and a new heat treatment for it. It reduced production defects by 40% and made the material 25% stronger. The factory saved 5,000 to 8,000 dollars each month.'
+        description_es: 'Mi tesis fue sobre el duraluminio y un nuevo tratamiento térmico. Redujo los defectos de producción un 40% e hizo el material un 25% más resistente. La fábrica ahorró entre 5,000 y 8,000 dólares al mes.'
         link: 'https://www.udea.edu.co/wps/portal/udea/web/inicio/unidades-academicas/ingenieria/estudiar-facultad/pregrados/ingenieria-materiales'
         title: 'University of Antioquia | Materials Engineering'
+        title_es: 'Universidad de Antioquia | Ingeniería de Materiales'
 
   - title: 'Publications'
     type: 'cards'
@@ -267,72 +263,73 @@ sections:
       - date: '2016'
         description: "**Conference:** 7th International Workshop on Advanced Ceramics (IWAC) \n\n **Authors:** C. Palacio, H. Ageorges, F. Vargas, D. Chicot, M. Voda, G. Angarita"
         link: ''
-        title: "Drilling indent tests as a promising method to evaluate mechanical properties of coatings manufactured by thermal spraying process"
+        title: 'Drilling indent tests as a promising method to evaluate mechanical properties of coatings manufactured by thermal spraying process'
         keywords: ['Conference']
 
       - date: '2016'
         description: "**Conference:** V Congreso de Ingeniería Física - CIF 2016 \n\n **Authors:** G. Angarita, C. Palacio, M. Trujillo, M. Arroyave"
         link: ''
-        title: "Síntesis de películas delgadas de alúmina mediante la técnica de magnetrón sputtering reactivo."
+        title: 'Síntesis de películas delgadas de alúmina mediante la técnica de magnetrón sputtering reactivo.'
         keywords: ['Conference']
 
       - date: '2015'
         description: "**Conference:** VIII Congreso Internacional de Materiales - CIM 2015 \n\n **Authors:** C. Palacio, G. Latorre, V. Páez, A. Jaimes, A. Ossa, G. Angarita"
         link: ''
-        title: "Producción de películas delgadas de TiO2 utilizando la técnica magnetrón sputtering R.F."
+        title: 'Producción de películas delgadas de TiO2 utilizando la técnica magnetrón sputtering R.F.'
         keywords: ['Conference']
 
       - date: '2015'
         description: "**Conference:** VIII Congreso Internacional de Materiales - CIM 2015 \n\n **Authors:** I. Montoya, M. Arroyave, G. Angarita, C. Palacio"
         link: ''
-        title: "Estudio de las propiedades mecánicas de un recubrimiento de Al2O3-TiO2 a partir tres métodos de medida"
+        title: 'Estudio de las propiedades mecánicas de un recubrimiento de Al2O3-TiO2 a partir tres métodos de medida'
         keywords: ['Conference']
 
       - date: '2014'
         description: "**Journal:** Revista Colombiana de Materiales (2014), p 284 – 290, Vol 5 \n\n**Conference:** VIII Congreso Internacional de Materiales - CIM 2013 \n\n **Authors:** Palacio C, Tabares T, Angarita G, Vargas F, Ageorges H, Chicot D, Voda M"
         link: 'https://revistas.udea.edu.co/index.php/materiales/article/download/19609/16670/'
-        title: "Estudio de las propiedades mecánicas de un recubrimiento de Al2O3-TiO2 a partir tres métodos de medida"
-        keywords: ["Journal", "Conference"]
+        title: 'Estudio de las propiedades mecánicas de un recubrimiento de Al2O3-TiO2 a partir tres métodos de medida'
+        keywords: ['Journal', 'Conference']
 
       - date: '2013'
         description: "**Conference:** 6th Les Rencontres Internationales sur la Projection Thermique  (RIPT) \n\n **Authors:** C.C. Palacio, H. Ageorges,  F. Vargas, D. Chicot, M. Voda, G. Angarita"
-        link: ""
-        title: "Drilling resistance test as a method to determine mechanical properties of Al2O3-TiO2 plasma spray coatings"
-        keywords: ["Conference"]
+        link: ''
+        title: 'Drilling resistance test as a method to determine mechanical properties of Al2O3-TiO2 plasma spray coatings'
+        keywords: ['Conference']
 
 settings:
   basePath: '/portfolio'
   bio: |
-    **Data Scientist** with **6+ years** of industry experience delivering production-ready AI solutions—ranging from high-throughput APIs to full-stack applications. Skilled in **Python**, **SQL**, and modern cloud/MLOps stacks (**AWS**, **GCP**, **Azure**, **Docker**, **Kubernetes**). Previously spent **7 years** as a university research assistant in materials science and hydrodynamics, earning a Bachelor's in Materials Engineering and a Master's in Applied Physics.
+    I am a **Data Scientist** with **6+ years** of experience in industry. I take AI from the idea to production, as APIs and as complete applications. I work with **Python** and **SQL**, and with **AWS**, **Google Cloud**, **Azure**, **Docker** and **Kubernetes**.
 
-    Passionate about **NLP and generative AI**; built and deployed **50+ LLM-powered applications** over the last three years for clients across multiple sectors around the world, I pride myself in delivering applications that consistently uphold the highest standards of performance, reliability, and best practices. I'm always looking for new challenges, things to learn and opportunities to grow as a **Data Scientist** and **AI Engineer**.
+    In the last three years I built and deployed **50+ applications with LLMs** for clients in different sectors around the world. Before that I spent **7 years** as a research assistant at a university, in materials science and hydrodynamics.
+  bio_es: |
+    Soy **Data Scientist** con más de **6 años** de experiencia en la industria. Llevo la IA de la idea a producción, en APIs y en aplicaciones completas. Trabajo con **Python** y **SQL**, y con **AWS**, **Google Cloud**, **Azure**, **Docker** y **Kubernetes**.
+
+    En los últimos tres años construí y desplegué más de **50 aplicaciones con LLM** para clientes de distintos sectores en todo el mundo. Antes pasé **7 años** como asistente de investigación en una universidad, en ciencia de materiales e hidrodinámica.
   expertises:
-    - "Machine Learning"
-    - "Deep Learning"
-    - "MLOps"
-    - "Python"
-    - "NLP"
-    - "Computer Vision"
-    - "Generative AI and LLMs"
+    - 'Machine Learning'
+    - 'Deep Learning'
+    - 'MLOps'
+    - 'Python'
+    - 'NLP'
+    - 'Computer Vision'
+    - 'Generative AI and LLMs'
   name: 'Guillermo Angarita'
   potrait_image: 'images/potrait.jpg'
   theme: 'minimal-dark'
   title: 'Data Scientist & AI Engineer'
+  title_es: 'Ciencia de datos e ingeniería de IA'
   favicon: 'favicon.png'
 
 social:
-  - icon: 'icons/email-icon.svg'
-    link: 'guillermo.angarita.gutierrez@gmail.com'
+  - link: 'guillermo.angarita.gutierrez@gmail.com'
     name: 'Email'
 
-  - icon: 'icons/github-icon.svg'
-    link: 'https://github.com/LGuillermoAngaritaG'
+  - link: 'https://github.com/LGuillermoAngaritaG'
     name: 'GitHub'
 
-  - icon: 'icons/linkedin-icon.svg'
-    link: 'https://www.linkedin.com/in/guillermo-angarita/'
+  - link: 'https://www.linkedin.com/in/guillermo-angarita/'
     name: 'LinkedIn'
 
-  - icon: 'icons/cv-icon.svg'
-    link: 'CV.pdf'
+  - link: 'CV.pdf'
     name: 'Resume'

@@ -1,0 +1,37 @@
+# Which version can people open today?
+#
+#   next    the new version is not published yet. The page shows it as "Next version"
+#           and links to what works today.
+#   online  the new version is published. The page drops the "Next version" note and links to it.
+#
+# To change one: write the other word, commit, push. Nothing else.
+# An app that never had a public address also needs one in apps.yaml ("open:") before it goes online.
+
+la-cuadra: next
+quire-writer: next
+web-editor: next
+fairsplit: next
+smart-nutrition: next
+simple-backtest: next
+self-hosted-research: next
+jupyter-improver: next # needs an address in apps.yaml, or it stays without a button
+smart-pomodoro: next
+audio-whisperer: next
+whisper-pal: next # needs an address in apps.yaml
+study-buddy: next
+annolabel: next
+open-portfolio: next
+flow-atelier: next
+sim-aws: next # needs an address in apps.yaml
+mi-novena: next
+dog-potty-monitor: next
+video-vox: next # needs an address in apps.yaml
+
+dictaria: online
+day-conductor: online
+chord-changes: online
+jetbreak: online
+book-advisor: online
+guille-plugins: online
+scraping-pipeline: online
+scraping-properties: online

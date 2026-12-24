@@ -1,0 +1,1044 @@
+# The story of each app, in English and Spanish. One place for the home page, the project pages and the answers.
+#
+# say       the sentence on the sheet: what the app does
+# today     what people can open today, while the new version waits (see online.yaml)
+# numbers   only measured ones: what, before, now, how. Write "." for decimals and "," for thousands; Spanish turns them around.
+# race      [before, now] in seconds, for the bars drawn in real time
+# open      an address, only for apps that are not in canonical-projects.json. "source" is the public code.
+# Links, licence, platforms and release come from canonical-projects.json.
+
+- id: la-cuadra
+  name: La Cuadra
+  paper: teja
+  group: data
+  tags: [Machine Learning, Web Scraping, Databricks, MLOps, Python]
+  source: https://github.com/LGuillermoAngaritaG/scraping_listings
+  say:
+    en: Is this rent fair? Your home is the red building.
+    es: ¿Es justo este arriendo? Tu casa es el edificio rojo.
+  today:
+    en: The collection and pricing pipeline, with its code in public.
+    es: El sistema que recoge anuncios y calcula precios, con el código público.
+  alt:
+    en: A street of grey buildings, one for each real listing. The red one is 670,000 pesos over the fair range.
+    es: Una calle de edificios grises, uno por cada anuncio real. El rojo está $670,000 por encima de lo justo.
+  problem:
+    en: A price alone tells you nothing. To know if a rent in Bogotá is fair, you need the homes like it, and what they ask.
+    es: Un precio solo no dice nada. Para saber si un arriendo en Bogotá es justo hay que ver los que se le parecen y cuánto piden.
+  decision:
+    en: Draw the answer as a street. Every building is a real listing and its height is its price. The pale band is the fair range. A new price model replaces the old one only if it wins on the same listings.
+    es: Dibujar la respuesta como una calle. Cada edificio es un anuncio real y su altura es su precio. La franja clara es el rango justo. Un modelo nuevo reemplaza al anterior solo si le gana con los mismos anuncios.
+  numbers:
+    - en: Cheap homes wrongly called "below fair"
+      es: Casas baratas marcadas por error como «por debajo de lo justo»
+      before: 79%
+      now: 23%
+      how:
+        {
+          en: checked on listings the model had not seen,
+          es: comprobado con anuncios que el modelo no había visto
+        }
+    - en: Average miss on a rent
+      es: Error promedio en un arriendo
+      before: 35.3%
+      now: 33.0%
+      how: { en: '3,249 later listings', es: '3,249 anuncios posteriores' }
+    - en: Pages opened for each run on Fincaraiz
+      es: Páginas abiertas en cada corrida en Fincaraiz
+      before: '100'
+      now: '13'
+      how: { en: a replay of a saved run, es: repetición de una corrida guardada }
+  not:
+    en:
+      [
+        'A 33% miss is still a lot. That is why it shows a range and the neighbours, not one number.',
+        'The new version has not run against the real sites yet.'
+      ]
+    es:
+      [
+        'Un error del 33% todavía es mucho. Por eso muestra un rango y los vecinos, no un solo número.',
+        'La versión nueva todavía no ha corrido contra los sitios reales.'
+      ]
+
+- id: quire-writer
+  name: Quire Writer
+  paper: marino
+  group: agents
+  tags: [Agents, Desktop App, Typst, LaTeX]
+  say:
+    en: Your agent edits in red. You decide.
+    es: Tu agente corrige en rojo. Tú decides.
+  today:
+    en: The desktop app, with a chat, inline edits and a review of each change.
+    es: La app de escritorio, con chat, ediciones en el texto y revisión de cada cambio.
+  alt:
+    en: A page of text where the words an agent took out are crossed out in red and the new words are underlined.
+    es: Una página de texto. Las palabras que quitó el agente están tachadas en rojo y las nuevas están subrayadas.
+  problem:
+    en: An AI agent can improve a thesis or ruin it. With long documents, nobody sees what it changed.
+    es: Un agente de IA puede mejorar una tesis o dañarla. En un documento largo, nadie alcanza a ver qué cambió.
+  decision:
+    en: The agent works like an editor with a red pencil, on the page itself. Nothing changes until you say yes, and you can take a yes back. You bring the agent you already pay for.
+    es: El agente trabaja como un editor con lápiz rojo, sobre la misma página. Nada cambia hasta que digas que sí, y puedes devolverte. Usas el agente que ya pagas.
+  numbers:
+    - en: Press one key in a document of 200 pages
+      es: Oprimir una tecla en un documento de 200 páginas
+      before: 196 ms
+      now: 5 ms
+      how: { en: 'on a busy Mac, middle value', es: 'en un Mac ocupado, valor del medio' }
+    - en: Buttons on the screen while you write
+      es: Botones en pantalla mientras escribes
+      before: '40'
+      now: '9'
+      how: { en: counted by hand, es: contados a mano }
+  not:
+    en:
+      [
+        Mac first. Linux and Windows are experimental.,
+        One open file at a time.,
+        Agents may send the text to their provider.
+      ]
+    es:
+      [
+        Primero en Mac. Linux y Windows son experimentales.,
+        Un solo archivo abierto a la vez.,
+        Los agentes pueden enviar el texto a su proveedor.
+      ]
+
+- id: web-editor
+  name: Web Editor
+  paper: noche
+  group: voice
+  tags: [Video, Speech to Text, Browser]
+  say:
+    en: Press stop. The cut is already there.
+    es: Dale a parar. El corte ya está hecho.
+  today:
+    en: A recorder and a manual editor in the browser.
+    es: Un grabador y un editor manual en el navegador.
+  alt:
+    en: A video editor made of words. A take of 57 seconds is now 41, and the cut words are crossed out.
+    es: Un editor de video hecho de palabras. Una toma de 57 segundos quedó en 41 y las palabras cortadas están tachadas.
+  problem:
+    en: Recording takes a minute. Cutting out the pauses and the mistakes takes the afternoon.
+    es: Grabar toma un minuto. Quitar las pausas y los errores toma la tarde.
+  decision:
+    en: You edit the video by crossing out words. The first cut is a proposal, every removed part stays visible, and one press brings it back.
+    es: El video se edita tachando palabras. El primer corte es una propuesta, todo lo que se quitó queda a la vista y con un toque vuelve.
+  numbers:
+    - en: Save a take of 57 seconds
+      es: Guardar una toma de 57 segundos
+      before: 16.0 s
+      now: 0.6 to 1.0 s
+      how: { en: 'in Chrome on a Mac', es: 'en Chrome en un Mac' }
+    - en: Buttons on the front page
+      es: Botones en la página de inicio
+      before: '13'
+      now: '6'
+      how: { en: counted by hand, es: contados a mano }
+  race: [16.0, 1.0]
+  not:
+    en:
+      [
+        'It finds 78% of the mistakes in English and 84% in Spanish, in synthetic talks. The rest you cross out yourself.',
+        The recorder page opens about 0.2 s slower than before.,
+        Not tested with a real voice yet.
+      ]
+    es:
+      [
+        'Encuentra el 78% de los errores en inglés y el 84% en español, en charlas sintéticas. El resto lo tachas tú.',
+        La página de grabar abre unos 0.2 s más lento que antes.,
+        Todavía no se ha probado con una voz real.
+      ]
+
+- id: fairsplit
+  name: FairSplit
+  paper: salvia
+  group: daily
+  tags: [Web App, Privacy, Offline]
+  say:
+    en: When the water is level, nobody owes anybody.
+    es: Cuando el agua está a nivel, nadie le debe a nadie.
+  today:
+    en: Bills shared by income, in three tabs.
+    es: Gastos divididos según los ingresos, en tres pestañas.
+  alt:
+    en: Two water tanks, one wide and one narrow. The water of one is over the line and the other is under it.
+    es: Dos tanques de agua, uno ancho y uno angosto. El agua de uno pasa la línea y la del otro no llega.
+  problem:
+    en: Half each is not fair when one person earns twice as much. And a list of debts is hard to talk about.
+    es: Mitad y mitad no es justo cuando una persona gana el doble. Y de una lista de deudas es difícil hablar.
+  decision:
+    en: Each person is a tank. A wider tank is a higher income. The picture has to be exact, so a test checks that the missing water is the money that is owed.
+    es: Cada persona es un tanque. Más ancho es más ingreso. El dibujo tiene que ser exacto, así que una prueba revisa que el agua que falta sea la plata que se debe.
+  numbers:
+    - en: First open on a slow phone
+      es: Primera vez que abre en un celular lento
+      before: 2.6 s
+      now: 0.7 s
+      how: { en: simulated slow phone, es: celular lento simulado }
+    - en: Automatic tests
+      es: Pruebas automáticas
+      before: '90'
+      now: '162'
+      how: { en: counted in the repository, es: contadas en el repositorio }
+  race: [2.6, 0.7]
+  not:
+    en:
+      [
+        'Others see your percentage, not your salary. Somebody who knows their own income can still work out yours. The app says so.',
+        'Signed in on a new device, the first open is almost the same as before (2.9 s).'
+      ]
+    es:
+      [
+        'Los demás ven tu porcentaje, no tu sueldo. Quien conoce el suyo todavía puede calcular el tuyo. La app lo dice.',
+        'Con la sesión abierta en un equipo nuevo, la primera vez tarda casi lo mismo que antes (2.9 s).'
+      ]
+
+- id: smart-nutrition
+  name: Smart Nutrition
+  paper: marino
+  group: daily
+  tags: [Vision Language Models, Web App, Offline]
+  say:
+    en: Write what you ate. Your day becomes a picture.
+    es: Escribe qué comiste. Tu día se vuelve un dibujo.
+  today:
+    en: Photograph a food label and compare two products.
+    es: Toma una foto de la etiqueta y compara dos productos.
+  alt:
+    en: 'A day of food drawn as blocks of color: arepa, eggs, a large bandeja paisa, lemonade, yogurt.'
+    es: 'Un día de comida en bloques de color: arepa, huevos, una bandeja paisa grande, limonada, yogur.'
+  problem:
+    en: Food apps ask you to be an accountant. Most people stop after three days.
+    es: Las apps de comida te piden ser contador. Casi todo el mundo abandona a los tres días.
+  decision:
+    en: One line, written the way you say it, in English or Spanish. It knows 400 foods, many of them Colombian. No calorie goals and no red numbers. When it does not know, it says so.
+    es: Una sola línea, escrita como la dices, en español o en inglés. Conoce 400 alimentos, muchos colombianos. Sin metas de calorías ni números en rojo. Cuando no sabe, lo dice.
+  numbers:
+    - en: First open on a slow phone
+      es: Primera vez que abre en un celular lento
+      before: 4.1 s
+      now: 1.5 s
+      how: { en: simulated slow phone, es: celular lento simulado }
+    - en: From the photo of a label to its numbers
+      es: De la foto de una etiqueta a sus números
+      before: 21.7 s
+      now: 5.6 s
+      how:
+        {
+          en: 'simulated slow phone, the AI replaced by a fixed wait of 1.5 s',
+          es: 'celular lento simulado, la IA reemplazada por una espera fija de 1.5 s'
+        }
+  race: [21.7, 5.6]
+  not:
+    en:
+      [
+        The numbers of a meal are estimates.,
+        The new version has not been tried with the real AI service yet.
+      ]
+    es:
+      [
+        Los números de una comida son estimados.,
+        La versión nueva todavía no se ha probado con el servicio de IA real.
+      ]
+
+- id: simple-backtest
+  name: Simple Backtest
+  paper: noche
+  group: data
+  tags: [Python, Statistics, Time Series, Optimization]
+  say:
+    en: It tells you when your profit is probably luck.
+    es: Te dice cuándo tu ganancia es probablemente suerte.
+  today:
+    en: The Python library, version 0.3, on PyPI.
+    es: La librería de Python, versión 0.3, en PyPI.
+  alt:
+    en: A report about a trading rule. At the top, underlined with a red pen, it says "Not proven."
+    es: 'Un informe sobre una regla de inversión. Arriba, subrayado con lapicero rojo, dice: no probado.'
+  problem:
+    en: Try enough trading rules on past prices and one will look brilliant by accident.
+    es: Si pruebas suficientes reglas con precios pasados, alguna parecerá brillante por casualidad.
+  decision:
+    en: A backtest that argues back. One line makes a report that questions its own result. The best verdict it can give is "Holds up so far."
+    es: Un backtest que te lleva la contraria. Una línea crea un informe que duda de su propio resultado. Lo mejor que puede decir es «Por ahora se sostiene».
+  numbers:
+    - en: Try 1,000 versions of a rule
+      es: Probar 1,000 versiones de una regla
+      before: 6.5 s
+      now: 0.52 s
+      how:
+        {
+          en: '20 years of daily prices, on a laptop',
+          es: '20 años de precios diarios, en un portátil'
+        }
+    - en: Worthless rules that it calls good
+      es: Reglas sin valor que llama buenas
+      now: under 0.1%
+      how:
+        {
+          en: '14,200 tests where the truth was known',
+          es: '14,200 pruebas donde se sabía la verdad'
+        }
+    - en: Clearly good rules that it calls good
+      es: Reglas claramente buenas que llama buenas
+      now: about half
+      how: { en: the price of being strict, es: el precio de ser estricto }
+  race: [6.5, 0.52]
+  not:
+    en:
+      [
+        'It misses about half of the clearly good rules. Being strict costs that.',
+        'A small advantage with only 10 years of data is almost never found (3%).',
+        'Simulation only. It places no orders and gives no advice.'
+      ]
+    es:
+      [
+        'Se le escapa cerca de la mitad de las reglas claramente buenas. Ese es el costo de ser estricto.',
+        'Una ventaja pequeña con solo 10 años de datos casi nunca la encuentra (3%).',
+        'Solo simula. No hace operaciones ni da consejos.'
+      ]
+
+- id: self-hosted-research
+  name: Deep Researcher
+  paper: hueso
+  group: agents
+  tags: [Language Models, RAG, Local Models, Evaluation]
+  say:
+    en: Every sentence shows what holds it up.
+    es: Cada frase muestra qué la sostiene.
+  today:
+    en: The first prototype, with its code in public.
+    es: El primer prototipo, con el código público.
+  alt:
+    en: A report standing on the ground like a pier. Each sentence has one post for each source, and crossed posts show where sources disagree.
+    es: Un informe parado sobre el suelo como un muelle. Cada frase tiene un poste por fuente, y los postes cruzados muestran dónde se contradicen.
+  problem:
+    en: A report written by AI sounds sure of everything. You cannot see which sentence has proof and which one does not.
+    es: Un informe escrito por IA suena seguro de todo. No se ve qué frase tiene prueba y cuál no.
+  decision:
+    en: Press a sentence and read the exact words of its source. When two sources disagree, show both. It runs on your computer with a small model, and the web is off until you turn it on.
+    es: Toca una frase y lee las palabras exactas de su fuente. Si dos fuentes se contradicen, muestra las dos. Corre en tu computador con un modelo pequeño, y la web está apagada hasta que la prendas.
+  numbers:
+    - en: Until the first sentence
+      es: Hasta la primera frase
+      before: 31 to 48 s
+      now: 4 to 13 s
+      how: { en: a small model on the same Mac, es: un modelo pequeño en el mismo Mac }
+    - en: Planted problems that it found
+      es: Problemas sembrados que encontró
+      now: 26 of 27
+      how: { en: an exam with a real local model, es: un examen con un modelo local real }
+    - en: Services to start
+      es: Servicios por arrancar
+      before: '4'
+      now: '1'
+      how: { en: counted, es: contados }
+  race: [31, 13]
+  not:
+    en:
+      [
+        'In the exam it showed 1 disputed fact as settled.',
+        'About a quarter of the sentences are marked weak, and many of those are true.'
+      ]
+    es:
+      [
+        'En el examen mostró como seguro 1 dato que estaba en disputa.',
+        'Cerca de un cuarto de las frases quedan marcadas como débiles, y muchas de esas son ciertas.'
+      ]
+
+- id: jupyter-improver
+  name: Jupyter Improver
+  paper: salvia
+  group: data
+  tags: [Python, Jupyter, Data Science, Testing]
+  say:
+    en: Your messy notebook, clean and proven.
+    es: Tu notebook desordenado, limpio y comprobado.
+  alt:
+    en: A notebook in two halves, the messy one on the left and the clean one on the right. It says that one result in the file was not true.
+    es: Un notebook en dos mitades, el desordenado a la izquierda y el limpio a la derecha. Avisa que un resultado del archivo no era cierto.
+  problem:
+    en: Notebooks lie. Cells run in any order, and the number on the screen may come from code that is gone.
+    es: Los notebooks mienten. Las celdas corren en cualquier orden, y el número en pantalla puede venir de código que ya no existe.
+  decision:
+    en: Clean it, then run both versions and compare every result. It says "proven" only after that. It needs no model and no key, and your file is never touched.
+    es: Limpiarlo, correr las dos versiones y comparar cada resultado. Solo entonces dice «comprobado». No necesita modelo ni clave, y tu archivo nunca se toca.
+  numbers:
+    - en: First open on a slow phone
+      es: Primera vez que abre en un celular lento
+      before: 12.7 s
+      now: 1.0 s
+      how: { en: simulated slow phone, es: celular lento simulado }
+    - en: Random notebooks with the same results after cleaning
+      es: Notebooks al azar con los mismos resultados después de limpiar
+      now: '14,400'
+      how: { en: made by a test, es: creados por una prueba }
+  race: [12.7, 1.0]
+  not:
+    en:
+      [
+        The web version cleans but cannot prove. The installed one does both.,
+        Not tried on Windows or Linux yet.
+      ]
+    es:
+      [
+        La versión web limpia pero no comprueba. La instalada hace las dos cosas.,
+        Todavía no se ha probado en Windows ni en Linux.
+      ]
+
+- id: smart-pomodoro
+  name: Smart Pomodoro
+  paper: salvia
+  group: daily
+  tags: [Web App, Offline, Sync]
+  say:
+    en: Your break grows while you work.
+    es: Tu descanso crece mientras trabajas.
+  today:
+    en: The timer with adaptive breaks.
+    es: El temporizador con descansos que se adaptan.
+  alt:
+    en: A large clock at 21:06 on an orange slab. A smaller teal slab under it is the break earned so far, 04:13.
+    es: Un reloj grande en 21:06 sobre una franja naranja. Debajo, una franja verde más corta es el descanso ganado, 04:13.
+  problem:
+    en: A timer that rings at 25 minutes stops you when you are finally concentrated.
+    es: Un temporizador que suena a los 25 minutos te frena justo cuando por fin te concentraste.
+  decision:
+    en: The clock counts up and never stops you. Time is drawn to scale, so one minute has a width, and the break you earn grows under your work.
+    es: El reloj cuenta hacia arriba y nunca te frena. El tiempo se dibuja a escala, así que un minuto tiene un ancho, y el descanso que ganas crece debajo del trabajo.
+  numbers:
+    - en: Alarm when the tab is hidden
+      es: Alarma cuando la pestaña está escondida
+      before: 42 to 50 s late
+      now: under 0.1 s
+      how: { en: measured in Chrome, es: medido en Chrome }
+    - en: First download
+      es: Primera descarga
+      before: 654 KB
+      now: 166 KB
+      how: { en: compressed files, es: archivos comprimidos }
+  race: [42, 0.1]
+  not:
+    en: [The iPhone app cannot schedule its notifications yet.]
+    es: [La app de iPhone todavía no puede programar sus avisos.]
+
+- id: audio-whisperer
+  name: Audio Whisperer
+  paper: teja
+  group: voice
+  tags: [Text to Speech, On-Device Models, Browser]
+  say:
+    en: Drop in a novel. Take home an audiobook.
+    es: Suelta una novela. Llévate un audiolibro.
+  today:
+    en: Open a text and a voice reads it in the browser.
+    es: Abre un texto y una voz lo lee en el navegador.
+  alt:
+    en: Alice in Wonderland open in the player. Under the text, a score shows when Alice, the Rabbit and the narrator speak.
+    es: Alicia en el país de las maravillas en el reproductor. Debajo, una partitura muestra cuándo hablan Alicia, el Conejo y el narrador.
+  problem:
+    en: Most books will never have an audiobook. Paid voices ask you to upload the whole book.
+    es: La mayoría de los libros nunca tendrá audiolibro. Las voces pagas te piden subir el libro completo.
+  decision:
+    en: Everything happens in your browser. The main characters get their own voice. When the app is not sure who speaks, the narrator reads the line, because a wrong voice is worse than a plain one.
+    es: Todo pasa en tu navegador. Los personajes principales tienen su propia voz. Si la app no está segura de quién habla, lee el narrador, porque una voz equivocada es peor que una simple.
+  numbers:
+    - en: Lines given to the right voice
+      es: Líneas con la voz correcta
+      before: 73.0%
+      now: 95.6%
+      how:
+        {
+          en: '71 novels the rules had never seen',
+          es: '71 novelas que las reglas nunca habían visto'
+        }
+    - en: Make a whole novel of 11.86 hours
+      es: Crear una novela completa de 11.86 horas
+      now: 13 min 36 s to 19 min 40 s
+      how:
+        {
+          en: 'Pride and Prejudice, in the browser of a Mac',
+          es: 'Orgullo y prejuicio, en el navegador de un Mac'
+        }
+  not:
+    en:
+      [
+        'To be right more often, it gives a character voice to fewer lines: 19.9% of them, 55.3% before.',
+        'Character voices work in English only. Spanish has one natural voice, on a computer.'
+      ]
+    es:
+      [
+        'Para acertar más, le da voz de personaje a menos líneas: el 19.9%, antes el 55.3%.',
+        'Las voces de personajes solo funcionan en inglés. En español hay una voz natural, en computador.'
+      ]
+
+- id: whisper-pal
+  name: Whisper Pal
+  paper: ocre
+  group: voice
+  tags: [Speech to Text, On-Device Models, Desktop App]
+  say:
+    en: Hold a key, talk, let go. It is typed.
+    es: Mantén una tecla, habla y suelta. Ya está escrito.
+  alt:
+    en: A black capsule with white words that appear while somebody speaks, and an orange cursor.
+    es: Una cápsula negra con palabras blancas que aparecen mientras alguien habla, y un cursor naranja.
+  problem:
+    en: People think faster than they type. Dictation is slow, and it writes names wrong.
+    es: Pensamos más rápido de lo que escribimos. El dictado es lento y escribe mal los nombres.
+  decision:
+    en: The Mac listens while you talk, so the text is ready when you let go. Nothing leaves the computer. It does not listen in a password field.
+    es: El Mac escucha mientras hablas, así que el texto está listo cuando sueltas. Nada sale del computador. No escucha en un campo de contraseña.
+  numbers:
+    - en: Text ready after you let go of the key
+      es: Texto listo después de soltar la tecla
+      now: 0.04 to 0.2 s
+      how:
+        {
+          en: '8 seconds of recorded speech, on a busy Mac',
+          es: '8 segundos de voz grabada, en un Mac ocupado'
+        }
+    - en: Names written right, of 117
+      es: Nombres bien escritos, de 117
+      before: '55'
+      now: '75'
+      how: { en: computer voices, es: voces de computador }
+  not:
+    en:
+      [
+        'It still gets 42 of 117 names wrong.',
+        It fails when a crowd is as loud as you.,
+        It has been tested with computer voices only.
+      ]
+    es:
+      [
+        'Todavía escribe mal 42 de 117 nombres.',
+        Falla cuando hay gente hablando tan fuerte como tú.,
+        Solo se ha probado con voces de computador.
+      ]
+
+- id: study-buddy
+  name: Study Buddy
+  paper: hueso
+  group: daily
+  tags: [Memory Model, Time Series, Education]
+  say:
+    en: Every card is ink. It fades as you forget it.
+    es: Cada tarjeta es tinta. Se borra cuando la olvidas.
+  today:
+    en: Turn your material into cards and study them.
+    es: Convierte tu material en tarjetas y estúdialas.
+  alt:
+    en: 212 cards are fading. Dark lines of ink are cards you know, pale lines are cards you are forgetting.
+    es: 212 tarjetas se están borrando. Las líneas oscuras son tarjetas que sabes, las pálidas son las que estás olvidando.
+  problem:
+    en: You do not notice what you are forgetting until the exam.
+    es: No te das cuenta de lo que estás olvidando hasta el examen.
+  decision:
+    en: Show memory as ink. An open model of memory (FSRS 6) gives the chance that you remember each card today, and that chance is how dark the line is. A teacher sees a name only when the student says yes.
+    es: Mostrar la memoria como tinta. Un modelo abierto de memoria (FSRS 6) da la probabilidad de que recuerdes cada tarjeta hoy, y esa probabilidad es qué tan oscura es la línea. El docente ve un nombre solo si el estudiante acepta.
+  numbers:
+    - en: From rating a card to the next one
+      es: De calificar una tarjeta a la siguiente
+      before: 190 ms
+      now: 17 ms
+      how:
+        {
+          en: 'simulated slow phone, middle of 9',
+          es: 'celular lento simulado, valor del medio de 9'
+        }
+    - en: First open
+      es: Primera vez que abre
+      before: 2.7 s
+      now: 2.2 s
+      how: { en: simulated slow phone, es: celular lento simulado }
+  not:
+    en: ['The first open is still about 2 seconds, and a real sign-in will make it slower.']
+    es:
+      [
+        'La primera vez todavía tarda unos 2 segundos, y con el inicio de sesión real será más lenta.'
+      ]
+
+- id: annolabel
+  name: AnnoLabel
+  paper: ocre
+  group: agents
+  tags: [Computer Vision, Agents, Training Data, Python]
+  say:
+    en: An agent draws the labels. You catch the wrong ones.
+    es: Un agente dibuja las etiquetas. Tú atrapas las malas.
+  today:
+    en: The Python package and its documentation.
+    es: El paquete de Python y su documentación.
+  alt:
+    en: Leaves, berries and stones with numbered outlines, and a warning that every outline is the wrong size.
+    es: Hojas, frutos y piedras con contornos numerados, y un aviso de que todos los contornos tienen el tamaño equivocado.
+  problem:
+    en: A vision agent can label a thousand photos. Finding the ten bad ones is the real work.
+    es: Un agente con visión puede etiquetar mil fotos. El trabajo de verdad es encontrar las diez malas.
+  decision:
+    en: Keep the model out of the tool. The agent draws, AnnoLabel checks and shows the doubtful ones first, and a person fixes them on one page. A finding is a reason to look, never a proof.
+    es: Dejar el modelo fuera de la herramienta. El agente dibuja, AnnoLabel revisa y muestra primero las dudosas, y una persona las corrige en una sola página. Un aviso es una razón para mirar, nunca una prueba.
+  numbers:
+    - en: Label 24 photos
+      es: Etiquetar 24 fotos
+      before: 83.8 s
+      now: 6.6 s
+      how:
+        {
+          en: 'the tool alone, without the time of the agent',
+          es: 'solo la herramienta, sin el tiempo del agente'
+        }
+    - en: Automatic tests
+      es: Pruebas automáticas
+      now: '199'
+      how: { en: counted in the repository, es: contadas en el repositorio }
+  race: [83.8, 6.6]
+  not:
+    en:
+      [
+        'No video, no key points and no outlines with holes.',
+        'A valid outline can still be in the wrong place. A person has to look.'
+      ]
+    es:
+      [
+        'Sin video, sin puntos clave y sin contornos con huecos.',
+        'Un contorno válido puede estar en el lugar equivocado. Alguien tiene que mirar.'
+      ]
+
+- id: open-portfolio
+  name: Open Portfolio
+  paper: ocre
+  group: dev
+  tags: [SvelteKit, YAML, Open Source]
+  say:
+    en: One text file becomes a whole site.
+    es: Un archivo de texto se vuelve un sitio completo.
+  today:
+    en: The free template, with ten color themes.
+    es: La plantilla gratis, con diez temas de color.
+  alt:
+    en: A portfolio that looks like the front page of a newspaper, and a second one with a name in huge letters.
+    es: Un portafolio que parece la primera página de un periódico, y otro con un nombre en letras enormes.
+  problem:
+    en: A nurse or a carpenter has work to show, and no designer.
+    es: Una enfermera o un carpintero tienen trabajo que mostrar, y ningún diseñador.
+  decision:
+    en: Four finished designs, chosen with one line. No settings. A mistake in the file gets an answer in plain words, with the line and the fix.
+    es: Cuatro diseños terminados, que se eligen con una línea. Sin opciones. Un error en el archivo recibe una respuesta clara, con la línea y el arreglo.
+  numbers:
+    - en: First page on a slow phone
+      es: Primera página en un celular lento
+      before: 1.8 s
+      now: 0.3 s
+      how: { en: simulated slow phone, es: celular lento simulado }
+    - en: JavaScript that a visitor downloads
+      es: JavaScript que descarga un visitante
+      before: 63 KB
+      now: 0 KB
+      how: { en: compressed files, es: archivos comprimidos }
+  race: [1.8, 0.3]
+  not:
+    en:
+      [
+        Old portfolios will look very different after the update.,
+        It has not been published from a real GitHub account yet.
+      ]
+    es:
+      [
+        Los portafolios antiguos se verán muy distintos al actualizar.,
+        Todavía no se ha publicado desde una cuenta real de GitHub.
+      ]
+
+- id: flow-atelier
+  name: Flow Atelier
+  paper: noche
+  group: agents
+  tags: [Agents, Workflow Automation, Developer Tools]
+  say:
+    en: Agents run in your order, and wait for your yes.
+    es: Los agentes corren en tu orden y esperan tu sí.
+  today:
+    en: The free command-line tool, open source.
+    es: La herramienta de línea de comandos, gratis y de código abierto.
+  alt:
+    en: 'The website of Flow Atelier: a brass machine that connects tests, agents and an approval.'
+    es: 'El sitio de Flow Atelier: una máquina de bronce que conecta pruebas, agentes y una aprobación.'
+  problem:
+    en: Real work for an agent needs more than one prompt. It needs tests, tools, an order, and a person at the right moment.
+    es: Un trabajo real para un agente necesita más que un mensaje. Necesita pruebas, herramientas, un orden y una persona en el momento justo.
+  decision:
+    en: Write the order down. Every step saves its result, the flow can stop to ask you, and after a failure it goes on from the last good step.
+    es: Dejar el orden por escrito. Cada paso guarda su resultado, el flujo puede parar para preguntarte y, si algo falla, sigue desde el último paso bueno.
+  numbers:
+    - en: Open a long flow on a phone
+      es: Abrir un flujo largo en un celular
+      before: 8.7 s
+      now: 0.24 s
+      how:
+        {
+          en: 'the new workspace, simulated slow phone',
+          es: 'el nuevo espacio de trabajo, celular lento simulado'
+        }
+    - en: First load
+      es: Primera carga
+      before: 2.5 s
+      now: 1.3 s
+      how: { en: simulated slow phone, es: celular lento simulado }
+  race: [8.7, 0.24]
+  not:
+    en: [A flow can run commands on your computer. Read a package before you run it.]
+    es: [Un flujo puede ejecutar comandos en tu computador. Lee un paquete antes de correrlo.]
+
+- id: dictaria
+  name: Dictaria
+  paper: marino
+  group: voice
+  tags: [Speech to Text, On-Device Models, LLMs, Desktop App]
+  say:
+    en: Private meeting notes, made on your computer.
+    es: Notas de reuniones privadas, hechas en tu computador.
+  alt:
+    en: 'The website of Dictaria: a letter in a blue envelope, with meeting notes and three tasks.'
+    es: 'El sitio de Dictaria: una carta en un sobre azul, con notas de una reunión y tres tareas.'
+  problem:
+    en: Good meeting notes usually mean that a company somewhere has your conversation.
+    es: Tener buenas notas de una reunión suele significar que una empresa se queda con tu conversación.
+  decision:
+    en: The sound and the words stay on your device by default. The cloud is better quality that you choose, one meeting at a time.
+    es: El audio y las palabras se quedan en tu equipo, salvo que decidas otra cosa. La nube es una mejor calidad que tú eliges, reunión por reunión.
+  numbers:
+    - en: Go back to the start page
+      es: Volver a la página de inicio
+      before: 1.2 s
+      now: 0.07 s
+      how: { en: simulated slow phone, es: celular lento simulado }
+    - en: Open a public page
+      es: Abrir una página pública
+      before: 2.8 s
+      now: 1.0 s
+      how: { en: simulated slow phone, es: celular lento simulado }
+  race: [2.8, 1.0]
+  not:
+    en: [It is a public beta., 'Windows is a preview, with captions only.']
+    es: [Es una beta pública., 'Windows es una vista previa, solo con subtítulos.']
+
+- id: day-conductor
+  name: Day Conductor
+  paper: hueso
+  group: daily
+  tags: [Web App, Mobile App, Offline, Sync]
+  say:
+    en: Finish a task and a tree grows on your farm.
+    es: Termina una tarea y crece un árbol en tu finca.
+  alt:
+    en: 'The website of Day Conductor: a drawing of a conductor, and a day made of colored blocks.'
+    es: 'El sitio de Day Conductor: el dibujo de una conductora y un día hecho de bloques de color.'
+  problem:
+    en: A list of tasks does not know what matters to you, so the urgent ones eat the day.
+    es: Una lista de tareas no sabe qué te importa, así que lo urgente se come el día.
+  decision:
+    en: Every task belongs to an area of your life, and every area has its time in the week. The farm is painted like Colombia, and its light follows the hour.
+    es: Cada tarea pertenece a un área de tu vida, y cada área tiene su tiempo en la semana. La finca está pintada como Colombia y su luz sigue la hora.
+  numbers:
+    - en: First open
+      es: Primera vez que abre
+      before: 7.9 s
+      now: 2.7 s
+      how:
+        {
+          en: 'simulated slow phone, before the farm pictures were added',
+          es: 'celular lento simulado, antes de agregar los dibujos de la finca'
+        }
+    - en: Buttons on the Tasks page
+      es: Botones en la página de tareas
+      before: '82'
+      now: '46'
+      how: { en: counted by hand, es: contados a mano }
+  race: [7.9, 2.7]
+  not:
+    en: [The phone and Mac apps do not have the farm yet.]
+    es: [Las apps de celular y de Mac todavía no tienen la finca.]
+
+- id: chord-changes
+  name: Chord Changes
+  paper: marino
+  group: voice
+  tags: [Audio Processing, Games, Web App]
+  say:
+    en: Guitar practice that listens to you.
+    es: Una práctica de guitarra que te escucha.
+  alt:
+    en: A guitar neck with the G chord. Each finger is a flower shape in the color of the chord.
+    es: Un diapasón de guitarra con el acorde de sol. Cada dedo es una flor del color del acorde.
+  problem:
+    en: Beginners get stuck between two chords, and nobody is there to say which note was wrong.
+    es: Quien empieza se queda pegado entre dos acordes, y nadie está ahí para decirle qué nota falló.
+  decision:
+    en: The app hears your own guitar or ukulele. Levels come only from your own earlier rounds. The sound is read on your device and never sent.
+    es: La app oye tu propia guitarra o ukelele. Los niveles salen solo de tus rondas anteriores. El sonido se lee en tu equipo y nunca se envía.
+  numbers: []
+  not:
+    en: [A tab made from a recording is a first draft. You correct it.]
+    es: [Una tablatura hecha a partir de una grabación es un borrador. Tú la corriges.]
+
+- id: jetbreak
+  name: JETBREAK
+  type: games
+  paper: noche
+  group: games
+  tags: [Game Development, Multiplayer, Networking]
+  say:
+    en: Fly, fight, and bring 212 people home.
+    es: Vuela, pelea y lleva a 212 personas a casa.
+  alt:
+    en: Two fighters meet in the air over a rusty deck, one with a kick and one with a punch.
+    es: Dos peleadores chocan en el aire sobre una plataforma oxidada, uno con una patada y otro con un puño.
+  problem:
+    en: A fast online game shows every mistake in the network. One late message, and you miss a shot that was good.
+    es: Un juego rápido en línea deja ver cada error de la red. Un mensaje tarde y fallas un tiro que era bueno.
+  decision:
+    en: The server decides what each player can see, and sends nothing else. That also stops cheating. The campaign, The Last Signal, has 16 missions and works offline.
+    es: El servidor decide qué puede ver cada jugador y no envía nada más. Eso también frena las trampas. La campaña, The Last Signal, tiene 16 misiones y funciona sin internet.
+  numbers:
+    - en: Characters with new animations
+      es: Personajes con animaciones nuevas
+      now: '23'
+      how: { en: version 0.40.0, es: versión 0.40.0 }
+    - en: Players in one match
+      es: Jugadores en una partida
+      now: up to 20
+      how: { en: online or against bots, es: en línea o contra bots }
+  not:
+    en:
+      [
+        'It is an early playtest.',
+        'It needs a keyboard and a mouse.',
+        'Windows needs more testing.'
+      ]
+    es:
+      ['Está en pruebas tempranas.', 'Necesita teclado y mouse.', 'En Windows faltan más pruebas.']
+
+- id: sim-aws
+  name: Sim AWS
+  paper: hueso
+  group: dev
+  tags: [AWS, Simulation, Python, Command Line]
+  say:
+    en: You know the price before it starts.
+    es: Sabes el precio antes de empezar.
+  alt:
+    en: A terminal with a long simulation at 60%. A line shows the money spent and the limit of 31 dollars.
+    es: Una terminal con una simulación larga al 60%. Una línea muestra la plata gastada y el límite de 31 dólares.
+  problem:
+    en: A long fluid simulation needs a big rented computer. Forget to turn it off and the bill keeps growing.
+    es: Una simulación de fluidos larga necesita un computador grande alquilado. Si se te olvida apagarlo, la cuenta sigue creciendo.
+  decision:
+    en: One command. It shows the price first, then a live screen, then the results on your laptop, and it ends with "Nothing is left running". The money limit works on the rented machine, so it holds even with your laptop closed.
+    es: Un solo comando. Primero muestra el precio, luego una pantalla en vivo, luego los resultados en tu portátil, y termina con «No quedó nada corriendo». El límite de plata vive en la máquina alquilada, así que funciona aunque cierres el portátil.
+  numbers:
+    - en: Commands to learn
+      es: Comandos por aprender
+      before: '11'
+      now: '4'
+      how: { en: counted, es: contados }
+    - en: Automatic tests
+      es: Pruebas automáticas
+      before: '11'
+      now: '128'
+      how: { en: against a pretend Amazon, es: contra un Amazon simulado }
+  not:
+    en: [The new version has never run on the real Amazon. Every test used a pretend one.]
+    es:
+      [La versión nueva nunca ha corrido en el Amazon real. Todas las pruebas usaron uno simulado.]
+
+- id: mi-novena
+  name: Mi Novena
+  paper: noche
+  group: daily
+  tags: [Web App, Offline, Music]
+  source: https://github.com/LGuillermoAngaritaG/novena-de-aguinaldos
+  open: https://lguillermoangaritag.github.io/novena-de-aguinaldos/
+  say:
+    en: The nativity scene fills up every night.
+    es: El pesebre se llena cada noche.
+  today:
+    en: The Christmas novena, to read with the family.
+    es: La Novena de Aguinaldos, para leer en familia.
+  alt:
+    en: 'A nativity scene in cut paper under a lantern, on the night of December 24.'
+    es: 'Un pesebre de papel recortado bajo un farol, en la noche del 24 de diciembre.'
+  problem:
+    en: In December, Colombian families pray together for nine nights, with one phone that goes from hand to hand. Someone always loses the place.
+    es: En diciembre las familias rezan nueve noches, con un celular que pasa de mano en mano. Siempre hay alguien que pierde por dónde iban.
+  decision:
+    en: One turn on each screen, in letters that grandparents can read, and it says who reads now. After the first visit it works with no signal. Each night leaves a new figure in the scene.
+    es: Un turno por pantalla, en letra que los abuelos pueden leer, y dice quién lee ahora. Después de la primera visita funciona sin señal. Cada noche deja una figura nueva en el pesebre.
+  numbers:
+    - en: First open on a slow phone
+      es: Primera vez que abre en un celular lento
+      before: 1.4 to 1.5 s
+      now: about 0.8 s
+      how: { en: simulated slow phone, es: celular lento simulado }
+    - en: Carols that play without internet
+      es: Villancicos que suenan sin internet
+      now: '4'
+      how:
+        {
+          en: 'each melody checked against two published sources',
+          es: 'cada melodía revisada con dos fuentes publicadas'
+        }
+  race: [1.4, 0.8]
+  not:
+    en: [Not tried yet on a real old phone.]
+    es: [Todavía no se ha probado en un celular viejo real.]
+
+- id: dog-potty-monitor
+  name: Dog potty monitor
+  name_es: Monitor del patio
+  paper: teja
+  group: data
+  tags: [Computer Vision, IoT, Orange Pi, Python]
+  source: https://github.com/LGuillermoAngaritaG/orangepi-dog-potty
+  say:
+    en: A camera asks "Poop?" before the hose opens.
+    es: Una cámara pregunta «¿Popó?» antes de abrir el agua.
+  today:
+    en: The camera service, with its code in public.
+    es: El servicio de la cámara, con el código público.
+  alt:
+    en: A drawn patio floor with a white ring around something new, and the question "Poop?" with two buttons.
+    es: 'El piso de un patio, dibujado, con un aro blanco alrededor de algo nuevo, y la pregunta: ¿Popó?, con dos botones.'
+  problem:
+    en: The hose can clean the patio alone. But a hose that opens over poop costs you the evening.
+    es: La manguera puede lavar el patio sola. Pero si se abre sobre un popó, te dañó la tarde.
+  decision:
+    en: Any doubt means no water. The page never calls the floor clean because a machine thinks so. The photos never leave the small computer at home.
+    es: Si hay duda, no hay agua. La página nunca dice que el piso está limpio solo porque una máquina lo cree. Las fotos nunca salen del computador pequeño de la casa.
+  numbers:
+    - en: Times the hose opened when it should not
+      es: Veces que la manguera se abrió sin deber
+      before: '6'
+      now: '0'
+      how: { en: 39 pretend visits, es: 39 visitas simuladas }
+    - en: False warnings on real saved visits
+      es: Avisos falsos en visitas reales guardadas
+      now: 3 of 53
+      how: { en: photos from the patio, es: fotos del patio }
+  not:
+    en:
+      [
+        'The new version has never been tested on the real hose.',
+        'In 6 real photos with poop, it warned 4 times and was not sure 2 times.'
+      ]
+    es:
+      [
+        'La versión nueva nunca se ha probado con la manguera real.',
+        'En 6 fotos reales con popó, avisó 4 veces y dudó 2 veces.'
+      ]
+
+- id: video-vox
+  name: Video Vox
+  paper: salvia
+  group: voice
+  tags: [Video, Text to Speech, Automation]
+  say:
+    en: A script goes in. A paper film comes out.
+    es: Entra un guion. Sale una película de papel.
+  alt:
+    en: The script of a video beside its picture. Each line is one scene of cut paper.
+    es: El guion de un video al lado de su imagen. Cada línea es una escena de papel recortado.
+  problem:
+    en: One changed sentence in a short video means doing the voice, the timing and the cuts again.
+    es: Cambiar una frase en un video corto obliga a rehacer la voz, los tiempos y los cortes.
+  decision:
+    en: The script is the video. Each word lands on its moment, each cut lands on the music, and when you change a sentence only that part is made again. The voice and the video are made on your own Mac.
+    es: El guion es el video. Cada palabra cae en su momento, cada corte cae con la música y, si cambias una frase, solo se rehace esa parte. La voz y el video se hacen en tu propio Mac.
+  numbers:
+    - en: Make the video again after changing one line
+      es: Rehacer el video después de cambiar una línea
+      before: 103 s
+      now: 26 s
+      how:
+        {
+          en: 'the whole video against one changed line, on a Mac',
+          es: 'el video completo contra una línea cambiada, en un Mac'
+        }
+  race: [103, 26]
+  not:
+    en:
+      ['New drawings still need an outside service (Codex).', It makes vertical short videos only.]
+    es:
+      [
+        'Los dibujos nuevos todavía necesitan un servicio externo (Codex).',
+        Solo hace videos cortos verticales.
+      ]
+
+- id: book-advisor
+  name: book-advisor
+  paper: ocre
+  group: data
+  tags: [Recommendation Systems, Vision Language Models, Web App]
+  say:
+    en: Photograph a shelf. Find your next book on it.
+    es: Tómale una foto al estante. Ahí está tu próximo libro.
+  alt:
+    en: 'The website of book-advisor: a library card that says 91, match, for A Wizard of Earthsea.'
+    es: 'El sitio de book-advisor: una ficha de biblioteca que marca 91 para Un mago de Terramar.'
+  problem:
+    en: In front of a full shelf, most people take the cover they already know.
+    es: Frente a un estante lleno, casi todos escogemos la portada que ya conocemos.
+  decision:
+    en: It reads the spines in the photo and ranks only the books that you can take home now, using what you liked before.
+    es: Lee los lomos en la foto y ordena solo los libros que te puedes llevar ya, según lo que te ha gustado.
+  numbers: []
+
+- id: guille-plugins
+  name: guille-plugins
+  paper: marino
+  group: dev
+  tags: [Agents, Claude Code, Developer Tools]
+  say:
+    en: The tools I give to my own AI agents.
+    es: Las herramientas que les doy a mis agentes de IA.
+  problem:
+    en: An AI agent repeats the same mistakes until somebody writes down how the work is done.
+    es: Un agente de IA repite los mismos errores hasta que alguien escribe cómo se hace el trabajo.
+  decision:
+    en: 'Small plugins for Claude Code, one for each job: Python projects, diagrams, plain English, style checks and video. Anybody can install them.'
+    es: 'Plugins pequeños para Claude Code, uno por oficio: proyectos de Python, diagramas, inglés sencillo, revisión de estilo y video. Cualquiera los puede instalar.'
+  numbers: []
+
+- id: scraping-pipeline
+  name: Scraping Pipeline
+  paper: hueso
+  group: data
+  tags: [Web Scraping, Data Engineering, Browser Automation]
+  say:
+    en: The machine under La Cuadra.
+    es: La máquina que hay debajo de La Cuadra.
+  problem:
+    en: Every property site is built in its own way, and each one changes without telling you.
+    es: Cada sitio de inmuebles está hecho a su manera, y cambia sin avisar.
+  decision:
+    en: A new site is one entry in a settings file, not new code. It is an academic project. La Cuadra is the app that grew from it.
+    es: Un sitio nuevo es una entrada en un archivo, no código nuevo. Es un proyecto académico. La Cuadra es la app que creció de ahí.
+  numbers: []
+
+- id: scraping-properties
+  name: Property Scraping Demo
+  paper: teja
+  group: data
+  tags: [Web Scraping, Python]
+  say:
+    en: The first small try.
+    es: El primer intento, pequeño.
+  problem:
+    en: Can one short program read a page of homes for sale and leave a clean table?
+    es: ¿Puede un programa corto leer una página de casas en venta y dejar una tabla limpia?
+  decision:
+    en: Keep it small and public, as the first step of a longer road. The Scraping Pipeline and La Cuadra came after it.
+    es: Dejarlo pequeño y público, como el primer paso de un camino más largo. Después vinieron el Scraping Pipeline y La Cuadra.
+  numbers: []
