@@ -99,8 +99,8 @@
     en: An AI agent can improve a thesis or ruin it. With long documents, nobody sees what it changed.
     es: Un agente de IA puede mejorar una tesis o dañarla. En un documento largo, nadie alcanza a ver qué cambió.
   decision:
-    en: The agent works like an editor with a red pencil, on the page itself. Nothing changes until you say yes, and you can take a yes back. You bring the agent you already pay for.
-    es: El agente trabaja como un editor con lápiz rojo, sobre la misma página. Nada cambia hasta que digas que sí, y puedes devolverte. Usas el agente que ya pagas.
+    en: The agent works like an editor with a red pencil, on the page itself. Every red mark says why, and you decide similar ones with one press. After three refusals of the same kind, it offers to give the agent that rule. You bring the agent you already pay for.
+    es: El agente trabaja como un editor con lápiz rojo, sobre la misma página. Cada marca roja dice por qué, y decides las parecidas de una sola vez. Si rechazas tres del mismo tipo, te ofrece darle esa regla al agente. Usas el agente que ya pagas.
   numbers:
     - en: Press one key in a document of 200 pages
       es: Oprimir una tecla en un documento de 200 páginas
@@ -108,8 +108,8 @@
       now: 5 ms
       how:
         {
-          en: 'the page alone, on a busy Mac, middle value. In the real app a key shows in 3 ms, 16 ms at worst',
-          es: 'solo la página, en un Mac ocupado, valor del medio. En la app real una tecla aparece en 3 ms, 16 ms en el peor caso'
+          en: 'the page alone, on a busy Mac, middle value. In the real app a key shows in 3 to 7 ms, 37 ms at worst',
+          es: 'solo la página, en un Mac ocupado, valor del medio. En la app real una tecla aparece en 3 a 7 ms, 37 ms en el peor caso'
         }
     - en: Memory of the preview
       es: Memoria de la vista previa
@@ -124,12 +124,14 @@
   not:
     en:
       [
+        The reasons and the rules were tried only with a pretend agent.,
         Mac first. Linux and Windows are experimental.,
         One open file at a time.,
         Agents may send the text to their provider.
       ]
     es:
       [
+        Las razones y las reglas solo se han probado con un agente simulado.,
         Primero en Mac. Linux y Windows son experimentales.,
         Un solo archivo abierto a la vez.,
         Los agentes pueden enviar el texto a su proveedor.
@@ -458,14 +460,29 @@
       before: 42 to 50 s late
       now: under 0.1 s
       how: { en: measured in Chrome, es: medido en Chrome }
+    - en: First open on a slow phone
+      es: Primera vez que abre en un celular lento
+      before: 1.31 s
+      now: 0.95 s
+      how: { en: simulated slow phone, es: celular lento simulado }
     - en: First download
       es: Primera descarga
       before: 654 KB
       now: 166 KB
       how: { en: compressed files, es: archivos comprimidos }
   not:
-    en: [The iPhone app cannot schedule its notifications yet.]
-    es: [La app de iPhone todavía no puede programar sus avisos.]
+    en:
+      [
+        The iPhone app cannot schedule its notifications yet.,
+        'When several devices change the same list, 0 to 2% of the removed items come back.',
+        '"Start focus" is a little slower than before: 27 ms, it was 18.'
+      ]
+    es:
+      [
+        La app de iPhone todavía no puede programar sus avisos.,
+        'Cuando varios equipos cambian la misma lista, vuelve entre el 0 y el 2% de lo que se había quitado.',
+        '«Empezar» es un poco más lento que antes: 27 ms, eran 18.'
+      ]
 
 - id: audio-whisperer
   name: Audio Whisperer
@@ -489,18 +506,18 @@
     en: Everything happens in your browser. The main characters get their own voice. When the app is not sure who speaks, the narrator reads the line, because a wrong voice is worse than a plain one.
     es: Todo pasa en tu navegador. Los personajes principales tienen su propia voz. Si la app no está segura de quién habla, lee el narrador, porque una voz equivocada es peor que una simple.
   numbers:
-    - en: Lines given to the right voice
-      es: Líneas con la voz correcta
-      before: 73.0%
-      now: 95.6%
+    - en: When a character voice reads, it is the right one
+      es: Cuando lee la voz de un personaje, es la correcta
+      before: 73%
+      now: 94 to 96%
       how:
         {
-          en: '71 novels the rules had never seen',
-          es: '71 novelas que las reglas nunca habían visto'
+          en: 'two public sets, of 71 and 28 novels, where people had marked who speaks',
+          es: 'dos colecciones públicas, de 71 y 28 novelas, donde alguien marcó quién habla'
         }
     - en: Make a whole novel of 11.86 hours
       es: Crear una novela completa de 11.86 horas
-      now: 13 min 36 s to 19 min 40 s
+      now: 13 to 20 min
       how:
         {
           en: 'Pride and Prejudice, in the browser of a Mac',
@@ -509,12 +526,12 @@
   not:
     en:
       [
-        'To be right more often, it gives a character voice to fewer lines: 19.9% of them, 55.3% before.',
+        'Only 26 to 42% of the spoken lines get a character voice. The narrator reads the rest. It is 45% after you answer "who says this?" ten times.',
         'Character voices work in English only. Spanish has one natural voice, on a computer.'
       ]
     es:
       [
-        'Para acertar más, le da voz de personaje a menos líneas: el 19.9%, antes el 55.3%.',
+        'Solo entre el 26 y el 42% de los diálogos tiene voz de personaje. El resto lo lee el narrador. Es el 45% si respondes diez veces «¿quién dice esto?».',
         'Las voces de personajes solo funcionan en inglés. En español hay una voz natural, en computador.'
       ]
 
