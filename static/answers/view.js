@@ -29,7 +29,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 [hidden] { display: none !important; }
 
-.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; } .top > label { flex: 1 1 8rem; }
 label, .jobtitle { font-weight: 650; }
 .field { display: flex; align-items: center; border-bottom: 3px solid var(--text); }
 .field:has(input:focus) { border-color: var(--link); box-shadow: 0 3px var(--link); }
