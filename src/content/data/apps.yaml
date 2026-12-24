@@ -74,9 +74,9 @@
       ]
     es:
       [
-        'Un cálculo todavía falla en promedio por 33%, con 3,249 anuncios posteriores. Por eso muestra un rango y los vecinos, no un solo número.',
+        'El cálculo todavía se equivoca un 33% en promedio, con 3,249 anuncios posteriores. Por eso muestra un rango y los vecinos, no un solo número.',
         'Las casas muy baratas: solo el 64% queda dentro del rango.',
-        'La versión nueva todavía no ha corrido contra los sitios reales.',
+        'La versión nueva todavía no ha corrido con los sitios reales.',
         'No da precio para oficinas, locales ni bodegas.'
       ]
 
@@ -132,7 +132,7 @@
     es:
       [
         Las razones y las reglas solo se han probado con un agente simulado.,
-        Primero en Mac. Linux y Windows son experimentales.,
+        Pensada primero para Mac. Linux y Windows son experimentales.,
         Un solo archivo abierto a la vez.,
         Los agentes pueden enviar el texto a su proveedor.
       ]
@@ -311,7 +311,7 @@
     es: Si pruebas suficientes reglas con precios pasados, alguna parecerá brillante por casualidad.
   decision:
     en: A backtest that argues back. One line makes a report that questions its own result. The best verdict it can give is "Holds up so far." Ask it what would have to be true, and it says how many more years you need, or how much less cost.
-    es: Un backtest que te lleva la contraria. Una línea crea un informe que duda de su propio resultado. Lo mejor que puede decir es «Por ahora se sostiene». Pregúntale qué tendría que ser cierto y te dice cuántos años más necesitas, o cuánto menos costo.
+    es: Un backtest que te lleva la contraria. Una línea crea un informe que duda de su propio resultado. Lo mejor que puede decir es «Por ahora se sostiene». Pregúntale qué tendría que ser cierto y te dice cuántos años más necesitas, o cuánto tendrían que bajar los costos.
   numbers:
     - en: Try 1,000 versions of a rule
       es: Probar 1,000 versiones de una regla
@@ -368,7 +368,7 @@
     es: Un informe escrito por IA suena seguro de todo. No se ve qué frase tiene prueba y cuál no.
   decision:
     en: Press a sentence and read the exact words of its source. When two sources disagree, show both. Press "Try to prove this wrong" and the sentence holds, is disputed or falls. It runs on your computer with a small model, and the web is off until you turn it on.
-    es: Toca una frase y lee las palabras exactas de su fuente. Si dos fuentes se contradicen, muestra las dos. Oprime «Trata de refutarla» y la frase aguanta, queda en disputa o se cae. Corre en tu computador con un modelo pequeño, y la web está apagada hasta que la prendas.
+    es: Toca una frase y lee las palabras exactas de su fuente. Si dos fuentes se contradicen, la app te muestra las dos. Oprime «Trata de refutarla» y la frase aguanta, queda en disputa o se cae. Corre en tu computador con un modelo pequeño, y la web está apagada hasta que la prendas.
   numbers:
     - en: Until the first sentence
       es: Hasta la primera frase
@@ -402,7 +402,7 @@
     es:
       [
         'En el examen mostró como seguro 1 dato que estaba en disputa.',
-        'Cerca de un cuarto de las frases quedan marcadas como débiles, y muchas de esas son ciertas.'
+        'Cerca de la cuarta parte de las frases quedan marcadas como débiles, y muchas de esas son ciertas.'
       ]
 
 - id: jupyter-improver
@@ -608,7 +608,7 @@
   tags: [Memory Model, Time Series, Education]
   say:
     en: Every card is ink. It fades as you forget it.
-    es: Cada tarjeta es tinta. Se borra cuando la olvidas.
+    es: Cada tarjeta es tinta. Se borra a medida que la olvidas.
   today:
     en: Turn your material into cards and study them.
     es: Convierte tu material en tarjetas y estúdialas.
@@ -878,7 +878,7 @@
     es: Un diapasón de guitarra con el acorde de sol. Cada dedo es una flor del color del acorde.
   problem:
     en: Beginners get stuck between two chords, and nobody is there to say which note was wrong.
-    es: Quien empieza se queda pegado entre dos acordes, y nadie está ahí para decirle qué nota falló.
+    es: Quien empieza se queda pegado entre dos acordes, y no hay nadie que le diga qué nota falló.
   decision:
     en: The app hears your own guitar or ukulele. Levels come only from your own earlier rounds. The sound is read on your device and never sent.
     es: La app oye tu propia guitarra o ukelele. Los niveles salen solo de tus rondas anteriores. El sonido se lee en tu equipo y nunca se envía.
@@ -974,13 +974,13 @@
     es: El pesebre se llena cada noche.
   today:
     en: The Christmas novena, to read with the family.
-    es: La Novena de Aguinaldos, para leer en familia.
+    es: La Novena de Aguinaldos, para rezar en familia.
   alt:
     en: 'A nativity scene in cut paper under a lantern, on the night of December 24.'
     es: 'Un pesebre de papel recortado bajo un farol, en la noche del 24 de diciembre.'
   problem:
     en: In December, Colombian families pray together for nine nights, with one phone that goes from hand to hand. Someone always loses the place.
-    es: En diciembre las familias rezan nueve noches, con un celular que pasa de mano en mano. Siempre hay alguien que pierde por dónde iban.
+    es: En diciembre las familias rezan nueve noches, con un celular que pasa de mano en mano. Siempre hay alguien que no sabe por dónde iban.
   decision:
     en: One turn on each screen, in letters that grandparents can read, and it says who reads now. After the first visit it works with no signal. Each night leaves a new figure in the scene.
     es: Un turno por pantalla, en letra que los abuelos pueden leer, y dice quién lee ahora. Después de la primera visita funciona sin señal. Cada noche deja una figura nueva en el pesebre.
