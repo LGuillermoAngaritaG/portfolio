@@ -1,29 +1,14 @@
 <script lang="ts">
-	import { bars, measure, numbers, type App, type Lang } from './site';
-	import { TEXT } from './text';
+	import { measure, numbers, type App, type Lang } from './site';
 
-	let { app, lang, max = 9 }: { app: App; lang: Lang; max?: number } = $props();
-	const t = $derived(TEXT[lang]);
+	let { app, lang }: { app: App; lang: Lang } = $props();
 </script>
 
 <ul class="numbers">
-	{#each app.numbers.slice(0, max) as line (line.en)}
-		{@const size = bars(line)}
+	{#each app.numbers as line (line.en)}
 		<li>
 			<p class="what">{numbers(line[lang], lang)}</p>
-			<p class="figure">
-				{#if line.before}
-					<span class="was"><span class="unseen">{t.old}: </span>{measure(line.before, lang)}</span>
-					<span class="arrow" aria-hidden="true">→</span>
-				{/if}
-				<b><span class="unseen">{t.new}: </span>{measure(line.now, lang)}</b>
-			</p>
-			{#if size}
-				<div class="bars" aria-hidden="true">
-					<i style="width: {(size[0] * 100).toFixed(1)}%"></i>
-					<i class="now" style="width: {(size[1] * 100).toFixed(1)}%"></i>
-				</div>
-			{/if}
+			<p class="figure"><b>{measure(line.now, lang)}</b></p>
 			<p class="small">{numbers(line.how[lang], lang)}</p>
 		</li>
 	{/each}

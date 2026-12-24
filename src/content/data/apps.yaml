@@ -1,9 +1,7 @@
 # The story of each app, in English and Spanish. One place for the home page, the project pages and the answers.
 #
 # say       the sentence on the sheet: what the app does
-# today     what people can open today, while the new version waits (see online.yaml)
-# numbers   only measured ones: what, before, now, how. Write "." for decimals and "," for thousands; Spanish turns them around.
-# race      [before, now] in seconds, the slower end of a range, for "Feel the wait"
+# numbers   only measured ones: what, now, how. Write "." for decimals and "," for thousands; Spanish turns them around.
 # strong    a larger row in the list
 # part_of   the app that this one became a part of: it leaves the list and keeps its page
 # open      an address, only for apps that are not in canonical-projects.json. "source" is the public code.
@@ -19,9 +17,6 @@
   say:
     en: Is this rent fair? Your home is the red building.
     es: ¿Es justo este arriendo? Tu casa es el edificio rojo.
-  today:
-    en: The collection and pricing pipeline, with its code in public.
-    es: El sistema que recoge anuncios y calcula precios, con el código público.
   alt:
     en: A street of grey buildings, one for each real listing. The red one is 890,000 pesos a month over the fair range.
     es: Una calle de edificios grises, uno por cada anuncio real. El rojo está $890,000 al mes por encima de lo justo.
@@ -34,13 +29,8 @@
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
-      before: 15.3 s
       now: 0.76 s
-      how:
-        {
-          en: 'simulated slow phone, old app and new app in turns, 5 times',
-          es: 'celular lento simulado, app vieja y nueva por turnos, 5 veces'
-        }
+      how: { en: 'simulated slow phone, 5 times', es: 'celular lento simulado, 5 veces' }
     - en: Homes whose real rent was inside the range
       es: Casas con el arriendo real dentro del rango
       now: 79%
@@ -51,32 +41,25 @@
         }
     - en: Cheap homes wrongly called "below fair"
       es: Casas baratas marcadas por error como «por debajo de lo justo»
-      before: 79%
       now: 23%
       how:
         {
           en: checked on listings the model had not seen,
           es: comprobado con anuncios que el modelo no había visto
         }
-    - en: Pages opened for each run on Fincaraiz
-      es: Páginas abiertas en cada corrida en Fincaraiz
-      before: '100'
-      now: '13'
-      how: { en: a replay of a saved run, es: repetición de una corrida guardada }
-  race: [15.3, 0.76]
   not:
     en:
       [
         'An estimate still misses by 33% on average, on 3,249 later listings. That is why it shows a range and the neighbors, not one number.',
         'Very cheap homes: only 64% of them fall inside the range.',
-        'The new version has not run against the real sites yet.',
+        'It has not run against the real sites yet.',
         'It gives no price for offices, shops or warehouses.'
       ]
     es:
       [
         'El cálculo todavía se equivoca un 33% en promedio, con 3,249 anuncios posteriores. Por eso muestra un rango y los vecinos, no un solo número.',
         'Las casas muy baratas: solo el 64% queda dentro del rango.',
-        'La versión nueva todavía no ha corrido con los sitios reales.',
+        'Todavía no ha corrido con los sitios reales.',
         'No da precio para oficinas, locales ni bodegas.'
       ]
 
@@ -89,9 +72,6 @@
   say:
     en: Your agent edits in red. You decide.
     es: Tu agente corrige en rojo. Tú decides.
-  today:
-    en: The desktop app, with a chat, inline edits and a review of each change.
-    es: La app de escritorio, con chat, ediciones en el texto y revisión de cada cambio.
   alt:
     en: A page of text where the words an agent took out are crossed out in red and the new words are underlined.
     es: Una página de texto. Las palabras que quitó el agente están tachadas en rojo y las nuevas están subrayadas.
@@ -104,7 +84,6 @@
   numbers:
     - en: Press one key in a document of 200 pages
       es: Oprimir una tecla en un documento de 200 páginas
-      before: 196 ms
       now: 5 ms
       how:
         {
@@ -113,14 +92,8 @@
         }
     - en: Memory of the preview
       es: Memoria de la vista previa
-      before: 3,600 MB
       now: 140 to 280 MB
       how: { en: on a Mac, es: en un Mac }
-    - en: Buttons on the screen while you write
-      es: Botones en pantalla mientras escribes
-      before: '40'
-      now: '9'
-      how: { en: counted by hand, es: contados a mano }
   not:
     en:
       [
@@ -145,9 +118,6 @@
   say:
     en: Press stop. The cut is already there.
     es: Paras de grabar y el corte ya está hecho.
-  today:
-    en: A recorder and a manual editor in the browser.
-    es: Un grabador y un editor manual en el navegador.
   alt:
     en: A video editor made of words. A take of 57 seconds is now 41, and the cut words are crossed out.
     es: Un editor de video hecho de palabras. Una toma de 57 segundos quedó en 41 y las palabras cortadas están tachadas.
@@ -160,20 +130,12 @@
   numbers:
     - en: Save a take of 57 seconds
       es: Guardar una toma de 57 segundos
-      before: 16.0 s
       now: 0.6 to 1.0 s
       how: { en: 'in Chrome on a Mac', es: 'en Chrome en un Mac' }
     - en: Remove 80% of the mistakes in 24 talks
       es: Quitar el 80% de los errores en 24 charlas
-      before: 15.9 min
       now: 8.9 min
       how: { en: 'calculated, not timed with a person', es: 'calculado, no medido con una persona' }
-    - en: Buttons on the front page
-      es: Botones en la página de inicio
-      before: '13'
-      now: '6'
-      how: { en: counted by hand, es: contados a mano }
-  race: [16.0, 1.0]
   not:
     en:
       [
@@ -194,9 +156,6 @@
   say:
     en: When the water is level, nobody owes anybody.
     es: Cuando el agua está a nivel, nadie le debe a nadie.
-  today:
-    en: Bills shared by income, in three tabs.
-    es: Gastos divididos según los ingresos, en tres pestañas.
   alt:
     en: Two water tanks, one wide and one narrow. The water of one is over the line and the other is under it.
     es: Dos tanques de agua, uno ancho y uno angosto. El agua de uno pasa la línea y la del otro no llega.
@@ -209,7 +168,6 @@
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
-      before: 2.2 s
       now: 0.5 s
       how: { en: simulated slow phone, es: celular lento simulado }
     - en: Lines of a bank or chat text read right
@@ -222,15 +180,12 @@
         }
     - en: Sign in on a new device and see your debt
       es: Entrar en un equipo nuevo y ver tu deuda
-      before: 2.2 s
       now: 1.5 s
       how: { en: simulated slow phone, es: celular lento simulado }
     - en: Automatic tests
       es: Pruebas automáticas
-      before: '90'
       now: '201'
       how: { en: counted in the repository, es: contadas en el repositorio }
-  race: [2.2, 0.5]
   not:
     en:
       [
@@ -249,9 +204,6 @@
   say:
     en: Write what you ate. Your day becomes a picture.
     es: Escribe qué comiste. Tu día se vuelve un dibujo.
-  today:
-    en: Photograph a food label and compare two products.
-    es: Toma una foto de la etiqueta y compara dos productos.
   alt:
     en: 'A day of food drawn as blocks of color: arepa, eggs, a large bandeja paisa, lemonade, yogurt.'
     es: 'Un día de comida en bloques de color: arepa, huevos, una bandeja paisa grande, limonada, yogur.'
@@ -264,7 +216,6 @@
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
-      before: 4.1 s
       now: 1.6 s
       how: { en: simulated slow phone, es: celular lento simulado }
     - en: Numbers of a food label, read without internet
@@ -275,19 +226,18 @@
           en: '100 new drawn labels, 1.5 s each on a Mac at normal speed. None of the 709 was wrong; the other 191 were left open or asked',
           es: '100 etiquetas nuevas dibujadas, 1.5 s cada una en un Mac a velocidad normal. Ninguno de los 709 estaba mal; los otros 191 quedaron abiertos o como pregunta'
         }
-  race: [4.1, 1.6]
   not:
     en:
       [
         'Only 8 of 58 photos of real packages gave enough sure numbers. The AI on the server reads the rest.',
         The numbers of a meal are estimates.,
-        The new version has not been tried with the real AI service yet.
+        It has not been tried with the real AI service yet.
       ]
     es:
       [
         'Solo 8 de 58 fotos de empaques reales dieron suficientes números seguros. El resto lo lee la IA del servidor.',
         Los números de una comida son estimados.,
-        La versión nueva todavía no se ha probado con el servicio de IA real.
+        Todavía no se ha probado con el servicio de IA real.
       ]
 
 - id: simple-backtest
@@ -300,9 +250,6 @@
   say:
     en: It tells you when your profit is probably luck.
     es: Te dice cuándo tu ganancia es probablemente suerte.
-  today:
-    en: The Python library, version 0.3, on PyPI.
-    es: La librería de Python, versión 0.3, en PyPI.
   alt:
     en: A report about a trading rule. At the top, underlined with a red pen, it says "Not proven."
     es: 'Un informe sobre una regla de inversión. Arriba, subrayado con lapicero rojo, dice: no probado.'
@@ -315,7 +262,6 @@
   numbers:
     - en: Try 1,000 versions of a rule
       es: Probar 1,000 versiones de una regla
-      before: 6.5 s
       now: 0.52 s
       how:
         {
@@ -357,9 +303,6 @@
   say:
     en: Every sentence shows what holds it up.
     es: Cada frase muestra qué la sostiene.
-  today:
-    en: The first prototype, with its code in public.
-    es: El primer prototipo, con el código público.
   alt:
     en: A report standing on the ground like a pier, with one post for each source. One sentence is crossed out, because more sources speak against it than for it.
     es: Un informe parado sobre el suelo como un muelle, con un poste por cada fuente. Una frase está tachada, porque hay más fuentes en contra que a favor.
@@ -372,7 +315,6 @@
   numbers:
     - en: Until the first sentence
       es: Hasta la primera frase
-      before: 31 to 48 s
       now: 4 to 13 s
       how: { en: a small model on the same Mac, es: un modelo pequeño en el mismo Mac }
     - en: Planted problems that it found
@@ -381,7 +323,6 @@
       how: { en: an exam with a real local model, es: un examen con un modelo local real }
     - en: Of 25 known mistakes, how many looked proven
       es: De 25 errores conocidos, cuántos parecían probados
-      before: '10'
       now: '0'
       how:
         {
@@ -390,7 +331,6 @@
         }
     - en: Services to start
       es: Servicios por arrancar
-      before: '4'
       now: '1'
       how: { en: counted, es: contados }
   not:
@@ -425,7 +365,6 @@
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
-      before: 12.7 s
       now: 1.0 s
       how:
         {
@@ -434,7 +373,6 @@
         }
     - en: First proof that the results are the same
       es: Primera prueba de que los resultados son iguales
-      before: 60 s
       now: 3.7 s
       how: { en: the installed version, es: la versión instalada }
     - en: Realistic notebooks tested
@@ -445,7 +383,6 @@
           en: 'a separate check found no changed result behind a "Proven" sign',
           es: 'una revisión aparte no encontró ningún resultado cambiado detrás de un aviso de «Comprobado»'
         }
-  race: [12.7, 1.0]
   not:
     en:
       [
@@ -466,9 +403,6 @@
   say:
     en: Your break grows while you work.
     es: Tu descanso crece mientras trabajas.
-  today:
-    en: The timer with adaptive breaks.
-    es: El temporizador con descansos que se adaptan.
   alt:
     en: A large clock at 21:06 on an orange slab. A smaller teal slab under it is the break earned so far, 04:13.
     es: Un reloj grande en 21:06 sobre una franja naranja. Debajo, una franja verde más corta es el descanso ganado, 04:13.
@@ -481,21 +415,18 @@
   numbers:
     - en: Alarm when the tab is hidden
       es: Alarma cuando la pestaña está escondida
-      before: 42 to 50 s late
-      now: under 0.1 s
+      now: under 0.1 s late
       how: { en: measured in Chrome, es: medido en Chrome }
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
-      before: 996 ms
       now: 906 ms
       how:
         {
-          en: 'simulated slow phone. The second open is more than twice as fast: 312 to 140 ms',
-          es: 'celular lento simulado. La segunda vez abre más del doble de rápido: de 312 a 140 ms'
+          en: 'simulated slow phone. The second open takes 140 ms',
+          es: 'celular lento simulado. La segunda vez abre en 140 ms'
         }
     - en: First download
       es: Primera descarga
-      before: 624 KB
       now: 96 KB
       how: { en: compressed files, es: archivos comprimidos }
   not:
@@ -503,14 +434,12 @@
       [
         The iPhone app cannot schedule its notifications yet.,
         'When several devices change the same list, 0 to 2% of the removed items come back.',
-        '"Start focus" is a little slower than before on a slow processor: 11 ms, it was 8.',
         'In random tests, 1 of 50,000 stories lost a task: three tabs open and an Undo at the same moment.'
       ]
     es:
       [
         La app de iPhone todavía no puede programar sus avisos.,
         'Cuando varios equipos cambian la misma lista, vuelve entre el 0 y el 2% de lo que se había quitado.',
-        '«Empezar» es un poco más lento que antes en un procesador lento: 11 ms, eran 8.',
         'En pruebas al azar, 1 de 50,000 historias perdió una tarea: tres pestañas abiertas y un «Deshacer» en el mismo momento.'
       ]
 
@@ -523,9 +452,6 @@
   say:
     en: Drop in a novel. Take home an audiobook.
     es: Suelta una novela. Llévate un audiolibro.
-  today:
-    en: Open a text and a voice reads it in the browser.
-    es: Abre un texto y una voz lo lee en el navegador.
   alt:
     en: Alice in Wonderland open in the player. Under the text, a score shows when Alice, the Rabbit and the narrator speak.
     es: Alicia en el país de las maravillas en el reproductor. Debajo, una partitura muestra cuándo hablan Alicia, el Conejo y el narrador.
@@ -538,7 +464,6 @@
   numbers:
     - en: When a character voice reads, it is the right one
       es: Cuando lee la voz de un personaje, es la correcta
-      before: 73%
       now: 94 to 96%
       how:
         {
@@ -589,12 +514,10 @@
       how: { en: '12 real pastes, on a Mac', es: '12 textos pegados de verdad, en un Mac' }
     - en: First open of its website on a slow phone
       es: Primera vez que abre su sitio en un celular lento
-      before: 1.2 s
       now: 0.49 s
       how: { en: simulated slow phone, es: celular lento simulado }
     - en: Names written right, of 117
       es: Nombres bien escritos, de 117
-      before: '55'
       now: '75'
       how: { en: computer voices, es: voces de computador }
   not:
@@ -619,9 +542,6 @@
   say:
     en: Every card is ink. It fades as you forget it.
     es: Cada tarjeta es tinta. Se borra a medida que la olvidas.
-  today:
-    en: Turn your material into cards and study them.
-    es: Convierte tu material en tarjetas y estúdialas.
   alt:
     en: 212 cards are fading. Dark lines of ink are cards you know, pale lines are cards you are forgetting.
     es: 212 tarjetas se están borrando. Las líneas oscuras son tarjetas que sabes, las pálidas son las que estás olvidando.
@@ -634,7 +554,6 @@
   numbers:
     - en: From rating a card to the next one
       es: De calificar una tarjeta a la siguiente
-      before: 210 ms
       now: 28 ms
       how:
         {
@@ -643,7 +562,6 @@
         }
     - en: First open, until you see how many cards are fading
       es: Primera vez que abre, hasta ver cuántas tarjetas se borran
-      before: 2.1 s
       now: 0.6 s
       how: { en: simulated slow phone, es: celular lento simulado }
   not:
@@ -664,9 +582,6 @@
   say:
     en: An agent draws the labels. You catch the wrong ones.
     es: Un agente dibuja las etiquetas. Tú atrapas las malas.
-  today:
-    en: The Python package and its documentation.
-    es: El paquete de Python y su documentación.
   alt:
     en: Leaves, berries and stones with numbered outlines, and a warning that every outline is the wrong size.
     es: Hojas, frutos y piedras con contornos numerados, y un aviso de que todos los contornos tienen el tamaño equivocado.
@@ -687,7 +602,6 @@
         }
     - en: The commands for 24 photos
       es: Los comandos para 24 fotos
-      before: 52 s
       now: 4.3 s
       how:
         {
@@ -720,9 +634,6 @@
   say:
     en: One text file becomes a whole site.
     es: Un archivo de texto se vuelve un sitio completo.
-  today:
-    en: The free template, with ten color themes.
-    es: La plantilla gratis, con diez temas de color.
   alt:
     en: A form with a name, a job and a place to drop a CV. Under it, the same person in four finished designs.
     es: Un formulario con un nombre, un oficio y un lugar para soltar la hoja de vida. Debajo, la misma persona en cuatro diseños terminados.
@@ -735,7 +646,6 @@
   numbers:
     - en: First page on a slow phone
       es: Primera página en un celular lento
-      before: 1.8 s
       now: 0.3 s
       how: { en: simulated slow phone, es: celular lento simulado }
     - en: Fields of a CV read right
@@ -748,20 +658,17 @@
         }
     - en: JavaScript that a visitor downloads
       es: JavaScript que descarga un visitante
-      before: 63 KB
       now: 0 KB
       how: { en: compressed files, es: archivos comprimidos }
   not:
     en:
       [
         'With 8 very different CVs, 231 of 296 fields were right at the first try. It asks about the others.',
-        Old portfolios will look very different after the update.,
         It has not been published from a real GitHub account yet.
       ]
     es:
       [
         'Con 8 hojas de vida muy distintas, 231 de 296 datos salieron bien a la primera. Por los demás, pregunta.',
-        Los portafolios antiguos se verán muy distintos al actualizar.,
         Todavía no se ha publicado desde una cuenta real de GitHub.
       ]
 
@@ -775,9 +682,6 @@
   say:
     en: Agents run in your order, and wait for your yes.
     es: Los agentes corren en tu orden y esperan tu sí.
-  today:
-    en: The free command-line tool, open source.
-    es: La herramienta de línea de comandos, gratis y de código abierto.
   alt:
     en: 'The website of Flow Atelier: a brass machine that connects tests, agents and an approval.'
     es: 'El sitio de Flow Atelier: una máquina de bronce que conecta pruebas, agentes y una aprobación.'
@@ -790,16 +694,10 @@
   numbers:
     - en: Open a long flow on a phone
       es: Abrir un flujo largo en un celular
-      before: 8.7 s
       now: 0.24 s
-      how:
-        {
-          en: 'the new workspace, simulated slow phone',
-          es: 'el nuevo espacio de trabajo, celular lento simulado'
-        }
+      how: { en: 'simulated slow phone', es: 'celular lento simulado' }
     - en: First load
       es: Primera carga
-      before: 2.5 s
       now: 1.3 s
       how: { en: simulated slow phone, es: celular lento simulado }
   not:
@@ -826,12 +724,10 @@
   numbers:
     - en: Go back to the start page
       es: Volver a la página de inicio
-      before: 1.2 s
       now: 0.07 s
       how: { en: simulated slow phone, es: celular lento simulado }
     - en: Open a public page
       es: Abrir una página pública
-      before: 2.8 s
       now: 1.0 s
       how: { en: simulated slow phone, es: celular lento simulado }
   not:
@@ -859,18 +755,12 @@
   numbers:
     - en: First open
       es: Primera vez que abre
-      before: 7.9 s
       now: 2.7 s
       how:
         {
           en: 'simulated slow phone, before the farm pictures were added',
           es: 'celular lento simulado, antes de agregar los dibujos de la finca'
         }
-    - en: Buttons on the Tasks page
-      es: Botones en la página de tareas
-      before: '82'
-      now: '46'
-      how: { en: counted by hand, es: contados a mano }
   not:
     en: [The phone and Mac apps do not have the farm yet.]
     es: [Las apps de celular y de Mac todavía no tienen la finca.]
@@ -954,12 +844,10 @@
   numbers:
     - en: Commands to learn
       es: Comandos por aprender
-      before: '11'
       now: '4'
       how: { en: counted, es: contados }
     - en: Automatic tests
       es: Pruebas automáticas
-      before: '11'
       now: '220'
       how: { en: against a pretend Amazon, es: contra un Amazon simulado }
   not:
@@ -982,9 +870,6 @@
   say:
     en: The nativity scene fills up every night.
     es: El pesebre se llena cada noche.
-  today:
-    en: The Christmas novena, to read with the family.
-    es: La Novena de Aguinaldos, para rezar en familia.
   alt:
     en: 'A nativity scene in cut paper under a lantern, on the night of December 24.'
     es: 'Un pesebre de papel recortado bajo un farol, en la noche del 24 de diciembre.'
@@ -997,7 +882,6 @@
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
-      before: 1.4 to 1.5 s
       now: about 0.8 s
       how: { en: simulated slow phone, es: celular lento simulado }
     - en: Carols that play without internet
@@ -1022,9 +906,6 @@
   say:
     en: A camera asks "Poop?" before the hose opens.
     es: Una cámara pregunta «¿Popó?» antes de abrir el agua.
-  today:
-    en: The camera service, with its code in public.
-    es: El servicio de la cámara, con el código público.
   alt:
     en: A drawn patio floor with a white ring around something new, and the question "Poop?" with two buttons.
     es: 'El piso de un patio, dibujado, con un aro blanco alrededor de algo nuevo, y la pregunta: ¿Popó?, con dos botones.'
@@ -1037,7 +918,6 @@
   numbers:
     - en: Times the hose opened when it should not
       es: Veces que la manguera se abrió sin deber
-      before: '7'
       now: '0'
       how: { en: 39 pretend visits, es: 39 visitas simuladas }
     - en: Dogs or people it missed while the water ran
@@ -1052,13 +932,13 @@
     en:
       [
         'It also stops the water without need: in 11 of 20 drawn films with rain, and in 10 of 40 with moving shadows.',
-        'The new version has never been tested on the real hose.',
+        'It has never been tested on the real hose.',
         'In 6 real photos with poop, it warned 4 times and was not sure 2 times.'
       ]
     es:
       [
         'También para el agua sin necesidad: en 11 de 20 películas dibujadas con lluvia y en 10 de 40 con sombras que se mueven.',
-        'La versión nueva nunca se ha probado con la manguera real.',
+        'Nunca se ha probado con la manguera real.',
         'En 6 fotos reales con popó, avisó 4 veces y dudó 2 veces.'
       ]
 
@@ -1082,17 +962,12 @@
   numbers:
     - en: Make a video of 54 seconds
       es: Hacer un video de 54 segundos
-      before: 103 s
       now: 49 s
       how: { en: on a Mac, es: en un Mac }
     - en: Make it again after changing one sentence
       es: Rehacerlo después de cambiar una frase
       now: 26 s
-      how:
-        {
-          en: '2 of 9 scenes, measured before the last speed-up',
-          es: '2 de 9 escenas, medido antes de la última mejora de velocidad'
-        }
+      how: { en: '2 of 9 scenes', es: '2 de 9 escenas' }
   not:
     en:
       ['New drawings still need an outside service (Codex).', It makes vertical short videos only.]

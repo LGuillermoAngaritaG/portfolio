@@ -2,7 +2,6 @@
 //   npm install --no-save playwright-core
 //   npm run dev        (in another terminal)
 //   node scripts/share.mjs [http://localhost:5173] [id of one app]
-// The label (online or not) is left out, so the pictures stay true when online.yaml changes.
 import { mkdirSync, readFileSync } from 'node:fs';
 import * as yaml from 'js-yaml';
 import { chromium } from 'playwright-core';
@@ -25,7 +24,7 @@ for (const [id, path] of pages) {
 	for (const lang of ['en', 'es']) {
 		await page.goto(`${site}/${lang === 'es' ? 'es/' : ''}${path}`, { waitUntil: 'load' });
 		await page.addStyleTag({
-			content: `.top, .status, .acts, .turn, .more, .opening .lead { display: none !important }
+			content: `.top, .acts, .turn, .more, .opening .lead { display: none !important }
 				.who { padding-top: 56px !important } .hero { min-height: 640px !important }
 				.opening { min-height: 640px; padding-block: 0 24px !important }`
 		});

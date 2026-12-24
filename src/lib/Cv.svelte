@@ -51,8 +51,7 @@
 			{#each selected as item (item.id)}
 				<li>
 					<b>{item.name}.</b>
-					{item.say[lang]} <span>{item.tags.join(', ')}.</span>{#if !item.online}
-						<em>{t.waiting}.</em>{/if}
+					{item.say[lang]} <span>{item.tags.join(', ')}.</span>
 				</li>
 			{/each}
 		</ul>

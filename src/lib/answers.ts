@@ -82,24 +82,15 @@ export function facts() {
 				...(app.catalog ? [both(app.catalog.en.description, app.catalog.es.description)] : []),
 				...(app.decision.en ? [both(app.decision.en, app.decision.es)] : []),
 				...app.numbers.map((line): Fact => {
-					const said = (lang: 'en' | 'es', of: string) =>
-						`${line[lang]}: ${line.before ? `${measure(line.before, lang)} ${of} ` : ''}${measure(line.now, lang)} (${numbers(line.how[lang], lang)}).`;
-					return [said('en', '→'), said('es', '→')];
+					const said = (lang: 'en' | 'es') =>
+						`${line[lang]}: ${measure(line.now, lang)} (${numbers(line.how[lang], lang)}).`;
+					return [said('en'), said('es')];
 				}),
 				...(built?.en.built ? [both(built.en.built, built.es.built)] : []),
 				...(app.not?.en ?? []).map((line, i) => both(line, app.not!.es[i], true)),
 				...(built?.en.limitation ? [both(built.en.limitation, built.es.limitation, true)] : []),
 				both(access.en, access.es, true),
-				...(app.catalog?.platforms ?? []).map(({ en, es }) => both(`${en}.`, `${es}.`, true)),
-				...(app.online
-					? []
-					: [
-							both(
-								'The new version is not published yet.',
-								'La versión nueva todavía no está publicada.',
-								true
-							)
-						])
+				...(app.catalog?.platforms ?? []).map(({ en, es }) => both(`${en}.`, `${es}.`, true))
 			],
 			{
 				id: app.id,

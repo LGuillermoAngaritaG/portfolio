@@ -9,7 +9,6 @@ export type Paper = 'cielo' | 'marino' | 'hueso' | 'salvia' | 'ocre' | 'noche' |
 export type Group = 'agents' | 'data' | 'voice' | 'daily' | 'dev' | 'games';
 
 interface Measure extends Both {
-	before?: string;
 	now: string;
 	how: Both;
 }
@@ -24,12 +23,10 @@ interface Story {
 	group: Group;
 	tags: string[];
 	say: Both;
-	today?: Both;
 	alt?: Both;
 	problem: Both;
 	decision: Both;
 	numbers: Measure[];
-	race?: [number, number];
 	not?: Both<string[]>;
 	/** Shown larger in the list. */
 	strong?: boolean;
@@ -59,10 +56,6 @@ interface CatalogEntry {
 export interface App extends Story {
 	type: 'games';
 	path: string;
-	/** What people can open today: this version, its code, an older one, only older code, or nothing. */
-	state: 'online' | 'open' | 'older' | 'code' | 'none';
-	/** Never "online" without an address to open. */
-	online: boolean;
 	url?: string;
 	catalog?: CatalogEntry;
 }
@@ -75,7 +68,6 @@ export interface Picture {
 
 const read = (name: string) => readFileSync(`src/content/data/${name}`, 'utf8');
 const stories = yaml.load(read('apps.yaml')) as Story[];
-const switches = yaml.load(read('online.yaml')) as Record<string, string>;
 const entries = (catalog.projects as unknown as CatalogEntry[]).filter((entry) =>
 	isPublished(entry)
 );
@@ -101,11 +93,6 @@ const plainStory = (entry: CatalogEntry): Story => ({
 	numbers: []
 });
 
-for (const [id, value] of Object.entries(switches)) {
-	if (value !== 'online' && value !== 'next')
-		throw new Error(`online.yaml: "${id}" must be online or next, not "${value}"`);
-}
-
 export const apps = [
 	...stories,
 	...entries
@@ -115,20 +102,9 @@ export const apps = [
 	const entry = entries.find((candidate) => candidate.id === story.id);
 	const url = story.open ?? entry?.urls.canonical ?? story.source;
 	const source = story.source ?? entry?.urls.source;
-	const online = (switches[story.id] ?? (entry ? 'online' : 'next')) === 'online' && Boolean(url);
 	return {
 		...story,
 		path: `${story.type ?? 'projects'}/${story.id}/`,
-		state: online
-			? url === source
-				? 'open'
-				: 'online'
-			: !url
-				? 'none'
-				: url === source
-					? 'code'
-					: 'older',
-		online,
 		url,
 		source,
 		catalog: entry
@@ -179,16 +155,3 @@ export const measure = (text: string, lang: Lang) =>
 	lang === 'en'
 		? text
 		: WORDS.reduce((said, [en, es]) => said.replace(en, es), numbers(text, lang));
-
-const figures = (text: string) =>
-	(text.replaceAll(',', '').match(/\d+(\.\d+)?/g) ?? []).map(Number);
-
-/** Lengths of the two bars. A range counts with the end that is worse for the new version. */
-export function bars({ before, now }: Measure): [number, number] | undefined {
-	if (!before) return;
-	const old = figures(before)[0];
-	const fresh = figures(now).at(-1);
-	if (!old || fresh === undefined) return;
-	const most = Math.max(old, fresh);
-	return [old / most, fresh / most];
-}

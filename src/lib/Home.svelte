@@ -2,10 +2,7 @@
 	import { base } from '$app/paths';
 	import Bottom from './Bottom.svelte';
 	import Head from './Head.svelte';
-	import Numbers from './Numbers.svelte';
 	import Pic from './Pic.svelte';
-	import Status from './Status.svelte';
-	import Tear from './Tear.svelte';
 	import Top from './Top.svelte';
 	import Toy, { TOYS } from './Toy.svelte';
 	import {
@@ -21,7 +18,7 @@
 		text,
 		when
 	} from './career';
-	import { app, listed, numbers, picture, type App, type Group, type Lang } from './site';
+	import { app, listed, picture, type App, type Group, type Lang } from './site';
 	import { TEXT } from './text';
 
 	let { lang, answers }: { lang: Lang; answers: string } = $props();
@@ -32,10 +29,6 @@
 	// Sheets of the pile, in order. Two neighbors never have the same paper.
 	const pile = pick(
 		'la-cuadra day-conductor fairsplit chord-changes jetbreak smart-nutrition quire-writer simple-backtest dictaria flow-atelier'
-	);
-	// The strongest pairs of before and now. The others are on the page of each project.
-	const pairs = pick(
-		'la-cuadra quire-writer web-editor fairsplit smart-nutrition simple-backtest self-hosted-research jupyter-improver smart-pomodoro audio-whisperer'
 	);
 	const groups: Group[] = ['agents', 'data', 'voice', 'daily', 'games', 'dev'];
 	// The strong ones come first and are larger.
@@ -134,7 +127,6 @@
 					<div class="in">
 						<p class="name">
 							<span class="label">{label(item)}</span>
-							<Status app={item} {lang} />
 						</p>
 						<h2>
 							{#each item.say[lang].split(/(?<=[.?]) /) as sentence, k (sentence)}
@@ -154,41 +146,6 @@
 				<span class="count"><span data-count>1</span> {t.of} {pile.length}</span>
 				<button type="button" class="button" data-next>{t.next}</button>
 			</p>
-		</div>
-	</section>
-
-	<section class="sheet salvia" id="now">
-		<div class="wide">
-			<h2>{t.tearTitle}</h2>
-			<p class="lead">{t.tearText} <a href="#how">{t.tearWho}</a>.</p>
-			<div class="pairs">
-				<fieldset>
-					<legend class="unseen">{t.tearPick}</legend>
-					{#each pairs as item, i (item.id)}
-						<label
-							><input type="radio" name="pair" value={item.id} checked={i === 0} /><span
-								>{item.name}</span
-							></label
-						>
-					{/each}
-				</fieldset>
-				{#each pairs as item (item.id)}
-					<article class="pair" data-pair={item.id}>
-						<Tear app={item} {lang} />
-						<div class="side">
-							<h3>{item.say[lang]}</h3>
-							<Numbers app={item} {lang} max={1} />
-							{#if item.not}<p class="not">
-									<b>{t.not}:</b>
-									{numbers(item.not[lang][0], lang)}
-								</p>{/if}
-							<a class="more" href="{to}{item.path}"
-								>{t.more}<span class="unseen">: {item.name}</span></a
-							>
-						</div>
-					</article>
-				{/each}
-			</div>
 		</div>
 	</section>
 
@@ -228,7 +185,6 @@
 								<a class="row {item.paper}" href="{to}{item.path}">
 									<strong>{label(item)}</strong>
 									<span>{item.say[lang]}</span>
-									<Status app={item} {lang} />
 									{#if image}<img
 											src="{base}/{image.src}"
 											width={image.width}

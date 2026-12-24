@@ -1,21 +1,15 @@
-import { existsSync, readFileSync } from 'node:fs';
-import * as yaml from 'js-yaml';
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import catalog from '../content/data/canonical-projects.json';
 import { facts } from './answers';
 import { data, moment, section, when } from './career';
 import { posts } from './posts';
 import { isPublished } from './publication';
-import { apps, bars, listed, measure, numbers, picture } from './site';
+import { apps, listed, measure, numbers, picture } from './site';
 import { TEXT } from './text';
 import { split } from '../../static/js/toys/fairsplit.js';
 import { verdict } from '../../static/js/toys/la-cuadra.js';
 import { read } from '../../static/js/toys/smart-nutrition.js';
-
-const switches = yaml.load(readFileSync('src/content/data/online.yaml', 'utf8')) as Record<
-	string,
-	string
->;
 
 /** Every text of an object with its path, to compare two languages. */
 const texts = (value: unknown, path = ''): [string, string][] =>
@@ -25,37 +19,13 @@ const texts = (value: unknown, path = ''): [string, string][] =>
 			? Object.entries(value).flatMap(([key, inner]) => texts(inner, `${path}.${key}`))
 			: [];
 
-describe('online or next version', () => {
-	it('an app is online only when its switch says so and it has an address', () => {
-		for (const app of apps) {
-			if (app.online) expect(app.url, app.id).toMatch(/^https:/);
-			if (switches[app.id]) expect(app.online && switches[app.id] === 'next', app.id).toBe(false);
-		}
-	});
-	it('the label follows what people can really open', () => {
-		const labels = Object.fromEntries(apps.map((app) => [app.id, app.state]));
-		if (switches['la-cuadra'] === 'next') expect(labels['la-cuadra']).toBe('code');
-		if (switches['fairsplit'] === 'next') expect(labels.fairsplit).toBe('older');
-		for (const app of apps) if (!app.url) expect(app.state, app.id).toBe('none');
-	});
+describe('the list', () => {
 	it('a part of another app names an app that exists', () => {
 		for (const app of apps.filter((item) => item.part_of))
 			expect(
 				listed.map((item) => item.id),
 				app.id
 			).toContain(app.part_of);
-	});
-	it('every switch belongs to an app, and every story has a switch', () => {
-		expect(Object.keys(switches).sort()).toEqual(
-			apps
-				.filter((app) => switches[app.id] || app.numbers.length || !app.catalog)
-				.map((app) => app.id)
-				.sort()
-		);
-	});
-	it('a next version says what people can open today, or has no address', () => {
-		for (const app of apps.filter((item) => !item.online && item.url))
-			expect(app.today, app.id).toBeTruthy();
 	});
 });
 
@@ -114,8 +84,8 @@ describe('two languages', () => {
 	});
 	it('no English word stays in a Spanish number', () => {
 		for (const { id, numbers: list } of apps)
-			for (const said of list.flatMap(({ before = '', now }) => [before, now]))
-				expect(measure(said, 'es'), id).not.toMatch(/\b(to|of|under|half|about|late|up)\b/);
+			for (const { now } of list)
+				expect(measure(now, 'es'), id).not.toMatch(/\b(to|of|under|half|about|late|up)\b/);
 	});
 	it('numbers and dates follow the language', () => {
 		expect(numbers('3,249 later, 33.0%, version 0.3', 'en')).toBe(
@@ -133,13 +103,11 @@ describe('two languages', () => {
 	});
 });
 
-it('the bars use the end of a range that is worse for the new version', () => {
-	const line = { en: '', es: '', how: { en: '', es: '' } };
-	expect(bars({ ...line, before: '31 to 48 s', now: '4 to 13 s' })).toEqual([1, 13 / 31]);
-	expect(bars({ ...line, before: '90', now: '162' })).toEqual([90 / 162, 1]);
-	expect(bars({ ...line, now: '26 of 27' })).toBeUndefined();
-	for (const app of apps.filter((item) => item.race))
-		expect(app.race![0], app.id).toBeGreaterThan(app.race![1]);
+it('visitors read about the apps, not about their old and new versions', () => {
+	const said = JSON.stringify([TEXT, apps.map((app) => ({ ...app, catalog: undefined })), facts()]);
+	expect(said).not.toMatch(
+		/(new|old|older|previous) version|versi[oó]n (nueva|vieja|anterior)|not published yet|todav[ií]a no está publicada|not online yet/i
+	);
 });
 
 describe('the answers', () => {

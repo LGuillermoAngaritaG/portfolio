@@ -4,8 +4,6 @@
 	import Head from './Head.svelte';
 	import Numbers from './Numbers.svelte';
 	import Pic from './Pic.svelte';
-	import Status from './Status.svelte';
-	import Tear from './Tear.svelte';
 	import Top from './Top.svelte';
 	import { SITE, name, when } from './career';
 	import { app as find, apps, numbers, type App, type Lang } from './site';
@@ -55,24 +53,13 @@
 	<Top {lang} path={app.path} />
 	<div class="wide opening">
 		<div>
-			<p class="name"><span class="label">{label}</span> <Status {app} {lang} /></p>
+			<p class="name"><span class="label">{label}</span></p>
 			<h1>{app.say[lang]}</h1>
 			{#if whole}
 				<p class="lead">{t.partOf} <a href="{to}{whole.path}">{whole.name}</a>.</p>
 			{/if}
-			{#if app.state === 'none'}
-				<p class="lead">{t.notYet}</p>
-			{:else if !app.online}
-				<p class="lead">
-					{t.shownNew}
-					{#if app.today}{app.state === 'code' ? t.todayCode : t.today}
-						{app.today[lang].charAt(0).toLowerCase() + app.today[lang].slice(1)}{/if}
-				</p>
-			{/if}
 			<p class="acts">
-				{#if app.url && !onlyCode}<a class="button" href={app.url}
-						>{app.online ? `${t.open} ${label}` : t.openToday}</a
-					>{/if}
+				{#if app.url && !onlyCode}<a class="button" href={app.url}>{t.open} {label}</a>{/if}
 				{#if app.source}<a class={onlyCode ? 'button' : 'quiet'} href={app.source}>{t.code}</a>{/if}
 				{#if TOYS.includes(app.id)}<a class="quiet" href="{to}#play-{app.id}">{t.play}</a>{/if}
 				{#if entry?.urls.downloads}<a class="quiet" href={entry.urls.downloads}>{t.download}</a
@@ -95,7 +82,6 @@
 				<p class="lead">{app.decision[lang]}</p>
 			</section>
 		</div>
-		<Tear {app} {lang} />
 		{#if app.numbers.length}<section>
 				<h2>{t.numbersTitle}</h2>
 				<Numbers {app} {lang} />
