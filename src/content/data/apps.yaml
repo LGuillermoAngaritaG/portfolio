@@ -155,8 +155,8 @@
     en: Recording takes a minute. Cutting out the pauses and the mistakes takes the afternoon.
     es: Grabar toma un minuto. Quitar las pausas y los errores toma la tarde.
   decision:
-    en: You edit the video by crossing out words. The first cut is a proposal, every removed part stays visible, and one press brings it back.
-    es: El video se edita tachando palabras. El primer corte es una propuesta, todo lo que se quitó queda a la vista y con un toque vuelve.
+    en: You edit the video by crossing out words. The first cut is a proposal, every removed part stays visible, and one press brings it back. A cover, subtitles, chapters and up to three Shorts wait beside the cut.
+    es: El video se edita tachando palabras. El primer corte es una propuesta, todo lo que se quitó queda a la vista y con un toque vuelve. Al lado del corte esperan una portada, subtítulos, capítulos y hasta tres Shorts.
   numbers:
     - en: Save a take of 57 seconds
       es: Guardar una toma de 57 segundos
@@ -172,13 +172,13 @@
   not:
     en:
       [
-        'It finds 78% of the mistakes in English and 84% in Spanish, in synthetic talks. The rest you cross out yourself.',
+        'It cuts 46% of the mistakes and asks about another 12%, in 24 new talks read by computer voices. The rest you cross out yourself.',
         The recorder page opens about 0.2 s slower than before.,
         Not tested with a real voice yet.
       ]
     es:
       [
-        'Encuentra el 78% de los errores en inglés y el 84% en español, en charlas sintéticas. El resto lo tachas tú.',
+        'Corta el 46% de los errores y pregunta por otro 12%, en 24 charlas nuevas leídas por voces de computador. El resto lo tachas tú.',
         La página de grabar abre unos 0.2 s más lento que antes.,
         Todavía no se ha probado con una voz real.
       ]
@@ -201,8 +201,8 @@
     en: Half each is not fair when one person earns twice as much. And a list of debts is hard to talk about.
     es: Mitad y mitad no es justo cuando una persona gana el doble. Y de una lista de deudas es difícil hablar.
   decision:
-    en: Each person is a tank. A wider tank is a higher income. The picture has to be exact, so a test checks that the missing water is the money that is owed.
-    es: Cada persona es un tanque. Más ancho es más ingreso. El dibujo tiene que ser exacto, así que una prueba revisa que el agua que falta sea la plata que se debe.
+    en: Each person is a tank. A wider tank is a higher income. The picture has to be exact, so a test checks that the missing water is the money that is owed. On the last day of the month, one picture to send says who pays whom, and shows no income.
+    es: Cada persona es un tanque. Más ancho es más ingreso. El dibujo tiene que ser exacto, así que una prueba revisa que el agua que falta sea la plata que se debe. El último día del mes, una imagen para enviar dice quién le paga a quién, sin mostrar ingresos.
   numbers:
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
@@ -217,22 +217,25 @@
           en: 'lines it had never seen; 6 came out wrong and 3 were missed',
           es: 'líneas que nunca había visto; 6 salieron mal y 3 se perdieron'
         }
+    - en: Sign in on a new device and see your debt
+      es: Entrar en un equipo nuevo y ver tu deuda
+      before: 2.2 s
+      now: 1.5 s
+      how: { en: simulated slow phone, es: celular lento simulado }
     - en: Automatic tests
       es: Pruebas automáticas
       before: '90'
-      now: '180'
+      now: '201'
       how: { en: counted in the repository, es: contadas en el repositorio }
   race: [2.2, 0.5]
   not:
     en:
       [
-        'Others see your percentage, not your salary. Somebody who knows their own income can still work out yours. The app says so.',
-        'The first sign-in on a new device still takes 3.1 s on a simulated slow phone.'
+        'Others see your percentage, not your salary. Somebody who knows their own income can still work out yours. The app says so.'
       ]
     es:
       [
-        'Los demás ven tu porcentaje, no tu sueldo. Quien conoce el suyo todavía puede calcular el tuyo. La app lo dice.',
-        'Entrar por primera vez en un equipo nuevo todavía tarda 3.1 s en un celular lento simulado.'
+        'Los demás ven tu porcentaje, no tu sueldo. Quien conoce el suyo todavía puede calcular el tuyo. La app lo dice.'
       ]
 
 - id: smart-nutrition
@@ -259,26 +262,27 @@
     - en: First open on a slow phone
       es: Primera vez que abre en un celular lento
       before: 4.1 s
-      now: 1.5 s
+      now: 1.6 s
       how: { en: simulated slow phone, es: celular lento simulado }
-    - en: From the photo of a label to its numbers
-      es: De la foto de una etiqueta a sus números
-      before: 21.7 s
-      now: 5.6 s
+    - en: Numbers of a food label, read without internet
+      es: Números de una etiqueta, leídos sin internet
+      now: 709 of 900
       how:
         {
-          en: 'simulated slow phone, the AI replaced by a fixed wait of 1.5 s',
-          es: 'celular lento simulado, la IA reemplazada por una espera fija de 1.5 s'
+          en: '100 new drawn labels, 1.5 s each on a Mac at normal speed. None of the 709 was wrong; the other 191 were left open or asked',
+          es: '100 etiquetas nuevas dibujadas, 1.5 s cada una en un Mac a velocidad normal. Ninguno de los 709 estaba mal; los otros 191 quedaron abiertos o como pregunta'
         }
-  race: [4.1, 1.5]
+  race: [4.1, 1.6]
   not:
     en:
       [
+        'Only 8 of 58 photos of real packages gave enough sure numbers. The AI on the server reads the rest.',
         The numbers of a meal are estimates.,
         The new version has not been tried with the real AI service yet.
       ]
     es:
       [
+        'Solo 8 de 58 fotos de empaques reales dieron suficientes números seguros. El resto lo lee la IA del servidor.',
         Los números de una comida son estimados.,
         La versión nueva todavía no se ha probado con el servicio de IA real.
       ]
@@ -354,14 +358,14 @@
     en: The first prototype, with its code in public.
     es: El primer prototipo, con el código público.
   alt:
-    en: A report standing on the ground like a pier. Each sentence has one post for each source, and crossed posts show where sources disagree.
-    es: Un informe parado sobre el suelo como un muelle. Cada frase tiene un poste por fuente, y los postes cruzados muestran dónde se contradicen.
+    en: A report standing on the ground like a pier, with one post for each source. One sentence is crossed out, because more sources speak against it than for it.
+    es: Un informe parado sobre el suelo como un muelle, con un poste por cada fuente. Una frase está tachada, porque hay más fuentes en contra que a favor.
   problem:
     en: A report written by AI sounds sure of everything. You cannot see which sentence has proof and which one does not.
     es: Un informe escrito por IA suena seguro de todo. No se ve qué frase tiene prueba y cuál no.
   decision:
-    en: Press a sentence and read the exact words of its source. When two sources disagree, show both. It runs on your computer with a small model, and the web is off until you turn it on.
-    es: Toca una frase y lee las palabras exactas de su fuente. Si dos fuentes se contradicen, muestra las dos. Corre en tu computador con un modelo pequeño, y la web está apagada hasta que la prendas.
+    en: Press a sentence and read the exact words of its source. When two sources disagree, show both. Press "Try to prove this wrong" and the sentence holds, is disputed or falls. It runs on your computer with a small model, and the web is off until you turn it on.
+    es: Toca una frase y lee las palabras exactas de su fuente. Si dos fuentes se contradicen, muestra las dos. Oprime «Trata de refutarla» y la frase aguanta, queda en disputa o se cae. Corre en tu computador con un modelo pequeño, y la web está apagada hasta que la prendas.
   numbers:
     - en: Until the first sentence
       es: Hasta la primera frase
@@ -372,6 +376,15 @@
       es: Problemas sembrados que encontró
       now: 26 of 27
       how: { en: an exam with a real local model, es: un examen con un modelo local real }
+    - en: Of 25 invented mistakes, how many looked proven
+      es: De 25 errores inventados, cuántos parecían probados
+      before: '10'
+      now: '0'
+      how:
+        {
+          en: 'the checks were made with these 25 in view. Of 15 new mistakes, 2 still look proven',
+          es: 'las revisiones se hicieron conociendo estos 25. De 15 errores nuevos, 2 todavía parecen probados'
+        }
     - en: Services to start
       es: Servicios por arrancar
       before: '4'
@@ -599,28 +612,28 @@
     en: You do not notice what you are forgetting until the exam.
     es: No te das cuenta de lo que estás olvidando hasta el examen.
   decision:
-    en: Show memory as ink. An open model of memory (FSRS 6) gives the chance that you remember each card today, and that chance is how dark the line is. A teacher sees a name only when the student says yes.
-    es: Mostrar la memoria como tinta. Un modelo abierto de memoria (FSRS 6) da la probabilidad de que recuerdes cada tarjeta hoy, y esa probabilidad es qué tan oscura es la línea. El docente ve un nombre solo si el estudiante acepta.
+    en: Show memory as ink. An open model of memory (FSRS 6) gives the chance that you remember each card today, and that chance is how dark the line is. Give the date of an exam and see the ink on that day, with and without study. A teacher sees a name only when the student says yes.
+    es: Mostrar la memoria como tinta. Un modelo abierto de memoria (FSRS 6) da la probabilidad de que recuerdes cada tarjeta hoy, y esa probabilidad es qué tan oscura es la línea. Pon la fecha de un examen y mira la tinta de ese día, si estudias y si no. El docente ve un nombre solo si el estudiante acepta.
   numbers:
     - en: From rating a card to the next one
       es: De calificar una tarjeta a la siguiente
-      before: 190 ms
-      now: 17 to 23 ms
+      before: 210 ms
+      now: 28 ms
       how:
         {
-          en: 'simulated slow phone, middle of 9',
-          es: 'celular lento simulado, valor del medio de 9'
+          en: 'simulated slow phone, middle of 20',
+          es: 'celular lento simulado, valor del medio de 20'
         }
-    - en: First open
-      es: Primera vez que abre
-      before: 2.7 s
-      now: 2.2 s
+    - en: First open, until you see how many cards are fading
+      es: Primera vez que abre, hasta ver cuántas tarjetas se borran
+      before: 2.1 s
+      now: 0.6 s
       how: { en: simulated slow phone, es: celular lento simulado }
   not:
-    en: ['The first open is still about 2 seconds, and a real sign-in will make it slower.']
+    en: ['The list of decks still takes 1.4 to 1.7 s on a simulated slow phone, and the real sign-in was not measured.']
     es:
       [
-        'La primera vez todavía tarda unos 2 segundos, y con el inicio de sesión real será más lenta.'
+        'La lista de mazos todavía tarda de 1.4 a 1.7 s en un celular lento simulado, y no se midió el inicio de sesión real.'
       ]
 
 - id: annolabel
@@ -904,8 +917,8 @@
     en: A long fluid simulation needs a big rented computer. Forget to turn it off and the bill keeps growing.
     es: Una simulación de fluidos larga necesita un computador grande alquilado. Si se te olvida apagarlo, la cuenta sigue creciendo.
   decision:
-    en: One command. It shows the price first, then a live screen, then the results on your laptop, and it ends with "Nothing is left running". The money limit works on the rented machine, so it holds even with your laptop closed.
-    es: Un solo comando. Primero muestra el precio, luego una pantalla en vivo, luego los resultados en tu portátil, y termina con «No quedó nada corriendo». El límite de plata vive en la máquina alquilada, así que funciona aunque cierres el portátil.
+    en: One command. It shows the price first, then a live screen, then the results on your laptop, and it ends with "Nothing is left running". The money limit works on the rented machine, so it holds even with your laptop closed. At any time, one word answers "is anything costing me money now?", and one key stops everything.
+    es: Un solo comando. Primero muestra el precio, luego una pantalla en vivo, luego los resultados en tu portátil, y termina con «No quedó nada corriendo». El límite de plata vive en la máquina alquilada, así que funciona aunque cierres el portátil. En cualquier momento, una palabra responde «¿algo me está costando plata?», y una tecla lo apaga todo.
   numbers:
     - en: Commands to learn
       es: Comandos por aprender
@@ -915,7 +928,7 @@
     - en: Automatic tests
       es: Pruebas automáticas
       before: '11'
-      now: '157'
+      now: '220'
       how: { en: against a pretend Amazon, es: contra un Amazon simulado }
   not:
     en: ['It ran from start to end on a real Ubuntu with a real OpenFOAM, but never on the real Amazon.']
@@ -987,9 +1000,13 @@
   numbers:
     - en: Times the hose opened when it should not
       es: Veces que la manguera se abrió sin deber
-      before: '6'
+      before: '7'
       now: '0'
       how: { en: 39 pretend visits, es: 39 visitas simuladas }
+    - en: Dogs or people it missed while the water ran
+      es: Perros o personas que no vio con el agua abierta
+      now: 0 of 120
+      how: { en: 'drawn films, not real ones', es: 'películas dibujadas, no reales' }
     - en: False warnings on real saved visits
       es: Avisos falsos en visitas reales guardadas
       now: 3 of 53
@@ -997,11 +1014,13 @@
   not:
     en:
       [
+        'It also stops the water without need: in 11 of 20 drawn films with rain, and in 10 of 40 with moving shadows.',
         'The new version has never been tested on the real hose.',
         'In 6 real photos with poop, it warned 4 times and was not sure 2 times.'
       ]
     es:
       [
+        'También para el agua sin necesidad: en 11 de 20 películas dibujadas con lluvia y en 10 de 40 con sombras que se mueven.',
         'La versión nueva nunca se ha probado con la manguera real.',
         'En 6 fotos reales con popó, avisó 4 veces y dudó 2 veces.'
       ]
