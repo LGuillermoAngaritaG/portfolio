@@ -56,8 +56,8 @@ export function processImagePath(
 ): string {
 	if (!imagePath) return '';
 
-	// Reviewed catalog visuals are already installed in static/projects.
-	if (imagePath.startsWith('projects/')) return `${getBasePath()}/${imagePath}`;
+	// Catalog visuals and project pictures are already installed in static.
+	if (/^(projects|shots)\//.test(imagePath)) return `${getBasePath()}/${imagePath}`;
 
 	// If already absolute (starts with / or http), return as is
 	if (imagePath.startsWith('/') || imagePath.startsWith('http')) {

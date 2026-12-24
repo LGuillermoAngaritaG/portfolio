@@ -7,6 +7,7 @@
 
 	import { base } from '$app/paths';
 	import { createCardsStore } from '$lib/stores/cardsStore';
+	import { reveal } from '$lib/utils/reveal';
 
 	import SearchableDropdown from '$lib/components/common/TagSearch.svelte';
 	import TruncatedMarkdown from '$lib/components/common/TruncatedMarkdown.svelte';
@@ -33,8 +34,8 @@
 	}
 </script>
 
-{#snippet card(item: any)}
-	<article class="entry">
+{#snippet card(item: any, index: number)}
+	<article class="entry" use:reveal={index}>
 		<div class="entry-date">{item.metadata?.date ?? ''}</div>
 		<div class="entry-main">
 			<div>
@@ -63,14 +64,24 @@
 				{/if}
 			</div>
 			{#if item.metadata?.image}
-				<img
+				<a
 					class="entry-image"
-					class:contain={item.metadata.image_fit === 'contain'}
-					src={item.metadata.image}
-					alt={item.metadata.image_alt ||
-						(item.metadata.title ? `${item.metadata.title} image` : 'Card image')}
-					loading="lazy"
-				/>
+					href={getItemUrl(item)}
+					target={item.metadata?.skip ? '_blank' : null}
+					rel={item.metadata?.skip ? 'noopener noreferrer' : null}
+					tabindex="-1"
+				>
+					<img
+						class:contain={item.metadata.image_fit === 'contain'}
+						src={item.metadata.image}
+						alt={item.metadata.image_alt ||
+							(item.metadata.title ? `${item.metadata.title} image` : 'Card image')}
+						width="640"
+						height="400"
+						loading="lazy"
+						style:view-transition-name="shot-{item.slug}"
+					/>
+				</a>
 			{/if}
 		</div>
 	</article>
@@ -95,8 +106,8 @@
 				</p>
 			{:else}
 				<div>
-					{#each $paginatedItems as item, index (`${item.title || 'untitled'}-${index}`)}
-						{@render card(item)}
+					{#each $paginatedItems as item, index (item.slug)}
+						{@render card(item, index)}
 					{/each}
 				</div>
 			{/if}
@@ -110,8 +121,8 @@
 		</div>
 		<!-- The complete list, for visitors and crawlers without scripts. -->
 		<noscript>
-			{#each items as item}
-				{@render card(item)}
+			{#each items as item, index}
+				{@render card(item, index)}
 			{/each}
 		</noscript>
 	</div>
@@ -127,15 +138,40 @@
 
 	.entry-image {
 		flex-shrink: 0;
-		width: 9rem;
-		aspect-ratio: 3 / 2;
+		width: 16rem;
+		aspect-ratio: 8 / 5;
 		border: 1px solid var(--border-color);
-		border-radius: 0.625rem;
-		object-fit: cover;
+		border-radius: 0.75rem;
+		overflow: hidden;
+		transition: border-color 0.3s ease;
 	}
 
-	.entry-image.contain {
+	.entry-image img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.6s var(--ease-out);
+	}
+
+	.entry-image img.contain {
 		object-fit: contain;
+	}
+
+	@media (hover: hover) {
+		.entry:hover .entry-image {
+			border-color: var(--secondary-color);
+		}
+
+		.entry:hover .entry-title a {
+			color: var(--secondary-color);
+		}
+	}
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.entry:hover .entry-image img {
+			transform: scale(1.04);
+		}
 	}
 
 	@media (max-width: 600px) {

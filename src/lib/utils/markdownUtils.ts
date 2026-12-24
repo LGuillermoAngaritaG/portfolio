@@ -4,6 +4,7 @@ import { isPublished } from './publication';
 import { basename, join } from 'path';
 import { readFileSync, readdirSync } from 'fs';
 import { processImagePath } from './imageUtils';
+import { projectDetails, projectShot } from './projectDetails';
 import { sortByOrderAndDate } from './dateSortUtils';
 import type { MarkdownContent } from '$lib/types/types';
 
@@ -36,11 +37,14 @@ export function loadMarkdownFiles(directory: string): MarkdownContent[] {
 				const slug = basename(file, '.md');
 				const { data: metadata, content: markdown } = matter(raw);
 				if (!isPublished(metadata)) return null;
-				const html = marked.parse(markdown) as string;
+				const details = projectDetails(slug);
+				const html = marked.parse(details?.body ?? markdown) as string;
 
 				// Safely process image with error handling
 				let processedImage = '';
-				if (metadata.image) {
+				if (details) {
+					processedImage = projectShot(slug, 'list');
+				} else if (metadata.image) {
 					try {
 						processedImage = processImagePath(metadata.image, fullPath, sectionType);
 					} catch (imageError) {
@@ -62,13 +66,13 @@ export function loadMarkdownFiles(directory: string): MarkdownContent[] {
 						tags: Array.isArray(metadata.tags)
 							? metadata.tags
 							: metadata.tags?.split(',').map((t: string) => t.trim()) || [],
-						description: metadata.description || '',
+						description: details?.description || metadata.description || '',
 						skip: metadata.skip || false,
 						display_order:
 							typeof metadata.display_order === 'number' ? metadata.display_order : Infinity,
 						image: processedImage,
-						image_alt: metadata.image_alt,
-						image_fit: metadata.image_fit
+						image_alt: details?.image_alt || metadata.image_alt,
+						image_fit: details ? 'cover' : metadata.image_fit
 					},
 					html
 				};

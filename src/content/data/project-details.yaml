@@ -1,0 +1,383 @@
+# The words and pictures of each project, keyed by the name of its page.
+# The files in content/projects and content/games are generated from the Andesprit catalog, so nothing is written there.
+# Pictures: static/shots/<name>.webp for the page and static/shots/<name>-s.webp for the list.
+
+flow-atelier:
+  description: Put your tests and your AI agents in order, run them on your own computer, and say yes before anything important happens.
+  image_alt: The Flow Atelier website. A brass machine connects tests, an agent and an approval step.
+  links:
+    Website: https://flow-atelier.andesprit.com/
+    Source code: https://github.com/Andesprit/flow-atelier
+  body: |
+    ## The problem
+
+    Real work for an AI agent needs more than one prompt. It needs tests, tools, an order, and a person at the right moment.
+
+    ## What it does
+
+    You write the order in one short YAML file. Each step is a command, an AI agent or a question for you. Every step saves its result, so you can see what failed, fix it and continue from the last good step. It works with Claude Code, Codex, Gemini CLI and other agents.
+
+    ## Good to know
+
+    It is open source (Apache-2.0) and runs on Mac, Linux and Windows. A flow can run commands on your computer, so read a shared one before you run it.
+
+quire-writer:
+  description: A writing app where your AI agent edits the document and you accept or reject every change.
+  image_alt: Quire Writer with a text about bread. Three words changed by the agent are marked in red and green, next to a preview of the page.
+  links:
+    Website: https://quire-writer.andesprit.com/
+    Source code: https://github.com/Andesprit/quire-writer
+  body: |
+    ## The problem
+
+    An AI agent can improve a thesis or ruin it. In a long document, nobody sees what it changed.
+
+    ## What it does
+
+    Quire is a desktop editor for Typst, LaTeX, Quarto and Markdown, with a live preview. You ask the agent for a change, and the change waits on the page until you accept it or reject it. It works with the agent you already use, with your own login.
+
+    ## Good to know
+
+    It is free and open source (GPL-3.0). Mac with Apple Silicon comes first, and Windows and Linux are experimental. The agent can send your text to its provider.
+
+annolabel:
+  description: An AI agent labels your images. AnnoLabel checks the labels and shows you the ones that look wrong.
+  image_alt: AnnoLabel with leaves, berries and stones on a table. Every outline has the wrong size, and the app asks the person to look again.
+  links:
+    Website: https://annolabel.andesprit.com/
+    Python package: https://pypi.org/project/annolabel/
+    Source code: https://github.com/Andesprit/annolabel
+  body: |
+    ## The problem
+
+    An AI agent can label a thousand photos. The real work is to find the ten bad ones.
+
+    ## What it does
+
+    The agent draws the labels, boxes and outlines. AnnoLabel checks them and puts the doubtful ones first, and a person fixes them on one page. The result is a COCO dataset, ready to train a model.
+
+    ## Good to know
+
+    It is open source (MIT) and runs on your computer. It has no model inside, so the labels come from your agent. A clean check does not prove that a label is right. It does not support video, key points or outlines with holes.
+
+dictaria:
+  description: Meeting notes made on your own computer. It writes down the call, sums it up and gives you advice while you talk.
+  image_alt: Dictaria with four sample meetings on the left and advice from the coach about one of them.
+  links:
+    Open the app: https://dictaria.andesprit.com/
+    Desktop downloads: https://github.com/Andesprit/Dictaria-Desktop/releases/latest
+  body: |
+    ## The problem
+
+    Good meeting notes usually mean that a company somewhere has your conversation.
+
+    ## What it does
+
+    Dictaria transcribes the call, writes a summary with the decisions and tasks, and has a coach that suggests what to ask next. The sound and the words stay on your device by default. When you need better quality, you can send one meeting to the cloud.
+
+    ## Good to know
+
+    There is a web version and an app for Mac (macOS 15 or newer, Apple Silicon). The Windows app is a preview. You can open the example meetings without an account.
+
+jetbreak:
+  description: A fast 2D game with jetpacks. Play online with up to 20 players, one against one, or alone against bots.
+  image_alt: Two fighters meet on a rusty platform over the sea in a duel of JETBREAK.
+  links:
+    Play now: https://jetbreak.andesprit.com/
+    Desktop downloads: https://github.com/Andesprit/jetbreak-releases/releases/latest
+  body: |
+    ## The game
+
+    You fly over cover, fight in the air and drop into team matches. There are 11 fighter classes, 106 maps and 14 match modes. Jet Clash is a duel of one against one. The campaign has 16 missions, alone or with friends.
+
+    ## The hard part
+
+    A fast online game shows every mistake in the network. The server decides what each player can see and sends nothing else, and that also makes cheating harder.
+
+    ## Good to know
+
+    It is free, and it is an early playtest. You can play in the browser or download it for Mac and Windows. You need a keyboard and a mouse. Windows needs more testing.
+
+smart-nutrition:
+  description: Take photos of a food label and get a clear answer about how well the product fits your goals, diet and allergies.
+  image_alt: The Smart Nutrition start page. It says, photograph the label, get a straight answer.
+  links:
+    Open the app: https://smart-nutrition.andesprit.com/
+  body: |
+    ## The problem
+
+    You stand in the shop with two boxes in your hands, and the labels are hard to compare.
+
+    ## What it does
+
+    You take three photos: the front, the nutrition table and the ingredients. A vision model reads them and you can correct what it read. Then the app gives one clear sentence, a score, the reasons behind it, and a warning about the allergens that you saved.
+
+    ## Good to know
+
+    It gives information, not medical advice. Always check the package for allergens.
+
+study-buddy:
+  description: Turn a document, a text or a web page into flashcards, and review them at the right moment.
+  image_alt: The Study Buddy start page. It says, turn what you read into what you remember.
+  links:
+    Open the app: https://study-buddy.andesprit.com/
+  body: |
+    ## The problem
+
+    Reading something twice feels like learning, but most of it is gone before the exam.
+
+    ## What it does
+
+    You upload a file, paste a text or add a link. The app writes the questions and you correct them. Then it uses spaced repetition, so the difficult cards come back more often.
+
+    ## Good to know
+
+    You need an account to save your decks and your progress.
+
+book-advisor:
+  description: Take a photo of a bookshelf, and it tells you which of those books you will probably like.
+  image_alt: The book-advisor start page, with an example card for A Wizard of Earthsea and a match of 91.
+  links:
+    Open the app: https://book-advisor.andesprit.com/
+  body: |
+    ## The problem
+
+    Most book apps recommend something that you cannot take home today.
+
+    ## What it does
+
+    You mark books that you liked and books that you did not, or import your list from Goodreads or StoryGraph. Then you take a photo of a shelf. The app reads the spines, finds each book, and orders them by how well they fit you, with the reasons.
+
+    ## Good to know
+
+    The information about the books comes from Open Library. You need an account for your reader profile.
+
+fairsplit:
+  description: Share the bills of a home by what each person earns. When the water is level, nobody owes anybody.
+  image_alt: FairSplit with two water tanks, one for each person. One is over the line, so it shows who owes whom and how much.
+  links:
+    Open the app: https://fair-split.andesprit.com/
+  body: |
+    ## The problem
+
+    Half each is not fair when one person earns twice as much. And a list of debts is hard to talk about.
+
+    ## What it does
+
+    Each person is a tank of water, and a wider tank means a higher income. You write a line like "dinner 84 paid by Leo" and the water moves. One look tells you who has to pay.
+
+    ## Good to know
+
+    The others see your percentage, not your salary. But somebody who knows their own income can work out yours, and the app says so. It is in English and Spanish.
+
+day-conductor:
+  description: A planner where every task belongs to a part of your life, and your finished work makes a small farm grow.
+  image_alt: Day Conductor on a December morning. A small farm house between mountains, with the plan of the day below it.
+  links:
+    Open the app: https://dayconductor.andesprit.com/
+  body: |
+    ## The problem
+
+    A list of tasks does not know what matters to you, so the urgent ones take the whole day.
+
+    ## What it does
+
+    You name the areas of your life, and each one gets its own time in the week. Every task belongs to an area. The day shows one clear next step, and when you finish a task, something grows on your farm.
+
+    ## Good to know
+
+    You can try it without an account. Then your plan stays on that device only.
+
+smart-pomodoro:
+  description: A focus timer that never stops you. Work as long as it goes well, and your break grows while you work.
+  image_alt: Smart Pomodoro with a large clock at 21:06, and under it the break earned so far, 04:13.
+  links:
+    Open the app: https://smart-pomodoro.andesprit.com/
+  body: |
+    ## The problem
+
+    A normal timer rings after 25 minutes, often when you are finally concentrated.
+
+    ## What it does
+
+    The clock counts up. Every minute of work earns you some break: 25 minutes give you 5, and 50 give you 10. Time is drawn to scale, so you see your work and your break grow.
+
+    ## Good to know
+
+    You can use it without an account.
+
+chord-changes:
+  description: Guitar and ukulele practice that listens to you and tells you which notes you got right.
+  image_alt: The practice page of Chord Changes, with games for chord changes, random chords, scales and songs.
+  links:
+    Open the app: https://chord-changes.andesprit.com/
+  body: |
+    ## The problem
+
+    Beginners get stuck between two chords, and nobody is there to say which note was wrong.
+
+    ## What it does
+
+    The app hears your own guitar through the microphone and counts every clean change in one minute. There are also games with random chords and scales, songs that wait for you, and a tuner.
+
+    ## Good to know
+
+    You can start without an account. The sound is read on your device and is never sent.
+
+audio-whisperer:
+  description: Turn a text, a PDF or an e-book into an audiobook. Everything happens in your browser.
+  image_alt: The Audio Whisperer start page. It says, create an audiobook.
+  links:
+    Open the app: https://audio-whisperer.andesprit.com/
+    Source code: https://github.com/Andesprit/audio-whisperer
+  body: |
+    ## The problem
+
+    Most books will never have an audiobook, and the services that make one ask you to upload the whole book.
+
+    ## What it does
+
+    You choose a voice and open your text, PDF or EPUB. The voice model runs inside the browser, so the book and the audio never leave your computer.
+
+    ## Good to know
+
+    It is open source (GPL-3.0).
+
+simple-backtest:
+  description: A Python library to test a trading idea on past prices, with every simulated trade open to check.
+  image_alt: The Simple Backtest website, with an example chart of the value of an account from 2020 to 2023.
+  links:
+    Website: https://simple-backtest.andesprit.com/
+    Source code: https://github.com/Andesprit/simple-backtest
+  body: |
+    ## The problem
+
+    A trading idea always sounds good. It is better to try it on old prices than on real money.
+
+    ## What it does
+
+    You bring a table of prices and a small Python class with your rules. The library simulates the trades and gives you every purchase, every sale, the value of the account over time and 20 measurements.
+
+    ## Good to know
+
+    It is open source (MIT). It only simulates: it places no orders and gives no advice. A good result in the past promises nothing.
+
+open-portfolio:
+  description: One text file becomes a finished personal website. Choose one of four designs, or drop your CV and see them.
+  image_alt: Open Portfolio with a name, a job, a place to drop a CV, and the same person in four finished designs.
+  links:
+    Website: https://open-portfolio.andesprit.com/
+    Source code: https://github.com/Andesprit/open-portfolio
+  body: |
+    ## The problem
+
+    A nurse or a carpenter has work to show, but no designer.
+
+    ## What it does
+
+    You write one text file, and it becomes a whole website. There are four finished designs, and you change between them with one line. You can also drop your CV and see the four websites about you. When the file has a mistake, the answer tells you the line and how to fix it.
+
+    ## Good to know
+
+    It is free and open source (MIT). Your CV is read on your device and nothing is sent.
+
+guille-plugins:
+  description: 'My 14 plugins for Claude Code: a status bar, Python skills, diagrams, podcasts, videos and teams of agents.'
+  image_alt: A list of the 14 plugins in the marketplace, each with one line about what it does.
+  links:
+    Source code: https://github.com/LGuillermoAngaritaG/claude-plugins
+  body: |
+    ## Why I made them
+
+    I work with Claude Code, and the jobs that come back again and again are easier as a plugin.
+
+    ## What is inside
+
+    - A status bar with the model, the cost, the context and the limits.
+    - Skills to start and grow Python projects.
+    - Architecture diagrams that you can edit in draw.io.
+    - Podcasts and narrated videos, made on a Mac.
+    - Councils and directors: several models that answer the same question, or check the work of another one.
+    - Help to plan and write a research paper.
+
+    ## Good to know
+
+    You install each plugin alone. The claudish-to-english plugin is [by Mike Gvozdev](https://github.com/gvzdv/claudish-to-english) (MIT).
+
+self-hosted-research:
+  description: Ask a hard question and get a report where every sentence shows the source that holds it up.
+  image_alt: A report about an electric ferry that stands on posts like a pier. Each post is a source, and one sentence is crossed out.
+  links:
+    Source code: https://github.com/LGuillermoAngaritaG/on_premise_deep_researcher
+  body: |
+    ## The problem
+
+    A report written by AI sounds sure of everything. You cannot see which sentences have proof.
+
+    ## What it does
+
+    Press a sentence and you read the exact words of its source. Sentences with weak support are marked, and when two sources disagree you see both sides. It is one program that runs on your computer, with your own model.
+
+    ## Good to know
+
+    It is a prototype. The repository has a complete example that opens without a key, a model or internet. The town in the picture is invented.
+
+scraping-pipeline:
+  description: It collects homes and used cars for sale in Colombia every day, learns fair prices, and emails me the good deals.
+  image_alt: The price estimator with a monthly rent and its likely range, and maps of the median rent in Bogotá and Medellín.
+  links:
+    Source code: https://github.com/LGuillermoAngaritaG/scraping_listings
+  body: |
+    ## The problem
+
+    A price alone tells you nothing. To know if a rent is fair, you need the homes like it and what they ask.
+
+    ## What it does
+
+    Scrapers collect rentals and homes for sale in Bogotá, Medellín, Envigado and Sabaneta, and used cars from six dealers. Databricks cleans the data every day. Each month LightGBM, CatBoost and XGBoost compete, and a new model is used only when it beats the old one. The project includes an app, a dashboard and a daily email with the new deals.
+
+    ## The results
+
+    | Model | Average error | Simple baseline |
+    | --- | --- | --- |
+    | Rent | 38% | 81% |
+    | Homes for sale | 19.4% | 52.5% |
+    | Used cars | 10.4% | 19.8% |
+
+    These are errors on listings that the models did not train on (November 2026). The rent error is still high, because many listings do not give the area and none of them describe the condition. That is why the app shows a range and not only one number.
+
+    ## Good to know
+
+    It is an academic project, not a commercial service.
+
+scraping-properties:
+  description: A small and polite scraper that saves the rentals of a Colombian city as clean JSON.
+  image_alt: The command that runs the scraper, and an example of the data that it saves for one apartment.
+  links:
+    Source code: https://github.com/LGuillermoAngaritaG/scraping_properties
+  body: |
+    ## What it does
+
+    You give it the name of a city. It goes through all the pages of Fincaraiz and saves the price, the place and the description of each home. It waits three seconds between pages and skips the listings that it already has.
+
+    ## Good to know
+
+    It is a small experiment. The large project with this kind of data is the [Scraping Pipeline](../scraping-pipeline/).
+
+web-editor:
+  description: Record your screen or your camera and press stop. The pauses and mistakes are already cut out.
+  image_alt: Web Editor with a video of 57 seconds that is now 41. The words that were cut are crossed out.
+  links:
+    Open the app: https://webeditor.andesprit.com/
+  body: |
+    ## The problem
+
+    Recording takes a minute. Cutting out the pauses and the mistakes takes the afternoon.
+
+    ## What it does
+
+    You edit the video by its words. The first cut is ready when you stop: long silences are gone, and so are many of the "ums" and repeated sentences. Everything that was cut stays on the page, crossed out, and one click brings it back. You can also make a Short from the same video.
+
+    ## Good to know
+
+    It works in Chrome, Edge and similar browsers, with nothing to install. It does not find every mistake. You cross out the rest yourself.

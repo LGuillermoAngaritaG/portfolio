@@ -2,12 +2,14 @@
 	import { marked } from 'marked';
 	import TruncatedMarkdown from '$lib/components/common/TruncatedMarkdown.svelte';
 	import { asset } from '$lib/utils/assetUtils';
+	import { reveal } from '$lib/utils/reveal';
 
 	export let item: any;
 	export let truncationLimit: number = 150;
+	export let index: number = 0;
 </script>
 
-<article class="entry">
+<article class="entry" use:reveal={index}>
 	<div class="entry-date">{item.date ?? ''}</div>
 	<div>
 		<h3 class="entry-title">

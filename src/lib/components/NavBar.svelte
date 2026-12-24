@@ -1,12 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
+	import { afterNavigate } from '$app/navigation';
 	import type { PortfolioData } from '../types/types';
 	import ThemeSwitcher from './common/ThemeSwitcher.svelte';
 	export let portfolioData: PortfolioData;
 
 	let isOpen: boolean = false;
 	let navElement: HTMLElement | undefined;
+	// The section of the home page that is on the screen now.
+	let current = '';
 
 	const closeMenu = async (e?: MouseEvent): Promise<void> => {
 		if (e && (e.target as Element).closest('.theme-switcher-wrapper')) {
@@ -56,6 +59,24 @@
 		}))
 	];
 
+	let sectionObserver: IntersectionObserver | undefined;
+
+	// The sections change with the page, so they are looked up after each navigation.
+	afterNavigate(() => {
+		sectionObserver?.disconnect();
+		current = '';
+		sectionObserver = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) if (entry.isIntersecting) current = entry.target.id;
+			},
+			{ rootMargin: '-30% 0px -65% 0px' }
+		);
+		for (const link of navLinks) {
+			const section = document.getElementById(link.href.split('#')[1]);
+			if (section) sectionObserver.observe(section);
+		}
+	});
+
 	onMount(() => {
 		const handleClickOutside = (event: MouseEvent): void => {
 			if (
@@ -83,7 +104,14 @@
 		<div class="nav-right" class:open={isOpen}>
 			<ul class="nav-links">
 				{#each navLinks as link}
-					<li><a href={link.href} on:click={closeMenu}>{link.title}</a></li>
+					<li>
+						<a
+							href={link.href}
+							on:click={closeMenu}
+							aria-current={link.href.endsWith(`#${current}`) ? 'location' : undefined}
+							>{link.title}</a
+						>
+					</li>
 				{/each}
 			</ul>
 		</div>
@@ -109,6 +137,7 @@
 		z-index: 1000;
 		border-bottom: 1px solid var(--border-color);
 		background: var(--navbar-background);
+		view-transition-name: navigation;
 		-webkit-backdrop-filter: blur(12px) saturate(1.6);
 		backdrop-filter: blur(12px) saturate(1.6);
 	}
@@ -155,6 +184,10 @@
 		background: var(--hover-background-subtle);
 		color: var(--text-color);
 		text-decoration: none;
+	}
+
+	.nav-links a[aria-current] {
+		color: var(--secondary-color);
 	}
 
 	.burger {

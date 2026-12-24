@@ -6,27 +6,27 @@ sections:
     content:
       - date: 'Sept 2023 - Present'
         description: |
-          * Developed multi-agent chatbots that improved performance of the llm models from 63 to 98%.
-          * Developed a chat-based assistant using llms from aws bedrock. This chatbot used guardrails, a react agent and retrieval augmented generation. Improving by 87% the quality of the responses to the users.
-          * Made an application that uses llms from Aws Bedrock to generate and query Graph databases, this improved the performance of Rag tasks by 70%.
+          * Built multi-agent chatbots that improved the performance of the LLM models from 63 to 98%.
+          * Built a chat assistant with LLMs from AWS Bedrock, with guardrails, a ReAct agent and retrieval augmented generation (RAG). The quality of the responses to users improved by 87%.
+          * Made an application that uses LLMs from AWS Bedrock to generate and query graph databases. It improved the performance of RAG tasks by 70%.
         icon: ''
         link: 'https://www.softserveinc.com/'
         title: 'SoftServe | Data Scientist'
 
       - date: 'Jan 2021 - Sept 2023'
         description: |
-          * Implemented Large language models in chatbots and automation tools to analyze text and provide customer support, which resulted in 50x communication efficiency and 85% increase in client satisfaction.
-          * Created an A/B testing framework to improve customer experience for a ChatBot with 1 million conversations per month, resulting in an 80% growth in customer satisfaction.
-          * Developed more than 20 APIs and WebApps to serve machine learning models, which resulted in an average improvement in efficiency of 350% against existing APIs and processes.
-          * Leveraged NLP techniques and APIs from Azure, Twilio, and AWS to develop a voicebot application capable of calling 2000 clients per minute, providing them with information and responding to voice commands.
+          * Put large language models into chatbots and automation tools for text analysis and customer support. Communication became 50x more efficient and client satisfaction rose by 85%.
+          * Created an A/B testing framework for a chatbot with 1 million conversations per month. Customer satisfaction grew by 80%.
+          * Developed more than 20 APIs and web apps that serve machine learning models. They were on average 350% more efficient than the APIs and processes that existed.
+          * Used NLP techniques and APIs from Azure, Twilio and AWS to develop a voicebot that can call 2000 clients per minute, give them information and respond to voice commands.
         link: 'https://www.xolit.com'
         title: 'XOLIT | AI Leader, Senior Data Scientist'
 
       - date: 'Jul 2013 - Jan 2021'
         description: |
-          * Worked as a research assistant in 5 projects about new materials and energy efficiency. I was also awarded an scholarships to pursue a Master's degree in Applied Physics.
-          * Employed data analysis techniques and machine learning models to communicate research findings in 5 scientific papers and  8 conferences.
-          * Served as a teaching assistant for 4 post-graduate courses, providing support to students in their academic pursuits.
+          * Worked as a research assistant in 5 projects about new materials and energy efficiency, and received a scholarship for a Master's degree in Applied Physics.
+          * Used data analysis and machine learning models to present research results in 5 scientific papers and 8 conferences.
+          * Was a teaching assistant in 4 postgraduate courses.
         link: 'https://www.eafit.edu.co'
         title: 'EAFIT University | Research Assistant'
 
@@ -219,12 +219,12 @@ sections:
     cards_before_pagination: 3
     content:
       - date: '2017'
-        description: "My thesis was about ReB2, a super-hard material. I was able to synthesize this material using a novel Magnetron Sputtering production method, which was not done previously in the world. Additionally, discovered critical stability properties leading to the identification of Re2O3 as a superior catalyst material under specific conditions. This research contributed significantly to the field of advanced materials science and industrial applications."
+        description: 'My thesis was about ReB2, a super-hard material. I made it with magnetron sputtering, which nobody in the world had done before. I also found critical stability properties that pointed to Re2O3 as a better catalyst material under specific conditions.'
         icon: ''
         link: 'https://www.eafit.edu.co/maestria-fisica-aplicada'
-        title: 'EAFIT University | Ms.C in Applied Physics'
+        title: 'EAFIT University | M.Sc. in Applied Physics'
       - date: '2013'
-        description: "My thesis focused on optimizing duraluminum alloy properties through innovative heat treatment processes. By developing a novel thermal treatment protocol, I achieved a 40% reduction in production defects while enhancing material strength by 25%. This breakthrough directly translated to $5,000-$8,000 in monthly cost savings for the manufacturing facility while delivering superior product quality to end users."
+        description: 'My thesis was about duralumin and a new heat treatment for it. It reduced production defects by 40% and made the material 25% stronger. The cost savings for the factory were 5,000 to 8,000 dollars each month.'
         icon: ''
         link: 'https://www.udea.edu.co/wps/portal/udea/web/inicio/unidades-academicas/ingenieria/estudiar-facultad/pregrados/ingenieria-materiales'
         title: 'University of Antioquia | Materials Engineering'
@@ -303,9 +303,9 @@ sections:
 settings:
   basePath: '/portfolio'
   bio: |
-    **Data Scientist** with **6+ years** of industry experience delivering production-ready AI solutions—ranging from high-throughput APIs to full-stack applications. Skilled in **Python**, **SQL**, and modern cloud/MLOps stacks (**AWS**, **GCP**, **Azure**, **Docker**, **Kubernetes**). Previously spent **7 years** as a university research assistant in materials science and hydrodynamics, earning a Bachelor's in Materials Engineering and a Master's in Applied Physics.
+    I am a **Data Scientist** with **6+ years** of experience in industry. I take AI models from the idea to production, as APIs and as complete applications. I work with **Python** and **SQL**, and with **AWS**, **GCP**, **Azure**, **Docker** and **Kubernetes**.
 
-    Passionate about **NLP and generative AI**; built and deployed **50+ LLM-powered applications** over the last three years for clients across multiple sectors around the world, I pride myself in delivering applications that consistently uphold the highest standards of performance, reliability, and best practices. I'm always looking for new challenges, things to learn and opportunities to grow as a **Data Scientist** and **AI Engineer**.
+    In the last three years I built and deployed **50+ applications with LLMs** for clients in different sectors around the world. Before that I spent **7 years** as a research assistant at a university, in materials science and hydrodynamics. I have a Bachelor's in Materials Engineering and a Master's in Applied Physics. I am always looking for new challenges and opportunities to learn.
   expertises:
     - "Machine Learning"
     - "Deep Learning"

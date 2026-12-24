@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { onNavigate } from '$app/navigation';
 	import { theme } from '$lib/stores/themeStore';
 	import type { LayoutData } from './$types';
 	import '../styles/themes.css';
@@ -8,6 +9,22 @@
 	import Footer from '../lib/components/Footer.svelte';
 	import ChatBotWidget from '../lib/components/chatbot/ChatBotWidget.svelte';
 	export let data: LayoutData;
+
+	onNavigate((navigation) => {
+		if (
+			!document.startViewTransition ||
+			navigation.to?.url.pathname === navigation.from?.url.pathname
+		)
+			return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
 
 	onMount(() => {
 		// Theme is already applied by blocking script, just sync the store

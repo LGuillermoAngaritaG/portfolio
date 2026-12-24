@@ -10,6 +10,7 @@ import { generateRoutes, findSectionByType } from '$lib/utils/routeUtils';
 import { createMarkedWithHighlight } from '$lib/utils/markdownHighlightUtils';
 import { loadNavigationItems, findNextItem } from '$lib/utils/navigationUtils';
 import { processImagePath } from '$lib/utils/imageUtils';
+import { projectDetails, projectShot } from '$lib/utils/projectDetails';
 
 // Read portfolio data for route generation
 const portfolioData = yaml.load(
@@ -67,11 +68,14 @@ export const load: PageServerLoad = async ({ params }) => {
 
 		// Setup marked with syntax highlighting and custom renderer
 		const marked = createMarkedWithHighlight(contentDir, sectionType);
-		const html = await marked.parse(markdown);
+		const details = projectDetails(slug);
+		const html = await marked.parse(details?.body ?? markdown);
 
 		// Safely process image with error handling
 		let processedImage = '';
-		if (metadata.image) {
+		if (details) {
+			processedImage = projectShot(slug, 'page');
+		} else if (metadata.image) {
 			try {
 				processedImage = processImagePath(metadata.image, contentDir, sectionType);
 			} catch (imageError) {
@@ -92,15 +96,16 @@ export const load: PageServerLoad = async ({ params }) => {
 				title: metadata.title ?? 'Untitled',
 				date: metadata.date || '',
 				link: metadata.link || '',
+				links: details?.links,
 				tags: Array.isArray(metadata.tags)
 					? metadata.tags
 					: metadata.tags?.split(',').map((t: string) => t.trim()) || [],
-				description: metadata.description || '',
+				description: details?.description || metadata.description || '',
 				skip: metadata.skip || false,
 				display_order:
 					typeof metadata.display_order === 'number' ? metadata.display_order : Infinity,
 				image: processedImage,
-				image_alt: metadata.image_alt,
+				image_alt: details?.image_alt || metadata.image_alt,
 				image_fit: metadata.image_fit
 			},
 			html,

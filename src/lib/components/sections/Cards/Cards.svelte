@@ -40,7 +40,7 @@
 		{:else}
 			<div>
 				{#each $paginatedItems as item, index (`${item.title || 'untitled'}-${index}`)}
-					<BaseCard {item} {truncationLimit} />
+					<BaseCard {item} {truncationLimit} {index} />
 				{/each}
 			</div>
 		{/if}

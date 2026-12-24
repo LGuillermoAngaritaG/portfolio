@@ -27,12 +27,29 @@
 				{/each}
 			</ul>
 		</div>
+		{#if data.metadata.links}
+			<p class="lead">{data.metadata.description}</p>
+			<div class="links">
+				{#each Object.entries(data.metadata.links) as [label, url], index}
+					<a
+						class="btn"
+						class:btn-primary={index === 0}
+						href={url}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{label}
+					</a>
+				{/each}
+			</div>
+		{/if}
 	</header>
 	{#if data.metadata.image}
 		<img
 			class="cover"
 			src={data.metadata.image}
 			alt={data.metadata.image_alt || `${data.metadata.title} project visual`}
+			style:view-transition-name="shot-{data.slug}"
 		/>
 	{/if}
 	<div class="content">
@@ -82,10 +99,28 @@
 		margin-top: 0;
 	}
 
+	.lead {
+		margin: 1.5rem 0 0;
+		color: var(--text-secondary-color);
+		font-size: 1.25rem;
+		line-height: 1.5;
+		text-wrap: pretty;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
+	}
+
+	/* The picture is wider than the text. */
 	.cover {
+		--cover-width: min(100vw - 2 * var(--gutter), 60rem);
 		display: block;
-		width: 100%;
-		margin-top: 2rem;
+		width: var(--cover-width);
+		max-width: none;
+		margin: 2.5rem calc(50% - var(--cover-width) / 2) 0;
 		border: 1px solid var(--border-color);
 		border-radius: 1rem;
 	}

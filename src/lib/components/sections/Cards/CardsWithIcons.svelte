@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Skill } from '$lib/types/types';
 	import { asset } from '$lib/utils/assetUtils';
+	import { reveal } from '$lib/utils/reveal';
 
 	export let skillsData: Skill[] = [];
 	export let sectionTitle: string;
@@ -9,8 +10,8 @@
 <section id={sectionTitle.toLowerCase().replace(/\s+/g, '-')} class="section">
 	<h2 class="section-title">{sectionTitle}</h2>
 	<div class="skills-grid">
-		{#each skillsData as skillCategory}
-			<div>
+		{#each skillsData as skillCategory, index}
+			<div use:reveal={index % 2}>
 				<h3>
 					{#if skillCategory.icon}
 						<img class="icon" src={asset(skillCategory.icon)} alt="" />

@@ -4,6 +4,7 @@ export interface Metadata {
     date: string;
     title: string;
     link: string;
+    links?: Record<string, string>;
     tags: string[] | string;
     description: string;
     skip: boolean;
