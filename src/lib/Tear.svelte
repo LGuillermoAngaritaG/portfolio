@@ -50,7 +50,9 @@
 		{#if app.race && said}
 			<p class="race" data-race={app.race.join(' ')} hidden>
 				<button type="button" class="button" data-stop={t.raceStop}>{t.race}</button>
-				<span>{t.old}: <b>{said[0]}</b>. {t.new}: <b>{said[1]}</b>. {t.raceNote}</span>
+				<span
+					>{app.numbers[0][lang]}. {t.old}: <b>{said[0]}</b>. {t.new}: <b>{said[1]}</b>. {t.raceNote}</span
+				>
 			</p>
 		{/if}
 	</div>

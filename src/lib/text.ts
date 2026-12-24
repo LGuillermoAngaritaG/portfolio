@@ -49,7 +49,7 @@ const en = {
 	new: 'Now',
 	race: 'Feel the wait',
 	raceStop: 'Stop',
-	raceNote: 'Both versions load again, in real time.',
+	raceNote: 'Press, and both take as long as they really took.',
 	from: 'from',
 	to: 'to',
 
@@ -155,7 +155,7 @@ const es: typeof en = {
 	new: 'Ahora',
 	race: 'Siente la espera',
 	raceStop: 'Parar',
-	raceNote: 'Las dos versiones cargan otra vez, en tiempo real.',
+	raceNote: 'Oprime, y las dos tardan lo que tardaron de verdad.',
 	from: 'de',
 	to: 'a',
 
