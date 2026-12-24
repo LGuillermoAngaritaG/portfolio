@@ -59,8 +59,8 @@ interface CatalogEntry {
 export interface App extends Story {
 	type: 'games';
 	path: string;
-	/** What people can open today: this version, an older one, only the code, or nothing. */
-	state: 'online' | 'older' | 'code' | 'none';
+	/** What people can open today: this version, its code, an older one, only older code, or nothing. */
+	state: 'online' | 'open' | 'older' | 'code' | 'none';
 	/** Never "online" without an address to open. */
 	online: boolean;
 	url?: string;
@@ -119,7 +119,15 @@ export const apps = [
 	return {
 		...story,
 		path: `${story.type ?? 'projects'}/${story.id}/`,
-		state: online ? 'online' : !url ? 'none' : url === source ? 'code' : 'older',
+		state: online
+			? url === source
+				? 'open'
+				: 'online'
+			: !url
+				? 'none'
+				: url === source
+					? 'code'
+					: 'older',
 		online,
 		url,
 		source,

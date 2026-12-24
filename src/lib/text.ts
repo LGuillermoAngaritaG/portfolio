@@ -25,6 +25,7 @@ const en = {
 
 	state: {
 		online: 'Online',
+		open: 'Code is public',
 		older: 'Online. New version soon',
 		code: 'Code is public. New version soon',
 		none: 'Not online yet'
@@ -130,6 +131,7 @@ const es: typeof en = {
 
 	state: {
 		online: 'En línea',
+		open: 'Código público',
 		older: 'En línea. Pronto, versión nueva',
 		code: 'Código público. Pronto, versión nueva',
 		none: 'Todavía no está en línea'

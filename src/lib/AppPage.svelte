@@ -59,7 +59,7 @@
 			{/if}
 			{#if app.state === 'none'}
 				<p class="lead">{t.notYet}</p>
-			{:else if app.state !== 'online'}
+			{:else if !app.online}
 				<p class="lead">
 					{t.shownNew}
 					{#if app.today}{app.state === 'code' ? t.todayCode : t.today}

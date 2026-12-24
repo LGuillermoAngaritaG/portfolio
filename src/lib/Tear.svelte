@@ -9,7 +9,7 @@
 	const tall = $derived({ old: picture(app.id, 'oldp'), new: picture(app.id, 'newp') });
 	const both = $derived(Boolean(wide.old && tall.old));
 	const names = $derived({
-		old: app.online || !app.today ? t.old : t.oldOnline,
+		old: app.state === 'older' ? t.oldOnline : t.old,
 		new: app.online ? t.new : t.waiting
 	});
 	const said = $derived(app.race?.map((seconds) => measure(`${seconds.toFixed(1)} s`, lang)));

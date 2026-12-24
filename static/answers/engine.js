@@ -474,9 +474,11 @@ export function engine(facts) {
 			if (years) {
 				// "6+ years" is proof for years in the same field, or in no field. Not for years in nursing.
 				const field = keysOf(requirement).filter(token => !token.parts && !/^\d+$/.test(token.word) && !stop.has(token.word) && !plain.has(token.word));
-				if (said && parts.every(part => said.keys.has(part.key)) && (parts.length || !field.length)) {
+				// "Machine learning or data science" asks for one of the two.
+				const known = part => said.keys.has(part.key), either = /\b(or|o|u)\b/.test(flat(requirement));
+				if (said && (parts.every(known) || (either && parts.some(known))) && (parts.length || !field.length)) {
 					const entry = [{ item: said.item, line: said.line, more: [] }];
-					parts = parts.length ? parts.map(part => ({ ...part, proof: entry })) : [{ key: '', raw: years[0], proof: entry }];
+					parts = parts.length ? parts.map(part => known(part) ? { ...part, proof: entry } : part) : [{ key: '', raw: years[0], proof: entry }];
 					less = +years[1] > said.years;
 					if (less) note = t.yearsLess(lang === 'es' ? `${said.years}+ años` : said.text);
 				} else if (parts.some(part => part.proof.length)) note = t.noYearsFor;

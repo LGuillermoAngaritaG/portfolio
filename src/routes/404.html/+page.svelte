@@ -12,9 +12,11 @@
 <Top lang="en" />
 <main id="main" class="lost wide">
 	<h1>{TEXT.en.lost}</h1>
-	<p class="lead">{TEXT.en.lostText} <a href="{base}/">{TEXT.en.home}</a></p>
+	<p class="lead">{TEXT.en.lostText}</p>
+	<p><a class="button" href="{base}/">{TEXT.en.home}</a></p>
 	<div lang="es">
 		<h2>{TEXT.es.lost}</h2>
-		<p class="lead">{TEXT.es.lostText} <a href="{base}/es/">{TEXT.es.home}</a></p>
+		<p class="lead">{TEXT.es.lostText}</p>
+		<p><a class="button" href="{base}/es/">{TEXT.es.home}</a></p>
 	</div>
 </main>

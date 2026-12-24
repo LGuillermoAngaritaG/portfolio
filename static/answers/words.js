@@ -244,7 +244,7 @@ export const NOT = 'not dont doesnt didnt isnt cant cannot never without except 
 export const JOB = {
 	wants: `require|required|requirement|must|need|experience|experienced|knowledge|proficien|familiar|understanding|skill|degree|bachelor|master|phd|years|fluent|ability|able to|strong|solid|expert|certif|background|track record|hands-on|comfortable|
 requisito|requer|necesit|experiencia|conocimiento|manejo|dominio|habilidad|capacidad|titulo|pregrado|maestria|doctorado|anos|ingles|solid|certific|formacion|deseable|valora|imprescindible|looking for|has built|has worked`,
-	yes: 'requirement|qualification|what you|you have|you bring|you are|you will need|must have|nice to have|skills|about you|who you are|looking for|preferred|plus|bonus|stack|requisito|perfil|que buscamos|buscamos|necesitas|que necesitamos|deseable|conocimientos|experiencia|formacion|valoramos|se valora|tecnologias',
+	yes: 'requirement|qualification|what you|what we need|what we want|we need|you have|you bring|you are|you will need|must have|nice to have|skills|about you|who you are|looking for|preferred|plus|bonus|stack|requisito|perfil|que buscamos|buscamos|necesitas|que necesitamos|deseable|conocimientos|experiencia|formacion|valoramos|se valora|tecnologias',
 	no: 'we offer|benefit|perks|about us|about the company|who we are|our company|what we offer|compensation|salary|how to apply|equal opportunit|ofrecemos|beneficio|sobre nosotros|quienes somos|nuestra empresa|que ofrecemos|salario|como aplicar|como postular',
 	// Words around "5 years of experience" that do not name a field of work.
 	plain: 'year experience professional industry relevant total overall least minimum minimo work hand proven strong solid plus more similar role laboral profesional industria relevante menos al total equivalente yr',
@@ -294,6 +294,7 @@ export const PHRASES = {
 		requirement: 'The job asks for', proof: 'The portfolio shows',
 		noProof: 'No proof in the portfolio',
 		noProofFor: 'No proof in the portfolio for',
+		counted: (all, full, some) => `Proof for ${full} of ${all} requirements${some ? `, and for a part of ${some} more` : ''}`,
 		allProof: 'Every requirement found in this text has something beside it. Read each one and decide.',
 		notChecked: n => `${n} ${n === 1 ? 'line was' : 'lines were'} not read as a requirement`,
 		nothingOn: w => `Nothing about ${w}.`,
@@ -352,6 +353,7 @@ export const PHRASES = {
 		requirement: 'El trabajo pide', proof: 'El portafolio muestra',
 		noProof: 'Sin prueba en el portafolio',
 		noProofFor: 'Sin prueba en el portafolio para',
+		counted: (all, full, some) => `Prueba para ${full} de ${all} requisitos${some ? ` y para una parte de ${some} más` : ''}`,
 		allProof: 'Cada requisito encontrado en este texto tiene algo al lado. Lee cada uno y decide.',
 		notChecked: n => `${n} ${n === 1 ? 'línea no se leyó' : 'líneas no se leyeron'} como requisito`,
 		nothingOn: w => `Nada sobre ${w}.`,

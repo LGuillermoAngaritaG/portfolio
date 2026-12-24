@@ -54,7 +54,7 @@
   not:
     en:
       [
-        'A 33% miss is still a lot. That is why it shows a range and the neighbours, not one number.',
+        'A 33% miss is still a lot. That is why it shows a range and the neighbors, not one number.',
         'The new version has not run against the real sites yet.'
       ]
     es:

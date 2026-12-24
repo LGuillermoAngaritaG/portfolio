@@ -24,6 +24,9 @@
 	--display: Display, 'Arial Narrow', Impact, sans-serif;
 	--body: Text, system-ui, sans-serif;
 	--gap: clamp(20px, 4vw, 64px);
+	/* The left column of the first screen, and the free space at its left. */
+	--edge: max(var(--gap), calc((100vw - 1360px) / 2 + var(--gap)));
+	--who: max(37vw, calc(var(--edge) + 430px));
 	--ease: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 :root[data-theme='dark'] {
@@ -111,6 +114,7 @@ body {
 	font: 400 1.0625rem/1.55 var(--body);
 	font-variant-numeric: tabular-nums;
 	overflow-x: clip;
+	overflow-wrap: break-word;
 }
 h1,
 h2,
@@ -301,6 +305,9 @@ button {
 	align-items: center;
 	gap: clamp(14px, 2vw, 28px);
 }
+.top nav {
+	flex-wrap: wrap;
+}
 .top a {
 	white-space: nowrap;
 }
@@ -325,7 +332,7 @@ button {
 /* First screen: who, and the pile. */
 .hero {
 	display: grid;
-	grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+	grid-template-columns: var(--who) minmax(0, 1fr);
 	min-height: min(100svh, 940px);
 	overflow: clip;
 }
@@ -333,11 +340,12 @@ body:has(.hero) .top {
 	position: absolute;
 	z-index: 20;
 	left: 0;
-	padding-left: max(var(--gap), calc((100vw - 1360px) / 2 + var(--gap)));
+	max-width: var(--who);
+	padding-inline: var(--edge) 4px;
 	justify-content: flex-start;
 }
 .who {
-	padding: 104px 40px 40px max(var(--gap), calc((100vw - 1360px) / 2 + var(--gap)));
+	padding: 104px 40px 40px var(--edge);
 }
 .who h1 {
 	font-size: clamp(3.5rem, 7.6vw, 7.5rem);
@@ -380,6 +388,9 @@ body:has(.hero) .top {
 	font-size: 0.9375rem;
 	line-height: 1.35;
 	border-top: 14px solid #1b3a50;
+}
+.path {
+	overflow-wrap: normal;
 }
 .path b {
 	display: block;
@@ -490,10 +501,11 @@ body:has(.hero) .top {
 	align-items: center;
 	gap: 8px;
 	font-size: 0.9375rem;
-	white-space: nowrap;
+	line-height: 1.3;
 }
 .status::before {
 	content: '';
+	flex: none;
 	width: 11px;
 	height: 11px;
 	border: 2px solid currentColor;
@@ -906,8 +918,6 @@ body:has(.hero) .top {
 }
 .row .status {
 	grid-column: -2;
-	white-space: normal;
-	line-height: 1.3;
 }
 .row:is(:focus-visible, :active) > img {
 	display: block;
@@ -1014,6 +1024,9 @@ dl {
 	display: grid;
 	grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr);
 	gap: 10px 28px;
+}
+.two dl {
+	grid-template-columns: minmax(5rem, 8rem) minmax(0, 1fr);
 }
 dt {
 	font-weight: 700;
@@ -1140,6 +1153,9 @@ footer.sheet {
 	padding-block: 12vh;
 }
 .lost h1,
+.lost .button {
+	margin-top: 20px;
+}
 .lost h2 {
 	font-size: clamp(2.5rem, 7vw, 6rem);
 	margin-bottom: 16px;
@@ -1216,6 +1232,8 @@ footer.sheet {
 		display: block;
 	}
 	body:has(.hero) .top {
+		max-width: none;
+		padding-inline: var(--gap);
 		position: static;
 	}
 	.who {
@@ -1350,7 +1368,8 @@ footer.sheet {
 		object-position: top;
 	}
 	.part ol > li,
-	dl {
+	dl,
+	.two dl {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 2px;
 	}

@@ -2,7 +2,7 @@
 //   npm install --no-save playwright-core
 //   npm run dev        (in another terminal)
 //   node scripts/share.mjs [http://localhost:5173] [id of one app]
-// The word "Next version" is left out, so the pictures stay true when online.yaml changes.
+// The label (online or not) is left out, so the pictures stay true when online.yaml changes.
 import { mkdirSync, readFileSync } from 'node:fs';
 import * as yaml from 'js-yaml';
 import { chromium } from 'playwright-core';

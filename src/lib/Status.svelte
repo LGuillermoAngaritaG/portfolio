@@ -5,6 +5,4 @@
 	let { app, lang }: { app: App; lang: Lang } = $props();
 </script>
 
-<span class="status" class:on={app.state === 'online' || app.state === 'older'}
-	>{TEXT[lang].state[app.state]}</span
->
+<span class="status" class:on={app.state !== 'none'}>{TEXT[lang].state[app.state]}</span>

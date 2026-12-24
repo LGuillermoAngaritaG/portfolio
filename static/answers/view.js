@@ -376,7 +376,8 @@ export function start(element, options = {}) {
 		};
 		const copied = el('span', { role: 'status' });
 		return [
-			heading(result.missing.length ? t().noProofFor : t().allProof),
+			heading(t().counted(result.rows.length, result.rows.filter(row => row.state === 'proof').length, result.rows.filter(row => row.state === 'part').length)),
+			el('p', { class: 'lead' }, result.missing.length ? `${t().noProofFor}:` : t().allProof),
 			result.missing.length ? el('p', { class: 'missing' }, result.missing.join(' · ')) : null,
 			el('div', { class: 'match' },
 				el('div', { class: 'columns', 'aria-hidden': 'true' }, el('p', {}, t().requirement), el('p', {}, t().proof)),

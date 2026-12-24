@@ -2,8 +2,9 @@
 
 https://lguillermoangaritag.github.io/portfolio/ in English, `/es/` in Spanish.
 
-SvelteKit builds plain HTML. The browser gets no framework. Three small things run there: `static/js/page.js`
-(pulling, timers, dark or light) and the answers in `static/answers/`, which load when somebody gets close to them.
+SvelteKit builds plain HTML. The browser gets no framework. A few small things run there: `static/js/page.js`
+(pulling, the wait, dark or light), one small file in `static/js/toys/` for each sheet that can be used, loaded when
+its sheet is on top, and the answers in `static/answers/`, which load when somebody gets close to them.
 
 ## Run it
 
@@ -28,6 +29,7 @@ A push to `main` publishes the site with GitHub Actions.
 | Links, licenses, platforms, releases             | `src/content/data/canonical-projects.json`, see below |
 | Texts of the page itself                         | `src/lib/text.ts`                                     |
 | Colors, sizes, fonts                             | `src/site.css`                                        |
+| A sheet that can be used                         | `src/lib/Toy.svelte`, `src/toys.css`, `static/js/toys/` |
 | Which apps are in the pile and in before and now | `src/lib/Home.svelte`, at the top                     |
 
 The CV page (`/cv/`), the answers and the search data are made from the same files, so nothing is written twice.
@@ -50,6 +52,8 @@ A project that is new there gets a simple page at once, and a full one when it h
 
 After a change of a sentence or a main picture, make the share pictures again with `scripts/share.mjs`.
 `scripts/edges.mjs` draws the torn edges.
+
+`static/toys/` has smaller copies of the art of Day Conductor and JETBREAK.
 
 ## Blog
 
