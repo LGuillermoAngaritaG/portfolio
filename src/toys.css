@@ -617,6 +617,7 @@
 	z-index: 1;
 	right: 0;
 	top: 5.5rem;
+	pointer-events: none;
 	font: 800 clamp(1.75rem, 3vw, 2.5rem) / 1 var(--display);
 }
 .stamp b {
@@ -658,6 +659,11 @@
 }
 .simple-backtest .line {
 	max-width: 40em;
+}
+/* The point of this sheet. */
+.simple-backtest .try {
+	font-size: 1.0625rem;
+	font-weight: 700;
 }
 
 /* Dictaria */
@@ -938,6 +944,12 @@
 	}
 	.dictaria .choice {
 		gap: 8px 10px;
+	}
+	.dictaria .choice > .button {
+		padding: 0 16px;
+	}
+	.stamp {
+		top: 6.4rem;
 	}
 	.plug {
 		gap: 4px;
